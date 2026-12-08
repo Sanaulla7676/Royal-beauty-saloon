@@ -1,0 +1,553 @@
+{
+  "title": "Royal Beauty Salon & Academy | Salon Services and Beauty Courses",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "headerHeight": 80,
+  "sections": [
+    {
+      "index": 1,
+      "id": "",
+      "heading": "Salon Care. Professional Training.",
+      "top": 0,
+      "height": 1000,
+      "width": 1440,
+      "images": [
+        {
+          "src": "/royal-beauty-hero.png",
+          "alt": "Close-up beauty portrait highlighting professional makeup and skincare",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "salon-services",
+      "heading": "Salon Services",
+      "top": 1000,
+      "height": 1978.015625,
+      "width": 1440,
+      "images": [
+        {
+          "src": "/salon-services/hair-styling.jpg",
+          "alt": "Long layered hair styling",
+          "width": 736,
+          "height": 1104
+        },
+        {
+          "src": "/salon-services/hair-spa-treatment.jpg",
+          "alt": "Client receiving a hair spa treatment",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "src": "/salon-services/makeup.jpg",
+          "alt": "Professional makeup look",
+          "width": 736,
+          "height": 1104
+        },
+        {
+          "src": "/salon-services/bridal-occasion.jpg",
+          "alt": "Bridal and occasion makeup look",
+          "width": 735,
+          "height": 918
+        },
+        {
+          "src": "/salon-services/skin-facial-care.jpg",
+          "alt": "Skincare and facial care",
+          "width": 736,
+          "height": 920
+        },
+        {
+          "src": "/salon-services/beauty-consultation.jpg",
+          "alt": "Beauty consultation portrait",
+          "width": 420,
+          "height": 560
+        },
+        {
+          "src": "/salon-services/bridal-occasion.jpg",
+          "alt": "Bridal styling and occasion makeup",
+          "width": 735,
+          "height": 918
+        },
+        {
+          "src": "/salon-services/makeup.jpg",
+          "alt": "Professional makeup look",
+          "width": 736,
+          "height": 1104
+        },
+        {
+          "src": "/salon-services/hair-spa-treatment.jpg",
+          "alt": "Client receiving a hair spa treatment",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "src": "/salon-services/hair-styling.jpg",
+          "alt": "Long layered hair styling",
+          "width": 736,
+          "height": 1104
+        },
+        {
+          "src": "/salon-services/beauty-consultation.jpg",
+          "alt": "Beauty consultation portrait",
+          "width": 420,
+          "height": 560
+        },
+        {
+          "src": "/salon-services/skin-facial-care.jpg",
+          "alt": "Skincare and facial care",
+          "width": 736,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "about",
+      "heading": "Beauty care and professional learning",
+      "top": 2978.015625,
+      "height": 1000,
+      "width": 1440,
+      "images": [
+        {
+          "src": "/salon-services/hair-spa-treatment.jpg",
+          "alt": "Illustrative photograph of a client receiving a relaxing hair spa treatment",
+          "width": 640,
+          "height": 853
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "",
+      "heading": "(no heading)",
+      "top": 3978.015625,
+      "height": 149,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 5,
+      "id": "",
+      "heading": "Your goals, met with the right guidance.",
+      "top": 4127.015625,
+      "height": 914.296875,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 6,
+      "id": "academy",
+      "heading": "Two ways to grow your beauty skills.",
+      "top": 5041.3125,
+      "height": 1134.75,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 7,
+      "id": "",
+      "heading": "Before you enrol.",
+      "top": 6176.0625,
+      "height": 1402.25,
+      "width": 1440,
+      "images": [
+        {
+          "src": "/royal-beauty-training.png",
+          "alt": "Professional beautician trainer guiding students during practical academy training",
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "",
+      "heading": "More learning, clearly explained.",
+      "top": 7578.3125,
+      "height": 691.75,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 9,
+      "id": "workshops",
+      "heading": "Ask about Sunday workshops",
+      "top": 8270.0625,
+      "height": 571.75,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 10,
+      "id": "",
+      "heading": "The art of pre-pleating and draping.",
+      "top": 8841.8125,
+      "height": 634.5,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 11,
+      "id": "gallery",
+      "heading": "A closer look at beauty and care.",
+      "top": 9476.3125,
+      "height": 830.40625,
+      "width": 1440,
+      "images": [
+        {
+          "src": "/salon-services/hair-styling.jpg",
+          "alt": "Long layered hair styling",
+          "width": 736,
+          "height": 1104
+        },
+        {
+          "src": "/salon-services/makeup.jpg",
+          "alt": "Bridal makeup and professional makeup look",
+          "width": 736,
+          "height": 1104
+        },
+        {
+          "src": "/salon-services/skin-facial-care.jpg",
+          "alt": "Skincare and facial care",
+          "width": 736,
+          "height": 920
+        },
+        {
+          "src": "/salon-services/bridal-occasion.jpg",
+          "alt": "Bridal styling and occasion makeup",
+          "width": 735,
+          "height": 918
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "",
+      "heading": "A clear conversation comes first.",
+      "top": 10306.71875,
+      "height": 553.25,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 13,
+      "id": "",
+      "heading": "A few useful answers.",
+      "top": 10859.96875,
+      "height": 1000.75,
+      "width": 1440,
+      "images": []
+    },
+    {
+      "index": 14,
+      "id": "contact",
+      "heading": "Your beauty journey starts with a conversation.",
+      "top": 11860.71875,
+      "height": 703.796875,
+      "width": 1440,
+      "images": []
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Salon Care. Professional Training.",
+      "fontSize": "72px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 433
+    },
+    {
+      "tag": "h2",
+      "text": "Salon Services",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 1148
+    },
+    {
+      "tag": "h3",
+      "text": "Hair Styling",
+      "fontSize": "18px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 1978
+    },
+    {
+      "tag": "h3",
+      "text": "Makeup Services",
+      "fontSize": "18px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 1930
+    },
+    {
+      "tag": "h3",
+      "text": "Skin and Facial Care",
+      "fontSize": "18px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 2026
+    },
+    {
+      "tag": "h3",
+      "text": "Bridal and Occasion Makeup",
+      "fontSize": "18px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 2664
+    },
+    {
+      "tag": "h3",
+      "text": "Hair Spa and Treatment",
+      "fontSize": "18px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 2728
+    },
+    {
+      "tag": "h3",
+      "text": "General Beauty Consultation",
+      "fontSize": "18px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 2632
+    },
+    {
+      "tag": "h2",
+      "text": "Beauty care and professional learning",
+      "fontSize": "60px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 3356
+    },
+    {
+      "tag": "h2",
+      "text": "Your goals, met with the right guidance.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 4261
+    },
+    {
+      "tag": "h2",
+      "text": "Two ways to grow your beauty skills.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 5191
+    },
+    {
+      "tag": "h3",
+      "text": "Saree Pre-Pleating Master Class",
+      "fontSize": "30px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 5560
+    },
+    {
+      "tag": "h3",
+      "text": "Professional Beautician Course",
+      "fontSize": "30px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 5559
+    },
+    {
+      "tag": "h2",
+      "text": "Before you enrol.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 6310
+    },
+    {
+      "tag": "h3",
+      "text": "Confirm the duration",
+      "fontSize": "20px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 7315
+    },
+    {
+      "tag": "h3",
+      "text": "Review the syllabus",
+      "fontSize": "20px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 7315
+    },
+    {
+      "tag": "h3",
+      "text": "Understand practical training",
+      "fontSize": "20px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 7315
+    },
+    {
+      "tag": "h3",
+      "text": "Clarify completion details",
+      "fontSize": "20px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 7315
+    },
+    {
+      "tag": "h2",
+      "text": "More learning, clearly explained.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 7712
+    },
+    {
+      "tag": "h3",
+      "text": "Complimentary saree draping course",
+      "fontSize": "30px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 7924
+    },
+    {
+      "tag": "h3",
+      "text": "Recorded lessons and learning resources",
+      "fontSize": "30px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 7924
+    },
+    {
+      "tag": "h2",
+      "text": "Ask about Sunday workshops",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 8519
+    },
+    {
+      "tag": "h2",
+      "text": "The art of pre-pleating and draping.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 8976
+    },
+    {
+      "tag": "h2",
+      "text": "A closer look at beauty and care.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 9610
+    },
+    {
+      "tag": "h2",
+      "text": "A clear conversation comes first.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 10441
+    },
+    {
+      "tag": "h3",
+      "text": "Tell us what you need",
+      "fontSize": "24px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 10658
+    },
+    {
+      "tag": "h3",
+      "text": "Discuss the details",
+      "fontSize": "24px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 10658
+    },
+    {
+      "tag": "h3",
+      "text": "Choose your next step",
+      "fontSize": "24px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 10658
+    },
+    {
+      "tag": "h2",
+      "text": "A few useful answers.",
+      "fontSize": "48px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 10994
+    },
+    {
+      "tag": "h3",
+      "text": "Salon & bookings",
+      "fontSize": "24px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 11136
+    },
+    {
+      "tag": "h3",
+      "text": "Saree pre-pleating class",
+      "fontSize": "24px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 11351
+    },
+    {
+      "tag": "h3",
+      "text": "Professional beautician course",
+      "fontSize": "24px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(28, 25, 23)",
+      "top": 11566
+    },
+    {
+      "tag": "h2",
+      "text": "Your beauty journey starts with a conversation.",
+      "fontSize": "60px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 12022
+    },
+    {
+      "tag": "h3",
+      "text": "Contact Royal Beauty",
+      "fontSize": "20px",
+      "fontFamily": "\"Playfair Display\", \"Playfair Display Fallback\", serif",
+      "color": "rgb(250, 247, 242)",
+      "top": 12681
+    },
+    {
+      "tag": "h4",
+      "text": "SALON SERVICES",
+      "fontSize": "12px",
+      "fontFamily": "Inter, \"Inter Fallback\", sans-serif",
+      "color": "oklab(0.977055 0.00123239 0.00728935 / 0.6)",
+      "top": 12681
+    },
+    {
+      "tag": "h4",
+      "text": "ACADEMY",
+      "fontSize": "12px",
+      "fontFamily": "Inter, \"Inter Fallback\", sans-serif",
+      "color": "oklab(0.977055 0.00123239 0.00728935 / 0.6)",
+      "top": 12681
+    },
+    {
+      "tag": "h4",
+      "text": "CONTACT",
+      "fontSize": "12px",
+      "fontFamily": "Inter, \"Inter Fallback\", sans-serif",
+      "color": "oklab(0.977055 0.00123239 0.00728935 / 0.6)",
+      "top": 12681
+    }
+  ]
+}

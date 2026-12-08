@@ -1,0 +1,117 @@
+{
+  "mobileSections": [
+    {
+      "index": 1,
+      "heading": "Salon Care.Professional Training.",
+      "id": "",
+      "top": 0,
+      "height": 844
+    },
+    {
+      "index": 2,
+      "heading": "Salon Services",
+      "id": "salon-services",
+      "top": 844,
+      "height": 3920
+    },
+    {
+      "index": 3,
+      "heading": "Beauty care andprofessional learning",
+      "id": "about",
+      "top": 4764,
+      "height": 882
+    },
+    {
+      "index": 4,
+      "heading": "section",
+      "id": "",
+      "top": 5646,
+      "height": 244
+    },
+    {
+      "index": 5,
+      "heading": "Your goals, met with the right guidance.",
+      "id": "",
+      "top": 5890,
+      "height": 1319
+    },
+    {
+      "index": 6,
+      "heading": "Two ways to grow your beauty skills.",
+      "id": "academy",
+      "top": 7209,
+      "height": 1866
+    },
+    {
+      "index": 7,
+      "heading": "Before you enrol.",
+      "id": "",
+      "top": 9075,
+      "height": 1612
+    },
+    {
+      "index": 8,
+      "heading": "More learning, clearly explained.",
+      "id": "",
+      "top": 10688,
+      "height": 1216
+    },
+    {
+      "index": 9,
+      "heading": "Ask about Sunday workshops",
+      "id": "workshops",
+      "top": 11904,
+      "height": 807
+    },
+    {
+      "index": 10,
+      "heading": "The art of pre-pleating and draping.",
+      "id": "",
+      "top": 12711,
+      "height": 1231
+    },
+    {
+      "index": 11,
+      "heading": "A closer look at beauty and care.",
+      "id": "gallery",
+      "top": 13942,
+      "height": 1034
+    },
+    {
+      "index": 12,
+      "heading": "Real experiences. Shared with permission.",
+      "id": "",
+      "top": 14976,
+      "height": 996
+    },
+    {
+      "index": 13,
+      "heading": "Questions before you book or enrol?",
+      "id": "",
+      "top": 15972,
+      "height": 1393
+    },
+    {
+      "index": 14,
+      "heading": "Your beauty journey starts with a conversation.",
+      "id": "contact",
+      "top": 17365,
+      "height": 895
+    }
+  ],
+  "metrics": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "documentHeight": 19376,
+    "horizontalOverflow": false,
+    "h1": {
+      "text": "Salon Care.\nProfessional Training.",
+      "width": 326,
+      "height": 118.78125,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "right": 358
+    }
+  }
+}
