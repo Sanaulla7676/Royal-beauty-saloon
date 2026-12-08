@@ -95,33 +95,13 @@ export function Navigation() {
               </span>
             </Link>
 
-            {/* WhatsApp, call and appointment actions */}
-            <div className="flex items-center gap-1 sm:gap-2 lg:order-3 lg:shrink-0 lg:gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Royal Beauty at 6362253633"
-                title="WhatsApp"
-                className={`p-2 transition-colors duration-700 ease-in-out ${iconColor}`}
-              >
-                <MessageCircle className="h-5 w-5 stroke-[1.5]" />
-              </a>
-
-              <a
-                href={phoneUrl}
-                aria-label="Call Royal Beauty at 6362253633"
-                title="Call Royal Beauty"
-                className={`p-2 transition-colors duration-700 ease-in-out ${iconColor}`}
-              >
-                <Phone className="h-5 w-5 stroke-[1.5]" />
-              </a>
-
+            {/* Header appointment action only */}
+            <div className="flex items-center lg:order-3 lg:shrink-0">
               <a
                 href={appointmentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`hidden sm:inline-flex items-center justify-center px-4 lg:px-5 py-3 text-[10px] lg:text-xs tracking-[0.15em] uppercase whitespace-nowrap transition-colors duration-700 ease-in-out ${appointmentButtonColor}`}
+                className={`hidden sm:inline-flex items-center justify-center rounded-full px-5 lg:px-6 py-3 text-[10px] lg:text-xs tracking-[0.15em] uppercase whitespace-nowrap transition-all duration-500 hover:shadow-md ${appointmentButtonColor}`}
               >
                 Book Appointment
               </a>
@@ -130,6 +110,31 @@ export function Navigation() {
         </nav>
       </motion.header>
 
+      {/* Fixed contact actions: kept outside the header for quick access */}
+      <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-30 flex flex-col items-end gap-3">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Send a WhatsApp enquiry to Royal Beauty Salon and Academy"
+          className="group inline-flex items-center gap-3 rounded-full bg-[#25D366] pl-4 pr-5 py-3 text-white shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
+            <MessageCircle className="h-5 w-5" />
+          </span>
+          <span className="text-xs font-medium tracking-[0.08em] uppercase">WhatsApp Inquiry</span>
+        </a>
+        <a
+          href={phoneUrl}
+          aria-label="Call Royal Beauty Salon and Academy"
+          className="group inline-flex items-center gap-3 rounded-full bg-black pl-4 pr-5 py-3 text-white shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
+            <Phone className="h-5 w-5" />
+          </span>
+          <span className="text-xs font-medium tracking-[0.08em] uppercase">Call Now</span>
+        </a>
+      </div>
       {/* Mobile menu */}
       <AnimatePresence>
         {isMenuOpen && (
@@ -175,28 +180,12 @@ export function Navigation() {
                   </Link>
                 ))}
 
-                <div className="border-t border-border pt-6 mt-2 flex flex-col gap-5">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm tracking-[0.12em] uppercase text-foreground/70 hover:text-foreground"
-                  >
-                    <MessageCircle className="h-5 w-5" />
-                    WhatsApp: 6362253633
-                  </a>
-                  <a
-                    href={phoneUrl}
-                    className="flex items-center gap-3 text-sm tracking-[0.12em] uppercase text-foreground/70 hover:text-foreground"
-                  >
-                    <Phone className="h-5 w-5" />
-                    Call: 6362253633
-                  </a>
+                <div className="border-t border-border pt-6 mt-2">
                   <a
                     href={appointmentUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center bg-foreground text-background px-5 py-4 text-xs tracking-[0.16em] uppercase"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-foreground text-background px-5 py-4 text-xs tracking-[0.16em] uppercase"
                   >
                     Book Appointment
                   </a>
@@ -209,6 +198,7 @@ export function Navigation() {
     </>
   )
 }
+
 
 
 
