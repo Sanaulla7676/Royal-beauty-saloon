@@ -77,11 +77,23 @@ export function HeroSection() {
             intro
             opacity={0.62}
           />
-          <h1 className="absolute bottom-[12%] left-[6%] z-10 max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-[#342116] [text-shadow:0_2px_12px_rgba(255,245,230,0.72)] sm:text-5xl lg:text-7xl">
+          <motion.h1
+            initial={{ left: "50%", top: "50%", x: "-50%", y: "-50%", opacity: 0, textAlign: "center" }}
+            animate={{ left: "6%", top: "88%", x: "0%", y: "-100%", opacity: 1, textAlign: "left" }}
+            transition={{
+              left: { duration: 1.35, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
+              top: { duration: 1.35, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
+              x: { duration: 1.35, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
+              y: { duration: 1.35, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.55, delay: 0.15 },
+            }}
+            className="absolute z-10 w-[min(780px,84vw)] font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-[#342116] [text-shadow:0_2px_12px_rgba(255,245,230,0.72)] sm:text-5xl lg:text-7xl"
+          >
             Turn Your Passion for Beauty Into a Profession.
-          </h1>
+          </motion.h1>
         </motion.div>
       )}
     </section>
   )
 }
+
