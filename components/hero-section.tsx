@@ -20,7 +20,7 @@ export function HeroSection() {
         className="h-full"
       >
         <div className="relative h-full w-full text-white">
-          <h1 className="absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-7xl">
+          <h1 className="absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
             Beauty That Begins With You.
           </h1>
 
@@ -34,3 +34,4 @@ export function HeroSection() {
     </section>
   )
 }
+
