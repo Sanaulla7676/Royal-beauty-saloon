@@ -3,13 +3,11 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MessageCircle, Phone, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 const contactNumber = "916362253633"
-const whatsappUrl = `https://wa.me/${contactNumber}?text=Hello%20Royal%20Beauty%20Salon%20%26%20Academy%2C%20I%20would%20like%20to%20enquire.`
 const appointmentUrl = `https://wa.me/${contactNumber}?text=Hello%20Royal%20Beauty%20Salon%20%26%20Academy%2C%20I%20would%20like%20to%20book%20a%20salon%20appointment.`
-const phoneUrl = "tel:+916362253633"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -56,7 +54,6 @@ export function Navigation() {
       >
         <nav className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex h-16 lg:h-20 items-center justify-between gap-5">
-            {/* Mobile menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={`lg:hidden p-2 -ml-2 transition-colors duration-700 ease-in-out ${iconColor}`}
@@ -66,7 +63,6 @@ export function Navigation() {
               {isMenuOpen ? <X className="h-5 w-5 stroke-[1.5]" /> : <Menu className="h-5 w-5 stroke-[1.5]" />}
             </button>
 
-            {/* Desktop navigation */}
             <div className="hidden lg:order-2 lg:flex lg:flex-1 items-center justify-center gap-5 xl:gap-7">
               {navLinks.map((link) => (
                 <Link
@@ -81,7 +77,6 @@ export function Navigation() {
               ))}
             </div>
 
-            {/* Royal Beauty branding */}
             <Link
               href="/"
               aria-label="Royal Beauty Salon and Academy home"
@@ -95,7 +90,6 @@ export function Navigation() {
               </span>
             </Link>
 
-            {/* Header appointment action only */}
             <div className="flex items-center lg:order-3 lg:shrink-0">
               <a
                 href={appointmentUrl}
@@ -110,27 +104,6 @@ export function Navigation() {
         </nav>
       </motion.header>
 
-      {/* Compact circular contact actions */}
-      <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-30 flex flex-col items-center gap-3">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Send a WhatsApp enquiry to Royal Beauty Salon and Academy"
-          title="WhatsApp Inquiry"
-          className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition-all duration-300 hover:scale-110 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
-        >
-          <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" />
-        </a>
-        <a
-          href={phoneUrl}
-          aria-label="Call Royal Beauty Salon and Academy"
-          title="Call Now"
-          className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-black text-white shadow-lg shadow-black/20 transition-all duration-300 hover:scale-110 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
-        >
-          <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
-        </a>
-      </div>      {/* Mobile menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -152,11 +125,7 @@ export function Navigation() {
             >
               <div className="flex items-center justify-between h-16 px-6 border-b border-border">
                 <span className="font-serif text-lg tracking-[0.16em] uppercase">Royal Beauty</span>
-                <button
-                  onClick={() => setIsMenuOpen(false)}
-                  className="p-2 -mr-2"
-                  aria-label="Close menu"
-                >
+                <button onClick={() => setIsMenuOpen(false)} className="p-2 -mr-2" aria-label="Close menu">
                   <X className="h-5 w-5 stroke-[1.5]" />
                 </button>
               </div>
@@ -193,9 +162,3 @@ export function Navigation() {
     </>
   )
 }
-
-
-
-
-
-

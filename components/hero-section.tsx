@@ -1,8 +1,6 @@
 ﻿"use client"
 
-import Link from "next/link"
 import { assetPath } from "@/lib/asset-path"
-import { Button } from "@/components/ui/button"
 import ScrollExpand from "@/components/ScrollExpand"
 
 export function HeroSection() {
@@ -27,26 +25,9 @@ export function HeroSection() {
           </h1>
 
           <div className="absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
-            <p className="mb-9 max-w-xl text-sm leading-relaxed tracking-wide text-white/90 sm:text-base lg:text-lg">
+            <p className="max-w-xl text-sm leading-relaxed tracking-wide text-white/90 sm:text-base lg:text-lg">
               Discover personalised salon services, expert beauty care and a moment made entirely for you.
             </p>
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="group relative overflow-hidden rounded-full border border-white/65 bg-white/20 px-8 py-6 text-xs tracking-[0.08em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_8px_30px_rgba(0,0,0,0.16)] backdrop-blur-2xl transition-all duration-500 before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-b before:from-white/25 before:to-transparent before:opacity-80 hover:border-white/80 hover:bg-white/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_12px_36px_rgba(0,0,0,0.22)] sm:text-sm"
-              >
-                <Link href="/#salon-services">View Salon Services</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="group relative overflow-hidden rounded-full border border-white/45 bg-white/10 px-8 py-6 text-xs tracking-[0.08em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl transition-all duration-500 before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-b before:from-white/20 before:to-transparent before:opacity-80 hover:border-white/70 hover:bg-white/20 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_12px_36px_rgba(0,0,0,0.2)] sm:text-sm"
-              >
-                <Link href="/#academy">Explore Academy Courses</Link>
-              </Button>
-            </div>
           </div>
         </div>
       </ScrollExpand>
