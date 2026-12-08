@@ -1,11 +1,10 @@
-﻿"use client"
+"use client"
 
 import Link from "next/link"
 import Image from "next/image"
 import { assetPath } from "@/lib/asset-path"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -18,7 +17,7 @@ export function HeroSection() {
           transition={{ duration: 1, delay: 0.5 }}
           className="text-background -rotate-90 whitespace-nowrap"
         >
-          <span className="text-xs tracking-[0.1em]">Salon Care Ã¢â‚¬Â¢ Professional Training</span>
+          <span className="text-xs tracking-[0.1em]">Salon Care â€¢ Professional Training</span>
         </motion.div>
       </div>
 
@@ -62,7 +61,6 @@ export function HeroSection() {
   >
     <Link href="/#salon-services" className="group">
       View Salon Services
-      <ArrowRight className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-1" />
     </Link>
   </Button>
 </motion.div>
@@ -75,7 +73,6 @@ export function HeroSection() {
   >
     <Link href="/#academy" className="group">
       Explore Academy Courses
-      <ArrowRight className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-1" />
     </Link>
   </Button>
 </motion.div>
