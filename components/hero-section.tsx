@@ -1,37 +1,87 @@
 ﻿"use client"
 
+import { useEffect, useState } from "react"
+import { motion } from "framer-motion"
 import { assetPath } from "@/lib/asset-path"
 import ScrollExpand from "@/components/ScrollExpand"
+import Beams from "@/components/Beams"
 
 export function HeroSection() {
-  return (
-    <section className="relative h-screen min-h-[680px] w-full">
-      <ScrollExpand
-        src={assetPath("/royal-beauty-hero.png")}
-        alt="Close-up beauty portrait highlighting professional makeup and skincare"
-        title="Beauty That Begins With You."
-        autoplayDuration={2400}
-        startWidth={42}
-        startHeight={58}
-        startRadius={24}
-        endRadius={0}
-        mediaZoom={1.35}
-        overlayScrim={0.48}
-        className="h-full"
-      >
-        <div className="relative h-full w-full text-white">
-          <h1 className="absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
-            Beauty That Begins With You.
-          </h1>
+  const [showCourseSlide, setShowCourseSlide] = useState(false)
 
-          <div className="absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
-            <p className="max-w-xl text-sm leading-relaxed tracking-wide text-white/90 sm:text-base lg:text-lg">
-              Discover personalised salon services, expert beauty care and a moment made entirely for you.
-            </p>
+  useEffect(() => {
+    // Let the opening salon reveal finish, then wait exactly one second.
+    const timer = window.setTimeout(() => setShowCourseSlide(true), 2400 + 1000)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  return (
+    <section className="relative h-screen min-h-[680px] w-full overflow-hidden">
+      <div className="absolute inset-0">
+        <ScrollExpand
+          src={assetPath("/royal-beauty-hero.png")}
+          alt="Close-up beauty portrait highlighting professional makeup and skincare"
+          title="Beauty That Begins With You."
+          autoplayDuration={2400}
+          startWidth={42}
+          startHeight={58}
+          startRadius={24}
+          endRadius={0}
+          mediaZoom={1.35}
+          overlayScrim={0.48}
+          className="h-full"
+        >
+          <div className="relative h-full w-full text-white">
+            <h1 className="absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
+              Beauty That Begins With You.
+            </h1>
+            <div className="absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+              <p className="max-w-xl text-sm leading-relaxed tracking-wide text-white/90 sm:text-base lg:text-lg">
+                Discover personalised salon services, expert beauty care and a moment made entirely for you.
+              </p>
+            </div>
           </div>
-        </div>
-      </ScrollExpand>
+        </ScrollExpand>
+      </div>
+
+      {showCourseSlide && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.1, ease: "easeInOut" }}
+          className="absolute inset-0 z-10 overflow-hidden"
+        >
+          <img
+            src={assetPath("/beauty-course-hero.png")}
+            alt="Beauty academy student portrait"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#6d4a32]/10 via-transparent to-[#2b1a13]/10" />
+          <Beams
+            className="absolute inset-0"
+            color="#fff1dc"
+            beamWidth={170}
+            rotation={24}
+            speed={0.65}
+            waveLength={260}
+            depth={0.8}
+            sharpness={0.72}
+            twist={0.18}
+            fillLight={0.22}
+            glow={0.42}
+            brightness={1.15}
+            grain={0.16}
+            quality={0.65}
+            mouseInteraction
+            mouseStrength={0.55}
+            intro
+            opacity={0.62}
+          />
+          <h1 className="absolute bottom-[12%] left-[6%] z-10 max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-[#342116] [text-shadow:0_2px_12px_rgba(255,245,230,0.72)] sm:text-5xl lg:text-7xl">
+            Turn Your Passion for Beauty Into a Profession.
+          </h1>
+        </motion.div>
+      )}
     </section>
   )
 }
-
