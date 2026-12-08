@@ -24,17 +24,29 @@ export function HeroSection() {
       {/* Right content - 80% */}
       <div className="flex-1 relative">
         {/* Royal Beauty hero image */}
-        <div className="absolute inset-0">
-          <Image
-            src={assetPath("/royal-beauty-hero.png")}
-            alt="Close-up beauty portrait highlighting professional makeup and skincare"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 78vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#14100E]/80 via-[#14100E]/55 to-[#14100E]/10" />
-        </div>
+        <motion.div
+          initial={{ clipPath: "inset(0 100% 0 0)" }}
+          animate={{ clipPath: "inset(0 0% 0 0)" }}
+          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 overflow-hidden"
+        >
+          <motion.div
+            initial={{ scale: 1.09 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={assetPath("/royal-beauty-hero.png")}
+              alt="Close-up beauty portrait highlighting professional makeup and skincare"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 78vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#14100E]/80 via-[#14100E]/55 to-[#14100E]/10" />
+          </motion.div>
+        </motion.div>
 
         {/* Content overlay */}
         <div className="relative z-10 h-full flex flex-col justify-end p-8 lg:p-16 pb-24 lg:pb-32">
@@ -50,7 +62,7 @@ export function HeroSection() {
               Learn something lasting.
             </h1>
             <p className="text-background/80 text-base lg:text-lg tracking-wide mb-10 max-w-md leading-relaxed">
-              From thoughtful salon services to professional beauty learning, find your next step at Royal Beauty.
+              Discover personalised salon services, expert beauty care and a moment made entirely for you.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
