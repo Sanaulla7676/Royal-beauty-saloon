@@ -15,7 +15,7 @@ const services = [
 
 export function CollectionGrid() {
   return (
-    <section id="salon-services" className="py-24 lg:py-32 px-6 lg:px-8">
+    <section id="salon-services" className="apple-typography py-24 lg:py-32 px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-16 lg:mb-24">
           <h2 className="font-serif text-3xl lg:text-5xl mb-4">Salon Services</h2>

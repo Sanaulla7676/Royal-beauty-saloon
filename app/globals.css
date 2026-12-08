@@ -152,3 +152,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Apple-style San Francisco system typography, scoped to the salon services section. */
+.apple-typography {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.apple-typography h1,.apple-typography h2,.apple-typography h3,.apple-typography p,.apple-typography a,.apple-typography button,.apple-typography span {
+  font-family: inherit;
+}
+
