@@ -7,10 +7,10 @@ import { ProductCard } from "./product-card"
 const services = [
   { id: "hair-styling", name: "Hair Styling", image: "/salon-services/hair-styling.jpg", imageAlt: "Long layered hair styling", category: "Salon services" },
   { id: "makeup", name: "Makeup Services", image: "/salon-services/makeup.jpg", imageAlt: "Professional makeup look", category: "Beauty services" },
-  { id: "skin-care", name: "Skin and Facial Care", image: "/salon-services/skin-facial-care.jpg", imageAlt: "Skincare and facial care", category: "Skin care" },
-  { id: "bridal-occasion", name: "Bridal and Occasion Makeup", image: "/salon-services/bridal-occasion.jpg", imageAlt: "Bridal styling and occasion makeup", category: "Special occasions" },
-  { id: "personal-grooming", name: "Hair Spa and Treatment", image: "/salon-services/hair-spa-treatment.jpg", imageAlt: "Client receiving a hair spa treatment", category: "Hair care" },
-  { id: "beauty-consultation", name: "General Beauty Consultation", image: "/salon-services/beauty-consultation.jpg", imageAlt: "Beauty consultation portrait", category: "Personalised enquiry" },
+  { id: "skin-care", name: "Skin & Facial Care", image: "/salon-services/skin-facial-care.jpg", imageAlt: "Skincare and facial care", category: "Skin care" },
+  { id: "bridal-occasion", name: "Bridal Makeup", image: "/salon-services/bridal-occasion.jpg", imageAlt: "Bridal styling and occasion makeup", category: "Special occasions" },
+  { id: "personal-grooming", name: "Matrix Hair Spa", image: "/salon-services/hair-spa-treatment.jpg", imageAlt: "Client receiving a hair spa treatment", category: "Hair care" },
+  { id: "beauty-consultation", name: "D-Tan Facial", image: "/salon-services/beauty-consultation.jpg", imageAlt: "Beauty consultation portrait", category: "Personalised enquiry" },
 ]
 
 export function CollectionGrid() {

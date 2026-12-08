@@ -34,6 +34,14 @@ const serviceGroups = [
     ],
   },
   {
+    title: "Hair styling and makeup",
+    services: [
+      { name: "Hair Styling", price: null },
+      { name: "Makeup Services", price: null },
+      { name: "Bridal Makeup", price: null },
+    ],
+  },
+  {
     title: "Hair, massage and pedicure",
     services: [
       { name: "Matrix Hair Spa", price: "1,700" },
@@ -117,7 +125,7 @@ export function SalonServiceMenu() {
                   <div key={service.name} className="flex items-start justify-between gap-4 border-t border-border py-3">
                     <span className="text-sm leading-relaxed text-foreground/85">{service.name}</span>
                     <span className="shrink-0 text-sm font-medium tabular-nums text-foreground">
-                      {currency}{service.price}
+                      {service.price ? `${currency}${service.price}` : "Please enquire"}
                     </span>
                   </div>
                 ))}
