@@ -7,21 +7,17 @@ import ScrollExpand from "@/components/ScrollExpand"
 
 export function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[680px]">
+    <section className="relative h-screen min-h-[680px] w-full">
       <ScrollExpand
         src={assetPath("/royal-beauty-hero.png")}
         alt="Close-up beauty portrait highlighting professional makeup and skincare"
         title="Beauty That Begins With You."
-        scrollHint="SCROLL TO EXPERIENCE ROYAL BEAUTY"
-        useWindowScroll
+        autoplayDuration={2400}
         startWidth={42}
         startHeight={58}
         startRadius={24}
         endRadius={0}
         mediaZoom={1.35}
-        scrollDistance={1.15}
-        holdDistance={0.35}
-        smoothing={0.09}
         overlayScrim={0.48}
         className="h-full"
       >
