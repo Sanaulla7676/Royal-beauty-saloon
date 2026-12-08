@@ -110,32 +110,27 @@ export function Navigation() {
         </nav>
       </motion.header>
 
-      {/* Fixed contact actions: kept outside the header for quick access */}
-      <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-30 flex flex-col items-end gap-3">
+      {/* Compact circular contact actions */}
+      <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-30 flex flex-col items-center gap-3">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Send a WhatsApp enquiry to Royal Beauty Salon and Academy"
-          className="group inline-flex items-center gap-3 rounded-full bg-[#25D366] pl-4 pr-5 py-3 text-white shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+          title="WhatsApp Inquiry"
+          className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition-all duration-300 hover:scale-110 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
-            <MessageCircle className="h-5 w-5" />
-          </span>
-          <span className="text-xs font-medium tracking-[0.08em] uppercase">WhatsApp Inquiry</span>
+          <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" />
         </a>
         <a
           href={phoneUrl}
           aria-label="Call Royal Beauty Salon and Academy"
-          className="group inline-flex items-center gap-3 rounded-full bg-black pl-4 pr-5 py-3 text-white shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+          title="Call Now"
+          className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-black text-white shadow-lg shadow-black/20 transition-all duration-300 hover:scale-110 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-            <Phone className="h-5 w-5" />
-          </span>
-          <span className="text-xs font-medium tracking-[0.08em] uppercase">Call Now</span>
+          <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
         </a>
-      </div>
-      {/* Mobile menu */}
+      </div>      {/* Mobile menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -198,6 +193,7 @@ export function Navigation() {
     </>
   )
 }
+
 
 
 

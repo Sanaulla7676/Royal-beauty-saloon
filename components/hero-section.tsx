@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
 import Image from "next/image"
@@ -18,7 +18,7 @@ export function HeroSection() {
           transition={{ duration: 1, delay: 0.5 }}
           className="text-background -rotate-90 whitespace-nowrap"
         >
-          <span className="text-xs tracking-[0.1em]">Salon Care â€¢ Professional Training</span>
+          <span className="text-xs tracking-[0.1em]">Salon Care Ã¢â‚¬Â¢ Professional Training</span>
         </motion.div>
       </div>
 
@@ -53,12 +53,12 @@ export function HeroSection() {
             <p className="text-background/80 text-base lg:text-lg tracking-wide mb-10 max-w-md leading-relaxed">
               From thoughtful salon services to professional beauty learning, find your next step at Royal Beauty.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
   <Button
     asChild
     size="lg"
-    className="bg-background text-foreground hover:bg-background/90 px-8 py-6 text-xs sm:text-sm tracking-[0.08em]"
+    className="group relative overflow-hidden rounded-full border border-white/65 bg-white/20 text-white backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_8px_30px_rgba(0,0,0,0.16)] hover:bg-white/30 hover:border-white/80 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_12px_36px_rgba(0,0,0,0.22)] px-8 py-6 text-xs sm:text-sm tracking-[0.08em] transition-all duration-500 before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-b before:from-white/25 before:to-transparent before:opacity-80"
   >
     <Link href="/#salon-services" className="group">
       View Salon Services
@@ -71,7 +71,7 @@ export function HeroSection() {
     asChild
     size="lg"
     variant="outline"
-    className="border-background/70 bg-transparent text-background hover:bg-background/10 px-8 py-6 text-xs sm:text-sm tracking-[0.08em]"
+    className="group relative overflow-hidden rounded-full border border-white/45 bg-white/10 text-white backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_30px_rgba(0,0,0,0.14)] hover:bg-white/20 hover:border-white/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_12px_36px_rgba(0,0,0,0.2)] px-8 py-6 text-xs sm:text-sm tracking-[0.08em] transition-all duration-500 before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-b before:from-white/20 before:to-transparent before:opacity-80"
   >
     <Link href="/#academy" className="group">
       Explore Academy Courses
@@ -100,5 +100,6 @@ export function HeroSection() {
     </section>
   )
 }
+
 
 
