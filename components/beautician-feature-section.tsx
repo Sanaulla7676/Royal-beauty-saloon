@@ -14,7 +14,7 @@ export function BeauticianFeatureSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className="relative isolate min-h-[620px] overflow-hidden bg-[#F8F6F1] sm:min-h-[700px] lg:min-h-[760px]"
+      className="relative isolate min-h-[620px] overflow-hidden rounded-[28px] bg-[#F8F6F1] sm:min-h-[700px] lg:min-h-[760px]"
     >
       <motion.div
         initial={false}
@@ -39,7 +39,7 @@ export function BeauticianFeatureSection() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 0.12 }}
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#F8F6F1]/95 via-[#F8F6F1]/40 to-[#F8F6F1]/[0.02]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/35 to-black/0"
       />
 
       <div className="relative mx-auto min-h-[620px] max-w-[1600px] px-5 py-20 sm:min-h-[700px] sm:px-10 lg:min-h-[760px] lg:px-16">
@@ -61,14 +61,14 @@ export function BeauticianFeatureSection() {
           transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.42 }}
           className="absolute bottom-[8%] left-5 z-30 max-w-[58%] text-left sm:bottom-[9%] sm:left-10 sm:max-w-[380px] lg:left-16"
         >
-          <p className="max-w-md text-left text-sm leading-relaxed text-[#51483F] sm:text-base">
+          <p className="max-w-md text-left text-sm leading-relaxed text-white sm:text-base">
             Build practical beauty skills through professional training at Royal Beauty Academy.
           </p>
           <a
             href="https://wa.me/916362253633?text=Hello%20Royal%20Beauty%20Academy%2C%20I%20would%20like%20details%20about%20the%20Professional%20Beautician%20Course."
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center border-b border-[#8C5B39] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6E472D] transition-colors hover:text-[#B87542]"
+            className="mt-7 inline-flex items-center border-b border-white/80 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-white/75"
           >
             Enquire about the course <span aria-hidden="true" className="ml-3 text-base">↗</span>
           </a>
