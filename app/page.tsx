@@ -1,4 +1,4 @@
-﻿import { Navigation } from "@/components/navigation"
+import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
 import { CollectionGrid } from "@/components/collection-grid"
 import { SalonServiceMenu } from "@/components/salon-service-menu"
@@ -12,6 +12,7 @@ import {
   BeauticianCourseRoadmap,
   ComplimentaryCourseBenefits,
   SundayWorkshops,
+  SareeDrapingTraining,
   ProofOfWorkGallery,
   CustomerStudentTestimonials,
   RoyalBeautyFaq,
@@ -29,6 +30,9 @@ export default function Home() {
       </div>
       <div className="relative z-10 bg-background">
         <BeauticianFeatureSection />
+      </div>
+      <div className="relative z-10 bg-background">
+        <SareeDrapingTraining />
       </div>
       <div className="relative z-10 bg-background">
         <SalonServiceMenu />

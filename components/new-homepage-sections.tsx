@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Image from "next/image"
 
@@ -368,127 +368,70 @@ export function SundayWorkshops() {
 
 /* 12. Saree Draping Editorial */
 export function SareeDrapingTraining() {
-  const topics = [
-    "Hanger folding",
-    "Box folding",
-    "Semi folding",
-    "Single pleat folding",
-    "Bubble pleats",
-    "Folding with and without measurements",
-    "Tips, tricks and drape customisation",
-  ]
-
   return (
     <section
-      id="saree-draping"
-      className="relative overflow-hidden bg-[#F1EEE6] px-5 py-14 text-[#252C29] sm:px-8 sm:py-20 lg:py-24"
+      id="saree-draping-workshop"
+      aria-labelledby="saree-draping-title"
+      className="relative isolate min-h-[720px] overflow-hidden bg-[#F2EEE5] text-[#173F3B] sm:min-h-[780px] lg:min-h-[850px]"
     >
-      <span aria-hidden="true" className="pointer-events-none absolute left-6 top-7 font-serif text-4xl text-[#252C29] sm:left-10 sm:top-10">✦</span>
-      <span aria-hidden="true" className="pointer-events-none absolute right-6 top-7 font-serif text-4xl text-[#252C29] sm:right-10 sm:top-10">✦</span>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span className="absolute left-[7%] top-[13%] h-2.5 w-2.5 rotate-45 bg-[#B58D53]" />
+        <span className="absolute right-[8%] top-[12%] h-2 w-2 rotate-45 bg-[#B58D53]" />
+        <span className="absolute left-[12%] bottom-[13%] h-1.5 w-1.5 rounded-full bg-[#B58D53]/70" />
+      </div>
 
-      <div className="mx-auto max-w-6xl">
-        <div className="flex items-center justify-between border-b border-[#252C29]/20 pb-4 text-[9px] font-medium uppercase tracking-[0.2em] text-[#252C29]/75 sm:text-[11px]">
-          <span>Royal Beauty Academy</span>
-          <span className="hidden sm:block">Tradition · Technique · Artistry</span>
-          <span>Learn the craft</span>
-        </div>
-
-        <div className="relative mx-auto mt-12 max-w-[900px] sm:mt-16">
-          <div className="relative z-20 px-1 sm:px-4">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#252C29]/75 sm:text-xs">
-              The art of saree
-            </p>
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.75, ease: "easeOut" }}
-              className="whitespace-nowrap font-serif font-bold uppercase leading-[0.78] tracking-[-0.075em] text-[#246B68]"
-              style={{ fontSize: "clamp(3.8rem, 13.5vw, 9.5rem)" }}
-            >
-              DRAPING
-            </motion.h2>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
-            className="relative mx-auto -mt-2 aspect-[4/5] w-full max-w-[760px] overflow-hidden bg-[#D8D3C8] sm:-mt-5 sm:aspect-[5/6]"
+      <div className="relative mx-auto flex min-h-[720px] max-w-[1600px] items-center px-6 py-16 sm:min-h-[780px] sm:px-10 lg:min-h-[850px] lg:px-20">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.75, ease: "easeOut" }}
+          className="relative z-20 w-full max-w-[900px] pb-[310px] sm:pb-[360px] lg:pb-0"
+        >
+          <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#173F3B]/65 sm:text-xs">
+            Royal Beauty Academy
+          </p>
+          <h2
+            id="saree-draping-title"
+            className="w-fit max-w-full bg-cover bg-center bg-clip-text font-serif font-bold uppercase leading-[0.78] tracking-[-0.085em] text-transparent"
+            style={{
+              backgroundImage: "url(" + assetPath("/saree-fabric-texture.png") + ")",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              fontSize: "clamp(5.2rem, 17.8vw, 15.5rem)",
+            }}
           >
-            <Image
-              src={assetPath("/saree-draping-editorial.jpg")}
-              alt="Woman carefully displaying and arranging the flowing folds of a traditional saree"
-              fill
-              priority={false}
-              sizes="(max-width: 640px) 100vw, 760px"
-              className="object-cover object-center"
-            />
-          </motion.div>
+            SAREE
+          </h2>
+          <p className="mt-5 max-w-[780px] font-sans text-[clamp(1.65rem,5.4vw,4.8rem)] font-semibold uppercase leading-[0.95] tracking-[-0.055em] text-[#173F3B] sm:mt-7">
+            Draping Workshop
+          </p>
+          <a
+            href={whatsapp("Hello Royal Beauty Academy, I would like to enquire about the Saree Draping Workshop, including the techniques covered, class schedule and enrolment details.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-12 items-center gap-4 border border-[#B58D53] bg-[#173F3B] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F7F3EA] shadow-[0_8px_24px_rgba(23,63,59,0.12)] transition-colors duration-300 hover:bg-[#245A54] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B58D53] sm:mt-10 sm:px-8 sm:text-xs"
+          >
+            Enquire Now <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </motion.div>
 
-          <div className="mx-auto mt-8 grid max-w-[760px] gap-6 sm:mt-10 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-              <p className="font-serif text-2xl leading-tight text-[#252C29] sm:text-3xl">
-                Every fold tells a story.
-              </p>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#252C29]/75 sm:text-base">
-                Learn the techniques behind graceful saree draping and pre-pleating through practical, step-by-step training.
-              </p>
-            </div>
-            <p className="text-[9px] uppercase tracking-[0.2em] text-[#252C29]/60 sm:text-right">
-              Learn · Practise · Perfect
-            </p>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-14 max-w-6xl border-t border-[#252C29]/25 pt-8 sm:mt-20 sm:pt-10">
-          <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#246B68]">
-                Inside the class
-              </p>
-              <h3 className="mt-3 max-w-sm font-serif text-3xl leading-tight text-[#252C29] sm:text-4xl">
-                Techniques you will learn.
-              </h3>
-            </div>
-            <div className="grid gap-x-10 sm:grid-cols-2">
-              {topics.map((topic, index) => (
-                <motion.div
-                  key={topic}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.045 }}
-                  className="flex items-start gap-4 border-t border-[#252C29]/20 py-4"
-                >
-                  <span className="pt-0.5 text-[10px] tabular-nums text-[#246B68]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm leading-relaxed text-[#252C29]/85">{topic}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-4 border-t border-[#252C29]/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-xs leading-relaxed text-[#252C29]/65">
-              Interested in learning? Contact the academy for class format, syllabus and enrolment details.
-            </p>
-            <a
-              href={whatsapp("Hello Royal Beauty Academy, I would like details about Saree Draping and Pre-Pleating training, including the syllabus, class format and enrolment.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-3 border-b border-[#246B68] pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#246B68] transition-colors hover:text-[#173F3D]"
-            >
-              Enquire about training <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-
-        <p className="mt-8 text-center text-[9px] tracking-wide text-[#252C29]/45">
-          Editorial photograph by Sunannya Das · Pexels
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, delay: 0.12, ease: "easeOut" }}
+          className="pointer-events-none absolute bottom-0 right-[-10%] z-10 h-[62%] w-[92%] sm:right-[-2%] sm:h-[72%] sm:w-[72%] lg:right-0 lg:h-full lg:w-[53%]"
+        >
+          <Image
+            src={assetPath("/saree-model-cutout.png")}
+            alt="Model wearing a teal silk saree with intricate gold border detailing"
+            fill
+            priority={false}
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 53vw"
+            className="object-contain object-bottom"
+          />
+        </motion.div>
       </div>
     </section>
   )
