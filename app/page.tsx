@@ -12,7 +12,6 @@ import {
   BeauticianCourseRoadmap,
   ComplimentaryCourseBenefits,
   SundayWorkshops,
-  SareeDrapingTraining,
   ProofOfWorkGallery,
   CustomerStudentTestimonials,
   RoyalBeautyFaq,
@@ -30,9 +29,6 @@ export default function Home() {
       </div>
       <div className="relative z-10 bg-background">
         <BeauticianFeatureSection />
-      </div>
-      <div className="relative z-10 bg-background">
-        <SareeDrapingTraining />
       </div>
       <div className="relative z-10 bg-background">
         <SalonServiceMenu />
