@@ -4,8 +4,6 @@ import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import { assetPath } from "@/lib/asset-path"
 
-const heading = "Beautician"
-
 export function BeauticianFeatureSection() {
   const reduceMotion = useReducedMotion()
 
@@ -18,7 +16,6 @@ export function BeauticianFeatureSection() {
       transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
       className="relative isolate min-h-[620px] overflow-hidden bg-[#F8F6F1] sm:min-h-[700px] lg:min-h-[760px]"
     >
-      {/* Student photograph: reveal first, then settle into a subtle zoom. */}
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, scale: 1.07 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -36,7 +33,6 @@ export function BeauticianFeatureSection() {
         />
       </motion.div>
 
-      {/* The left stays lighter for legible type; the right lets the class photo show through. */}
       <motion.div
         aria-hidden="true"
         initial={reduceMotion ? false : { opacity: 0 }}
@@ -47,30 +43,16 @@ export function BeauticianFeatureSection() {
       />
 
       <div className="relative mx-auto flex min-h-[620px] max-w-[1600px] items-center px-5 py-20 sm:min-h-[700px] sm:px-10 lg:min-h-[760px] lg:px-16">
-        <div className="relative z-10 w-full pb-36 sm:pb-44 lg:pb-0">
-          <h2
-            aria-label={heading}
-            className="max-w-[1100px] font-sans text-[clamp(3.4rem,12.2vw,11.5rem)] font-black uppercase leading-[0.78] tracking-[-0.085em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.28)]"
+        <div className="relative z-30 w-full pb-36 sm:pb-44 lg:pb-0">
+          <motion.h2
+            initial={reduceMotion ? false : { opacity: 0, y: 55, clipPath: "inset(0 0 100% 0)" }}
+            whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="relative block w-full max-w-[1100px] overflow-visible pb-[0.12em] font-sans text-[clamp(3.1rem,12.2vw,11.5rem)] font-black uppercase leading-[0.9] tracking-[-0.075em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.32)]"
           >
-            <span aria-hidden="true" className="inline-flex overflow-hidden pb-[0.12em]">
-              {Array.from(heading).map((letter, index) => (
-                <motion.span
-                  key={`${letter}-${index}`}
-                  initial={reduceMotion ? false : { y: "115%", opacity: 0, rotate: 5 }}
-                  whileInView={{ y: "0%", opacity: 1, rotate: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.72,
-                    delay: reduceMotion ? 0 : 0.16 + index * 0.055,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="inline-block"
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </span>
-          </h2>
+            BEAUTICIAN
+          </motion.h2>
 
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -92,7 +74,6 @@ export function BeauticianFeatureSection() {
           </motion.div>
         </div>
 
-        {/* Tutor portrait enters independently from the lower-right foreground. */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, x: 42, y: 34, scale: 0.97 }}
           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
