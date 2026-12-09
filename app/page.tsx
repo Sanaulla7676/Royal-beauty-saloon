@@ -2,6 +2,7 @@ import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
 import { CollectionGrid } from "@/components/collection-grid"
 import { SalonServiceMenu } from "@/components/salon-service-menu"
+import { BeauticianFeatureSection } from "@/components/beautician-feature-section"
 import { HeritageSection } from "@/components/heritage-section"
 import { PremiumFooter } from "@/components/premium-footer"
 import {
