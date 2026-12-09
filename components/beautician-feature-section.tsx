@@ -49,7 +49,7 @@ export function BeauticianFeatureSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-0 right-0 top-[15%] z-30 block w-full max-w-full whitespace-nowrap pb-[0.12em] text-center font-sans text-[clamp(3rem,13vw,12rem)] font-black uppercase leading-[0.95] tracking-[-0.075em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.32)]"
+          className="absolute left-0 right-0 top-[15%] z-30 block w-full max-w-full whitespace-nowrap pb-[0.12em] text-center font-sans text-[clamp(3rem,13vw,12rem)] font-black uppercase leading-[0.95] tracking-[-0.075em] bg-gradient-to-b from-white via-[#FFFDF2] to-[#F4C95D] bg-clip-text text-transparent [text-shadow:0_2px_0_#C6A24B,0_4px_0_#A98235,0_7px_12px_rgba(0,0,0,0.42),0_14px_22px_rgba(0,0,0,0.26)]"
         >
           BEAUTICIAN
         </motion.h2>
