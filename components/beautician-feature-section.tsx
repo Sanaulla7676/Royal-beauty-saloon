@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
@@ -17,7 +17,7 @@ export function BeauticianFeatureSection() {
       className="relative isolate min-h-[620px] overflow-hidden bg-[#F8F6F1] sm:min-h-[700px] lg:min-h-[760px]"
     >
       <motion.div
-        initial={reduceMotion ? false : { opacity: 1, y: 32 }}
+        initial={false}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: reduceMotion ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
@@ -35,45 +35,44 @@ export function BeauticianFeatureSection() {
 
       <motion.div
         aria-hidden="true"
-        initial={reduceMotion ? false : { opacity: 1, y: 32 }}
+        initial={false}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 0.12 }}
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#F8F6F1]/80 via-[#F8F6F1]/38 to-[#F8F6F1]/[0.08]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#F8F6F1]/95 via-[#F8F6F1]/40 to-[#F8F6F1]/[0.02]"
       />
 
-      <div className="relative mx-auto flex min-h-[620px] max-w-[1600px] items-center px-5 py-20 sm:min-h-[700px] sm:px-10 lg:min-h-[760px] lg:px-16">
-        <div className="relative z-30 w-full pb-36 text-center sm:pb-44 lg:pb-0">
-          <motion.h2
-            aria-label="Beautician"
-            initial={reduceMotion ? false : { opacity: 1, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="block w-full max-w-full whitespace-nowrap pb-[0.12em] font-sans text-[clamp(3rem,13vw,12rem)] text-center font-black uppercase leading-[0.95] tracking-[-0.075em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.32)]"
-          >
-            BEAUTICIAN
-          </motion.h2>
+      <div className="relative mx-auto min-h-[620px] max-w-[1600px] px-5 py-20 sm:min-h-[700px] sm:px-10 lg:min-h-[760px] lg:px-16">
+        <motion.h2
+          aria-label="Beautician"
+          initial={reduceMotion ? false : { opacity: 1, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-0 right-0 top-[15%] z-30 block w-full max-w-full whitespace-nowrap pb-[0.12em] text-center font-sans text-[clamp(3rem,13vw,12rem)] font-black uppercase leading-[0.95] tracking-[-0.075em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.32)]"
+        >
+          BEAUTICIAN
+        </motion.h2>
 
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 1, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.42 }}
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 1, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.42 }}
+          className="absolute bottom-[8%] left-5 z-30 max-w-[58%] text-left sm:bottom-[9%] sm:left-10 sm:max-w-[380px] lg:left-16"
+        >
+          <p className="max-w-md text-left text-sm leading-relaxed text-[#51483F] sm:text-base">
+            Build practical beauty skills through professional training at Royal Beauty Academy.
+          </p>
+          <a
+            href="https://wa.me/916362253633?text=Hello%20Royal%20Beauty%20Academy%2C%20I%20would%20like%20details%20about%20the%20Professional%20Beautician%20Course."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex items-center border-b border-[#8C5B39] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6E472D] transition-colors hover:text-[#B87542]"
           >
-            <p className="mx-auto mt-7 max-w-md text-center text-sm leading-relaxed text-[#51483F] sm:text-base">
-              Build practical beauty skills through professional training at Royal Beauty Academy.
-            </p>
-            <a
-              href="https://wa.me/916362253633?text=Hello%20Royal%20Beauty%20Academy%2C%20I%20would%20like%20details%20about%20the%20Professional%20Beautician%20Course."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center border-b border-[#8C5B39] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6E472D] transition-colors hover:text-[#B87542]"
-            >
-              Enquire about the course <span aria-hidden="true" className="ml-3 text-base">↗</span>
-            </a>
-          </motion.div>
-        </div>
+            Enquire about the course <span aria-hidden="true" className="ml-3 text-base">↗</span>
+          </a>
+        </motion.div>
 
         <motion.div
           initial={reduceMotion ? false : { opacity: 1, x: 28, y: 20, scale: 0.98 }}
