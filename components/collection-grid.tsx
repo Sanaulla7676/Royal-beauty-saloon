@@ -50,7 +50,7 @@ export function CollectionGrid() {
             items={menuItems}
             count={96}
             tileSize={0.72}
-            roundness={0.16}
+            roundness={0.42}
             zoom={1.72}
             pullBack={0.9}
             stretch={0.48}
