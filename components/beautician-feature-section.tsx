@@ -1,11 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { useRef } from "react"
 import { assetPath } from "@/lib/asset-path"
 
 export function BeauticianFeatureSection() {
   const reduceMotion = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] })
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["-11%", "11%"])
+  const tutorY = useTransform(scrollYProgress, [0, 1], ["9%", "-9%"])
 
   return (
     <motion.section
@@ -22,7 +27,8 @@ export function BeauticianFeatureSection() {
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: reduceMotion ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 scale-[1.04]"
+          style={reduceMotion ? undefined : { y: backgroundY }}
+          className="absolute inset-[-12%] scale-[1.04]"
         >
           <Image
             src={assetPath("/beautician-students.png")}
@@ -86,6 +92,7 @@ export function BeauticianFeatureSection() {
             whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.18 }}
             transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+            style={reduceMotion ? undefined : { y: tutorY }}
             className="absolute inset-0"
           >
             <Image

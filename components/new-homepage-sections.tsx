@@ -4,7 +4,8 @@ import Image from "next/image"
 
 import { assetPath } from "@/lib/asset-path"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { useRef } from "react"
 import {
   ArrowUpRight,
   CalendarDays,
@@ -368,17 +369,23 @@ export function SundayWorkshops() {
 
 /* 12. Saree Draping Editorial */
 export function SareeDrapingTraining() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] })
+  const modelY = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"])
+  const ornamentY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"])
   return (
     <section
+      ref={sectionRef}
       id="saree-draping-workshop"
       aria-labelledby="saree-draping-title"
       className="relative isolate min-h-[720px] overflow-hidden bg-[#F2EEE5] text-[#173F3B] sm:min-h-[780px] lg:min-h-[850px]"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <motion.div aria-hidden="true" style={reduceMotion ? undefined : { y: ornamentY }} className="pointer-events-none absolute inset-0 overflow-hidden">
         <span className="absolute left-[7%] top-[13%] h-2.5 w-2.5 rotate-45 bg-[#B58D53]" />
         <span className="absolute right-[8%] top-[12%] h-2 w-2 rotate-45 bg-[#B58D53]" />
         <span className="absolute left-[12%] bottom-[13%] h-1.5 w-1.5 rounded-full bg-[#B58D53]/70" />
-      </div>
+      </motion.div>
 
       <div className="relative mx-auto flex min-h-[720px] max-w-[1600px] items-center px-6 py-16 sm:min-h-[780px] sm:px-10 lg:min-h-[850px] lg:px-20">
         <motion.div
@@ -421,6 +428,7 @@ export function SareeDrapingTraining() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, delay: 0.12, ease: "easeOut" }}
+          style={reduceMotion ? undefined : { y: modelY }}
           className="pointer-events-none absolute bottom-0 right-[-10%] z-10 h-[62%] w-[92%] sm:right-[-2%] sm:h-[72%] sm:w-[72%] lg:right-0 lg:h-full lg:w-[53%]"
         >
           <Image
