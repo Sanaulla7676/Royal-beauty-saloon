@@ -29,14 +29,14 @@ export function CollectionGrid() {
   )
 
   return (
-    <section id="salon-services" className="apple-typography scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
-      <div className="mx-auto max-w-7xl">
+    <section id="salon-services" className="apple-typography scroll-mt-20 py-16 sm:py-20 lg:py-28">
+      <div className="w-full">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12"
+          className="mx-auto mb-8 max-w-2xl px-4 text-center sm:mb-10 sm:px-6 lg:mb-12 lg:px-8"
         >
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-primary-contrast">Discover your look</p>
           <h2 className="mb-3 font-serif text-3xl tracking-tight sm:text-4xl lg:text-5xl">Salon Services</h2>
@@ -45,7 +45,7 @@ export function CollectionGrid() {
           </p>
         </motion.div>
 
-        <div className="mx-auto h-[460px] w-full max-w-5xl overflow-hidden rounded-[1.75rem] border border-border/70 bg-[#171411] shadow-[0_24px_70px_rgba(34,25,15,0.12)] sm:h-[540px] lg:h-[620px]">
+        <div className="h-[460px] w-full max-w-none overflow-hidden rounded-none border-y border-border/70 bg-[#171411] shadow-[0_24px_70px_rgba(34,25,15,0.12)] sm:h-[540px] lg:h-[620px]">
           <InfiniteMenu
             items={menuItems}
             count={96}
@@ -67,7 +67,7 @@ export function CollectionGrid() {
           />
         </div>
 
-        <div className="mt-5 flex flex-col items-center justify-center gap-2 text-center sm:mt-6">
+        <div className="mt-5 flex flex-col items-center justify-center gap-2 px-4 text-center sm:mt-6">
           <p className="text-xs font-medium tracking-wide text-foreground/75">Drag or swipe to explore</p>
           <p className="text-xs text-muted-foreground">Select a service, then use the arrow to enquire on WhatsApp.</p>
         </div>
