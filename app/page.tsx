@@ -1,4 +1,5 @@
 import { Navigation } from "@/components/navigation"
+import { ScrollSectionReveal } from "@/components/scroll-section-reveal"
 import { HeroSection } from "@/components/hero-section"
 import { CollectionGrid } from "@/components/collection-grid"
 import { SalonServiceMenu } from "@/components/salon-service-menu"
@@ -25,56 +26,56 @@ export default function Home() {
       <Navigation />
       <HeroSection />
 
-      <div className="relative z-10 bg-background">
+      <ScrollSectionReveal>
         <CollectionGrid />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <BeauticianFeatureSection />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <SareeDrapingTraining />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <SalonServiceMenu />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <HeritageSection />
-      </div>
+      </ScrollSectionReveal>
 
-      <div className="relative z-10 bg-background">
+      <ScrollSectionReveal>
         <TrustCredibilityStrip />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <CustomerProblemsSolutions />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <AcademyCourseIntroduction />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <BeauticianCourseRoadmap />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <ComplimentaryCourseBenefits />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <SundayWorkshops />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <ProofOfWorkGallery />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <CustomerStudentTestimonials />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <RoyalBeautyFaq />
-      </div>
-      <div className="relative z-10 bg-background">
+      </ScrollSectionReveal>
+      <ScrollSectionReveal>
         <FinalConversionSection />
-      </div>
+      </ScrollSectionReveal>
 
-      <div className="relative z-10 bg-background">
+      <ScrollSectionReveal>
         <PremiumFooter />
-      </div>
+      </ScrollSectionReveal>
     </main>
   )
 }
