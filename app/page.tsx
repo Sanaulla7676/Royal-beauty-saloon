@@ -1,4 +1,4 @@
-import { Navigation } from "@/components/navigation"
+﻿import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
 import { CollectionGrid } from "@/components/collection-grid"
 import { SalonServiceMenu } from "@/components/salon-service-menu"
@@ -27,6 +27,9 @@ export default function Home() {
 
       <div className="relative z-10 bg-background">
         <CollectionGrid />
+      </div>
+      <div className="relative z-10 bg-background">
+        <BeauticianFeatureSection />
       </div>
       <div className="relative z-10 bg-background">
         <SalonServiceMenu />
