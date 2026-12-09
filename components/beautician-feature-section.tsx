@@ -53,8 +53,8 @@ export function BeauticianFeatureSection() {
           transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="absolute left-0 right-0 top-[18.75%] z-30 block w-full max-w-full whitespace-nowrap pb-[0.12em] text-center font-sans text-[clamp(3rem,13vw,12rem)] font-black uppercase leading-[0.95] tracking-[-0.075em] [text-shadow:0_2px_0_#C6A24B,0_4px_0_#A98235,0_7px_12px_rgba(0,0,0,0.42),0_14px_22px_rgba(0,0,0,0.26)]"
           style={{
-            color: '#FFE58A',
-            WebkitTextFillColor: '#FFE58A',
+            color: '#FFFFFF',
+            WebkitTextFillColor: '#FFFFFF',
           }}
         >
           BEAUTICIAN
