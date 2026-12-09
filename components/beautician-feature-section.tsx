@@ -10,18 +10,18 @@ export function BeauticianFeatureSection() {
   return (
     <motion.section
       id="beautician-course"
-      initial={reduceMotion ? false : { opacity: 0, y: 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={false}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
       className="relative isolate min-h-[620px] overflow-hidden bg-[#F8F6F1] sm:min-h-[700px] lg:min-h-[760px]"
     >
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, scale: 1.07 }}
-        whileInView={{ opacity: 1, scale: 1 }}
+        initial={false}
+        whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: reduceMotion ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 -z-20"
+        className="absolute inset-0 -z-20 scale-[1.04]"
       >
         <Image
           src={assetPath("/beautician-students.png")}
@@ -35,7 +35,7 @@ export function BeauticianFeatureSection() {
 
       <motion.div
         aria-hidden="true"
-        initial={reduceMotion ? false : { opacity: 0 }}
+        initial={false}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 0.12 }}
@@ -45,20 +45,21 @@ export function BeauticianFeatureSection() {
       <div className="relative mx-auto flex min-h-[620px] max-w-[1600px] items-center px-5 py-20 sm:min-h-[700px] sm:px-10 lg:min-h-[760px] lg:px-16">
         <div className="relative z-30 w-full pb-36 sm:pb-44 lg:pb-0">
           <motion.h2
-            initial={reduceMotion ? false : { opacity: 0, y: 55, clipPath: "inset(0 0 100% 0)" }}
-            whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            aria-label="Beautician"
+            initial={reduceMotion ? false : { opacity: 1, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative block w-full max-w-[1100px] overflow-visible pb-[0.12em] font-sans text-[clamp(3.1rem,12.2vw,11.5rem)] font-black uppercase leading-[0.9] tracking-[-0.075em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.32)]"
+            transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="block w-full max-w-full whitespace-nowrap pb-[0.12em] font-sans text-[clamp(2.65rem,10vw,10rem)] font-black uppercase leading-[0.95] tracking-[-0.075em] text-[#B87542] [text-shadow:0_5px_18px_rgba(54,34,20,0.32)]"
           >
             BEAUTICIAN
           </motion.h2>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 1, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.72 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.42 }}
           >
             <p className="mt-7 max-w-md text-sm leading-relaxed text-[#51483F] sm:text-base">
               Build practical beauty skills through professional training at Royal Beauty Academy.
@@ -75,10 +76,10 @@ export function BeauticianFeatureSection() {
         </div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: 42, y: 34, scale: 0.97 }}
+          initial={reduceMotion ? false : { opacity: 1, x: 28, y: 20, scale: 0.98 }}
           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.18 }}
-          transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute bottom-0 right-[-8%] z-20 h-[78%] w-[72%] sm:right-[-3%] sm:h-[88%] sm:w-[58%] lg:right-[3%] lg:h-[96%] lg:w-[42%]"
         >
           <Image
