@@ -1,6 +1,6 @@
-﻿"use client"
+"use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { assetPath } from "@/lib/asset-path"
 import ScrollExpand from "@/components/ScrollExpand"
@@ -8,6 +8,7 @@ import Beams from "@/components/Beams"
 
 export function HeroSection() {
   const [showCourseSlide, setShowCourseSlide] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     // Let the opening salon reveal finish, then wait exactly one second.
@@ -15,8 +16,41 @@ export function HeroSection() {
     return () => window.clearTimeout(timer)
   }, [])
 
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reducedMotion) return
+
+    let frame = 0
+    const updateReveal = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight)))
+        const eased = progress * progress * (3 - 2 * progress)
+        section.style.opacity = String(1 - eased)
+        section.style.transform = `translate3d(0, ${-2.5 * eased}vh, 0) scale(${1 - 0.055 * eased})`
+        section.style.filter = `blur(${2.5 * eased}px)`
+      })
+    }
+
+    updateReveal()
+    window.addEventListener("scroll", updateReveal, { passive: true })
+    window.addEventListener("resize", updateReveal)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", updateReveal)
+      window.removeEventListener("resize", updateReveal)
+    }
+  }, [])
+
   return (
-    <section className="relative h-screen min-h-[680px] w-full overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="sticky top-0 z-0 h-screen min-h-[680px] w-full overflow-hidden"
+      style={{ willChange: "opacity, transform, filter", transformOrigin: "center center" }}
+    >
       <div className="absolute inset-0">
         <ScrollExpand
           src={assetPath("/royal-beauty-hero.png")}
@@ -96,4 +130,3 @@ export function HeroSection() {
     </section>
   )
 }
-
