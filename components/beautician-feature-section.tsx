@@ -83,21 +83,23 @@ export function BeauticianFeatureSection() {
           </a>
         </motion.div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 1, x: 28, y: 20, scale: 0.98 }}
-          whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-0 right-[-8%] z-40 -translate-y-[7%] h-[97.5%] w-[72%] sm:right-[-3%] sm:h-[110%] sm:w-[58%] lg:right-[3%] lg:h-[120%] lg:w-[42%]"
-        >
-          <Image
-            src={assetPath("/beautician-tutor.png")}
-            alt="Professional Indian beauty tutor shown from behind"
-            fill
-            sizes="(max-width: 640px) 72vw, (max-width: 1024px) 58vw, 42vw"
-            className="object-contain object-bottom"
-          />
-        </motion.div>
+        <div className="pointer-events-none absolute bottom-0 right-[-8%] z-40 -translate-y-[7%] h-[97.5%] w-[72%] sm:right-[-3%] sm:h-[110%] sm:w-[58%] lg:right-[3%] lg:h-[120%] lg:w-[42%]">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 1, x: 28, y: 20, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={assetPath("/beautician-tutor.png")}
+              alt="Professional Indian beauty tutor shown from behind"
+              fill
+              sizes="(max-width: 640px) 72vw, (max-width: 1024px) 58vw, 42vw"
+              className="object-contain object-bottom"
+            />
+          </motion.div>
+        </div>
       </div>
     </motion.section>
   )
