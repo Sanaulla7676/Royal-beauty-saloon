@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
@@ -53,11 +53,8 @@ export function BeauticianFeatureSection() {
           transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="absolute left-0 right-0 top-[18.75%] z-30 block w-full max-w-full whitespace-nowrap pb-[0.12em] text-center font-sans text-[clamp(3rem,13vw,12rem)] font-black uppercase leading-[0.95] tracking-[-0.075em] [text-shadow:0_2px_0_#C6A24B,0_4px_0_#A98235,0_7px_12px_rgba(0,0,0,0.42),0_14px_22px_rgba(0,0,0,0.26)]"
           style={{
-            backgroundImage: 'linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 70%, #FFE58A 100%)',
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            color: 'transparent',
+            color: '#FFE58A',
+            WebkitTextFillColor: '#FFE58A',
           }}
         >
           BEAUTICIAN
@@ -79,11 +76,11 @@ export function BeauticianFeatureSection() {
             rel="noopener noreferrer"
             className="mt-7 inline-flex items-center border-b border-white/80 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-white/75"
           >
-            Enquire about the course <span aria-hidden="true" className="ml-3 text-base">↗</span>
+            Enquire about the course <span aria-hidden="true" className="ml-3 text-base">?</span>
           </a>
         </motion.div>
 
-        <div className="pointer-events-none absolute bottom-0 right-[-8%] z-40 -translate-y-[7%] h-[97.5%] w-[72%] sm:right-[-3%] sm:h-[110%] sm:w-[58%] lg:right-[3%] lg:h-[120%] lg:w-[42%]">
+        <div className="pointer-events-none absolute bottom-0 right-[-8%] z-40 h-[97.5%] w-[72%] sm:right-[-3%] sm:h-[110%] sm:w-[58%] lg:right-[3%] lg:h-[120%] lg:w-[42%]">
           <motion.div
             initial={reduceMotion ? false : { opacity: 1, x: 28, y: 20, scale: 0.98 }}
             whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
