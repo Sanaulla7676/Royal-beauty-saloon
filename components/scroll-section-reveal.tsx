@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 
@@ -25,6 +26,16 @@ export function ScrollSectionReveal({
   delay?: number
 }) {
   const reduceMotion = useReducedMotion()
+  const [isMobile, setIsMobile] = useState(false)
+  const isSalonMobileReveal = className.includes("rb-salon-mobile-reveal")
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)")
+    const update = () => setIsMobile(media.matches)
+    update()
+    media.addEventListener("change", update)
+    return () => media.removeEventListener("change", update)
+  }, [])
 
   return (
     <motion.div
@@ -32,7 +43,11 @@ export function ScrollSectionReveal({
       data-reveal-variant={variant}
       initial={reduceMotion ? false : initialStates[variant]}
       whileInView={reduceMotion ? undefined : { opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -6% 0px" }}
+      viewport={{
+        once: true,
+        amount: isSalonMobileReveal && isMobile ? 0.02 : 0.12,
+        margin: isSalonMobileReveal && isMobile ? "0px 0px 8% 0px" : "0px 0px -6% 0px",
+      }}
       transition={{
         duration: reduceMotion ? 0 : 0.32,
         delay: Math.min(Math.max(delay, 0), 0.08),

@@ -11,8 +11,6 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    // Keep the mobile hero visually stable; the secondary slide remains a desktop treatment.
-    if (window.matchMedia("(max-width: 767px)").matches) return
     const timer = window.setTimeout(() => setShowCourseSlide(true), 2400 + 1000)
     return () => window.clearTimeout(timer)
   }, [])
@@ -67,7 +65,7 @@ export function HeroSection() {
           className="h-full"
         >
           <div className="relative h-full w-full text-white">
-            <h1 className="absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
+            <h1 className="rb-primary-hero-title absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
               Beauty That Begins With You.
             </h1>
             <div className="absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
@@ -122,7 +120,7 @@ export function HeroSection() {
               y: { duration: 1.35, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
               opacity: { duration: 0.55, delay: 0.15 },
             }}
-            className="absolute z-10 w-[min(780px,84vw)] font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-[#342116] [text-shadow:0_2px_12px_rgba(255,245,230,0.72)] sm:text-5xl lg:text-7xl"
+            className="rb-course-slide-title absolute z-10 w-[min(780px,84vw)] font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-[#342116] [text-shadow:0_2px_12px_rgba(255,245,230,0.72)] sm:text-5xl lg:text-7xl"
           >
             Turn Your Passion for Beauty Into a Profession.
           </motion.h1>

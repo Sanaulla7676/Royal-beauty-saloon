@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
@@ -33,6 +34,16 @@ const serviceCategories = [
 ]
 
 export function SalonServiceMenu() {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)')
+    const update = () => setIsMobile(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
   return (
     <section
       id="service-menu"
@@ -54,7 +65,11 @@ export function SalonServiceMenu() {
             key={category.slug}
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{
+              once: true,
+              amount: isMobile ? 0.03 : 0.15,
+              margin: isMobile ? "0px 0px 10% 0px" : "0px",
+            }}
             transition={{ duration: 0.32, delay: index * 0.035, ease: "easeOut" }}
           >
             <Link

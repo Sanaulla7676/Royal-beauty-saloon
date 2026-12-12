@@ -29,7 +29,7 @@ export default function Home() {
       <ScrollSectionReveal variant="rise"><CollectionGrid /></ScrollSectionReveal>
       <ScrollSectionReveal variant="left"><BeauticianFeatureSection /></ScrollSectionReveal>
       <SareeDrapingTraining />
-      <ScrollSectionReveal variant="fade"><SalonServiceMenu /></ScrollSectionReveal>
+      <ScrollSectionReveal variant="fade" className="rb-salon-mobile-reveal"><SalonServiceMenu /></ScrollSectionReveal>
       <ScrollSectionReveal variant="scale"><SpecialPackages /></ScrollSectionReveal>
       <div className="apple-lower-site">
         <ScrollSectionReveal variant="right"><HeritageSection /></ScrollSectionReveal>
