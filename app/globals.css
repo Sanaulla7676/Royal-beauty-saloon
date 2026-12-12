@@ -761,21 +761,21 @@
   }
 
   /* Dedicated service, package and academy landing pages. */
-  .rb-landing-page > header {
+  .rb-landing-page > header.relative {
     min-height: 100svh !important;
     align-items: flex-end !important;
   }
 
-  .rb-landing-page > header > div.relative {
+  .rb-landing-page > header.relative > div.relative {
     padding: 104px 20px 38px !important;
   }
 
-  .rb-landing-page > header nav[aria-label="Breadcrumb"] {
+  .rb-landing-page > header.relative nav[aria-label="Breadcrumb"] {
     margin-bottom: 25px !important;
     line-height: 1.5;
   }
 
-  .rb-landing-page > header h1 {
+  .rb-landing-page > header.relative h1 {
     max-width: 100% !important;
     font-size: clamp(2.25rem, 9vw, 3.35rem) !important;
     line-height: 1.02 !important;
@@ -783,12 +783,12 @@
     overflow-wrap: anywhere;
   }
 
-  .rb-landing-page > header p {
+  .rb-landing-page > header.relative p {
     font-size: 14px !important;
     line-height: 1.65 !important;
   }
 
-  .rb-landing-page > header a {
+  .rb-landing-page > header.relative a {
     min-height: 48px;
     align-items: center;
     justify-content: center;
@@ -1184,5 +1184,138 @@
 
   .rb-home-page > header nav a:last-child {
     border: 1px solid rgba(29, 29, 31, 0.12);
+  }
+}
+
+
+
+/* Integrated Saree workshop experience: SF Pro system typography and clean white cutout stage. */
+.rb-saree-experience {
+  background: #fff;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.012em;
+}
+.rb-saree-experience h2,
+.rb-saree-experience h3,
+.rb-saree-experience h4,
+.rb-saree-experience p,
+.rb-saree-experience a,
+.rb-saree-experience strong,
+.rb-saree-experience span {
+  font-family: inherit;
+}
+.rb-saree-experience .rb-saree-hero {
+  min-height: 100svh;
+  background: #fff !important;
+}
+.rb-saree-experience .rb-saree-hero-inner {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+.rb-saree-experience .rb-saree-hero-copy {
+  max-width: 720px;
+}
+.rb-saree-experience .rb-saree-hero-portrait {
+  background: transparent !important;
+}
+.rb-saree-experience .rb-saree-hero-portrait img {
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+.rb-saree-experience .rb-saree-details {
+  background: #fff !important;
+  color: #1d1d1f !important;
+}
+.rb-saree-experience .rb-saree-details p {
+  color: inherit;
+}
+@media (max-width: 767px) {
+  .rb-saree-experience .rb-saree-hero {
+    min-height: 100svh !important;
+    overflow: hidden !important;
+  }
+  .rb-saree-experience .rb-saree-hero-inner {
+    display: block !important;
+    min-height: 100svh !important;
+    padding: 96px 18px 0 !important;
+  }
+  .rb-saree-experience .rb-saree-hero-copy {
+    position: relative !important;
+    z-index: 20 !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .rb-saree-experience .rb-saree-hero-copy h2 {
+    font-size: clamp(4.3rem, 18vw, 6.3rem) !important;
+    line-height: .8 !important;
+  }
+  .rb-saree-experience .rb-saree-hero-copy > p:nth-child(3) {
+    margin-top: 14px !important;
+    font-size: clamp(1.65rem, 7.1vw, 2.25rem) !important;
+    line-height: .96 !important;
+  }
+  .rb-saree-experience .rb-saree-hero-copy > p:nth-child(4) {
+    max-width: 82% !important;
+    margin-top: 16px !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+  .rb-saree-experience .rb-saree-hero-copy a {
+    min-height: 44px !important;
+    margin-top: 16px !important;
+    padding: 10px 14px !important;
+    font-size: 9px !important;
+  }
+  .rb-saree-experience .rb-saree-hero-portrait {
+    position: absolute !important;
+    right: -8% !important;
+    bottom: 0 !important;
+    z-index: 10 !important;
+    width: 92% !important;
+    height: 55% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    order: initial !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .rb-saree-experience .rb-saree-hero-portrait img {
+    border-radius: 0 !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+  .rb-saree-experience .rb-saree-details {
+    padding: 48px 18px 60px !important;
+  }
+  .rb-saree-experience .rb-saree-details h3 {
+    font-size: clamp(1.8rem, 8vw, 2.55rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.05em !important;
+  }
+  .rb-saree-experience .rb-saree-details .grid.grid-cols-2 {
+    gap: 9px !important;
+  }
+  .rb-saree-experience .rb-saree-details .grid.grid-cols-2 > div {
+    min-width: 0;
+    padding: 14px !important;
+  }
+  .rb-saree-experience .rb-saree-details .grid.grid-cols-2 strong {
+    font-size: 28px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .rb-saree-experience .rb-saree-hero-portrait {
+    right: 1.5% !important;
+    width: 52% !important;
+    height: 92% !important;
   }
 }

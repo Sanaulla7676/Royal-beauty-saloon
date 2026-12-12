@@ -7,7 +7,6 @@ import { SpecialPackages } from "@/components/special-packages"
 import { BeauticianFeatureSection } from "@/components/beautician-feature-section"
 import { HeritageSection } from "@/components/heritage-section"
 import { PremiumFooter } from "@/components/premium-footer"
-import { SareeWorkshopDetails } from "@/components/saree-workshop-details"
 import {
   TrustCredibilityStrip,
   CustomerProblemsSolutions,
@@ -30,7 +29,6 @@ export default function Home() {
       <ScrollSectionReveal><CollectionGrid /></ScrollSectionReveal>
       <ScrollSectionReveal><BeauticianFeatureSection /></ScrollSectionReveal>
       <ScrollSectionReveal><SareeDrapingTraining /></ScrollSectionReveal>
-      <ScrollSectionReveal><SareeWorkshopDetails /></ScrollSectionReveal>
       <ScrollSectionReveal><SalonServiceMenu /></ScrollSectionReveal>
       <ScrollSectionReveal><SpecialPackages /></ScrollSectionReveal>
       <div className="apple-lower-site">

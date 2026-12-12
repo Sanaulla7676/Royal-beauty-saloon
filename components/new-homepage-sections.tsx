@@ -14,6 +14,7 @@ import {
   MessageCircle,
   Phone,
   Video,
+  MapPin,
 } from "lucide-react"
 
 const phoneNumber = "916362253633"
@@ -368,82 +369,211 @@ export function SundayWorkshops() {
 }
 
 /* 12. Saree Draping Editorial */
+const sareeWorkshopSyllabus = [
+  "Different types of body measurements",
+  "Saree pre-pleating techniques",
+  "Professional ironing techniques",
+  "How to hide pins neatly",
+  "Perfect box-folding tricks",
+  "Self-draping and client draping",
+  "Fluffy pleats and hanger folding",
+  "Marketing skills for saree services",
+]
+
+const offlineWorkshopWhatsapp =
+  "https://wa.me/918951132528?text=" +
+  encodeURIComponent("Hello Royal Beauty Academy, I would like to enquire about the ₹999 one-day offline Saree Pre-Pleating and Box Folding Class in Kengeri. Please share the next session date and available details.")
+
+const onlineWorkshopWhatsapp = whatsapp(
+  "Hello Royal Beauty Academy, I would like details about the separate ₹499 online Saree Pre-Pleating Master Class."
+)
+
+/* 12. Saree Draping Editorial + integrated workshop syllabus */
 export function SareeDrapingTraining() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const heroRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] })
-  const modelY = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"])
-  const ornamentY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"])
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
+  const modelOpacity = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [1, 0.9, 0.3, 0])
+  const modelY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"])
+  const modelScale = useTransform(scrollYProgress, [0, 1], [1, 0.86])
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], [1, 1, 0.35, 0])
+
   return (
     <section
-      ref={sectionRef}
       id="saree-draping-workshop"
       aria-labelledby="saree-draping-title"
-      className="rb-saree-hero relative isolate min-h-[100svh] overflow-hidden bg-[#F2EEE5] text-[#173F3B] sm:min-h-[100svh] lg:min-h-[100svh]"
+      className="rb-saree-experience bg-white text-[#1d1d1f]"
     >
-      <motion.div aria-hidden="true" style={reduceMotion ? undefined : { y: ornamentY }} className="pointer-events-none absolute inset-0 overflow-hidden">
-        <span className="absolute left-[7%] top-[13%] h-2.5 w-2.5 rotate-45 bg-[#B58D53]" />
-        <span className="absolute right-[8%] top-[12%] h-2 w-2 rotate-45 bg-[#B58D53]" />
-        <span className="absolute left-[12%] bottom-[13%] h-1.5 w-1.5 rounded-full bg-[#B58D53]/70" />
-      </motion.div>
-
-      <div className="rb-saree-hero-inner relative mx-auto flex min-h-[100svh] max-w-[1600px] items-center px-6 py-16 sm:min-h-[100svh] sm:px-10 lg:min-h-[100svh] lg:px-20">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
-          className="rb-saree-hero-copy relative z-20 w-full max-w-[900px] pb-[310px] sm:pb-[360px] lg:pb-0"
-        >
-          <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#173F3B]/65 sm:text-xs">
-            Royal Beauty Academy
-          </p>
-          <h2
-            id="saree-draping-title"
-            className="w-fit max-w-full bg-cover bg-center bg-clip-text font-serif font-bold uppercase leading-[0.78] tracking-[-0.085em] text-transparent"
-            style={{
-              backgroundImage: "url(" + assetPath("/saree-fabric-texture.png") + ")",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontSize: "clamp(5.2rem, 17.8vw, 15.5rem)",
-            }}
+      <div
+        ref={heroRef}
+        className="rb-saree-hero relative isolate min-h-[100svh] overflow-hidden bg-white"
+      >
+        <div className="rb-saree-hero-inner relative mx-auto grid min-h-[100svh] max-w-[1600px] grid-cols-[0.9fr_1.1fr] items-center px-6 py-16 sm:px-10 lg:px-20">
+          <motion.div
+            style={reduceMotion ? undefined : { opacity: copyOpacity }}
+            className="rb-saree-hero-copy relative z-20 max-w-[720px] pb-0"
           >
-            SAREE
-          </h2>
-          <p className="mt-5 max-w-[780px] font-sans text-[clamp(1.65rem,5.4vw,4.8rem)] font-semibold uppercase leading-[0.95] tracking-[-0.055em] text-[#173F3B] sm:mt-7">
-            Draping Workshop
-          </p>
-          <a
-            href={whatsapp("Hello Royal Beauty Academy, I would like to enquire about the Saree Draping Workshop, including the techniques covered, class schedule and enrolment details.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-12 items-center gap-4 border border-[#B58D53] bg-[#173F3B] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F7F3EA] shadow-[0_8px_24px_rgba(23,63,59,0.12)] transition-colors duration-300 hover:bg-[#245A54] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B58D53] sm:mt-10 sm:px-8 sm:text-xs"
-          >
-            Enquire Now <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </motion.div>
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6e6e73] sm:text-xs">
+              Royal Beauty Academy · Professional training
+            </p>
+            <h2
+              id="saree-draping-title"
+              className="text-[clamp(4.8rem,12.8vw,12rem)] font-bold uppercase leading-[0.78] tracking-[-0.09em] text-[#1d1d1f]"
+            >
+              SAREE
+            </h2>
+            <p className="mt-5 text-[clamp(1.8rem,4.5vw,4.3rem)] font-semibold uppercase leading-[0.94] tracking-[-0.065em] text-[#1d1d1f]">
+              Draping Workshop
+            </p>
+            <p className="mt-6 max-w-lg text-sm leading-7 text-[#6e6e73] sm:text-base">
+              Discover professional pre-pleating, box folding and draping techniques through a focused, one-day in-person learning session.
+            </p>
+            <a
+              href="#saree-syllabus"
+              className="mt-8 inline-flex min-h-12 items-center gap-3 border border-[#1d1d1f] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#1d1d1f] transition-colors hover:bg-[#1d1d1f] hover:text-white"
+            >
+              Explore the syllabus <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </motion.div>
 
+          <motion.div
+            aria-hidden="true"
+            style={reduceMotion ? undefined : { opacity: modelOpacity, y: modelY, scale: modelScale }}
+            className="rb-saree-hero-portrait pointer-events-none absolute bottom-0 right-0 z-10 h-full w-[54%] overflow-visible bg-transparent"
+          >
+            <Image
+              src={assetPath("/saree-draping-hero-cutout.webp")}
+              alt="Model wearing a gold silk saree with traditional jewellery"
+              fill
+              priority
+              sizes="(max-width: 767px) 88vw, 54vw"
+              className="object-contain object-bottom"
+            />
+          </motion.div>
+        </div>
+      </div>
+
+      <div
+        id="saree-syllabus"
+        className="rb-saree-details scroll-mt-20 border-t border-[#e5e5e7] bg-white px-6 py-16 sm:px-10 sm:py-20 lg:px-20 lg:py-24"
+      >
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 34 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, delay: 0.12, ease: "easeOut" }}
-          style={reduceMotion ? undefined : { y: modelY }}
-          className="rb-saree-hero-portrait pointer-events-none absolute bottom-0 right-[-10%] z-10 h-[62%] w-[92%] overflow-hidden bg-black sm:right-[-2%] sm:h-[72%] sm:w-[72%] lg:right-0 lg:h-full lg:w-[53%]"
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20"
         >
-          <Image
-            src={assetPath("/saree-draping-hero.jpeg")}
-            alt="Model wearing an elegant gold silk saree with traditional jewellery"
-            fill
-            priority={false}
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 53vw"
-            className="object-contain object-bottom"
-          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a6b45]">
+              One-day offline class
+            </p>
+            <h3 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
+              Professional Saree Pre-Pleating &amp; Box Folding
+            </h3>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-[#6e6e73] sm:text-base">
+              A practical look-and-learn workshop for learners who want to understand neat pre-pleating, professional finishing and client-ready saree services.
+            </p>
+
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              <div className="border border-[#e5e5e7] bg-[#fafafa] p-5">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#6e6e73]">Workshop fee</span>
+                <strong className="mt-2 block text-4xl font-semibold tracking-[-0.06em] text-[#1d1d1f]">₹999</strong>
+              </div>
+              <div className="border border-[#e5e5e7] bg-[#fafafa] p-5">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#6e6e73]">Class format</span>
+                <strong className="mt-2 block text-lg font-semibold text-[#1d1d1f]">Offline</strong>
+                <span className="mt-1 block text-xs text-[#6e6e73]">Look &amp; Learn</span>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-3 border-y border-[#e5e5e7] py-5 text-sm text-[#515155]">
+              <p className="flex items-center gap-3">
+                <MapPin className="h-4 w-4 shrink-0 text-[#8a6b45]" />
+                Kengeri, Bengaluru
+              </p>
+              <p className="flex items-center gap-3">
+                <CalendarDays className="h-4 w-4 shrink-0 text-[#8a6b45]" />
+                Contact the academy for the next session date
+              </p>
+              <p className="flex items-center gap-3">
+                <GraduationCap className="h-4 w-4 shrink-0 text-[#8a6b45]" />
+                Welcome goodies and gifts
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <a
+                href={offlineWorkshopWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#1d1d1f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3a3a3c]"
+              >
+                <MessageCircle className="h-4 w-4" /> Enquire for next batch
+              </a>
+              <a
+                href="tel:+918951132528"
+                className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#d2d2d7] px-6 py-3 text-sm font-semibold text-[#1d1d1f] transition hover:bg-[#f5f5f7]"
+              >
+                <Phone className="h-4 w-4" /> 89511 32528
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center gap-3 border-b border-[#d2d2d7] pb-5">
+              <GraduationCap className="h-5 w-5 text-[#8a6b45]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a6b45]">
+                Syllabus covered
+              </p>
+            </div>
+            <div className="mt-3 grid gap-x-8 sm:grid-cols-2">
+              {sareeWorkshopSyllabus.map((topic, index) => (
+                <div key={topic} className="flex min-h-[68px] items-start gap-4 border-b border-[#e5e5e7] py-5">
+                  <span className="mt-0.5 text-xs font-semibold tabular-nums text-[#8a6b45]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-sm leading-6 text-[#424245]">{topic}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 border border-[#e5e5e7] bg-[#fafafa] p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#6e6e73]">
+                Prefer learning online?
+              </p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h4 className="text-lg font-semibold tracking-[-0.03em] text-[#1d1d1f]">
+                    Online Saree Pre-Pleating Master Class
+                  </h4>
+                  <p className="mt-1 text-xs leading-5 text-[#6e6e73]">
+                    Separate recorded course · Full HD lessons and bonus draping video
+                  </p>
+                </div>
+                <strong className="text-2xl font-semibold tracking-[-0.05em] text-[#1d1d1f]">₹499</strong>
+              </div>
+              <a
+                href={onlineWorkshopWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#1d1d1f] underline underline-offset-4"
+              >
+                Enquire about online class <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+            <p className="mt-5 text-xs leading-6 text-[#6e6e73]">
+              The ₹999 fee is for the one-day offline class. The ₹499 recorded online master class is a separate programme. The date on the supplied poster is not treated as a current booking date; confirm the next session directly before visiting.
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>
   )
 }
+
 /* 13. Service Gallery - illustrative images, not claimed client results */
 export function ProofOfWorkGallery() {
   const galleryItems = [
