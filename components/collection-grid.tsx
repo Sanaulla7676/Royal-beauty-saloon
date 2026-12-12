@@ -96,15 +96,15 @@ export function CollectionGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.32 }}
-          className="mx-auto mb-8 max-w-2xl px-4 text-center sm:mb-10 sm:px-6 lg:mb-12 lg:px-8"
+          className="rb-service-mobile-heading mx-auto mb-8 max-w-2xl px-4 text-center sm:mb-10 sm:px-6 lg:mb-12 lg:px-8"
         >
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-primary-contrast">
+          <p className="rb-service-eyebrow mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-primary-contrast">
             Discover your look
           </p>
           <h2 className="mb-3 font-serif text-3xl tracking-tight sm:text-4xl lg:text-5xl">
             Salon Services
           </h2>
-          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="rb-service-description mx-auto max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
             Explore the services available at Royal Beauty and choose the category that fits your plans.
           </p>
         </motion.div>
@@ -135,7 +135,7 @@ export function CollectionGrid() {
           )}
         </div>
 
-        <div className="rb-service-discovery-mobile grid grid-cols-2 gap-3 px-4 md:hidden">
+        <div className="rb-service-discovery-mobile flex gap-3 px-4 md:hidden" aria-label="Swipe through salon services">
           {services.map((service, index) => (
             <motion.article
               key={service.id}
@@ -176,8 +176,8 @@ export function CollectionGrid() {
           <p className="hidden text-xs font-medium tracking-wide text-foreground/75 md:block">
             Drag to explore the interactive collection
           </p>
-          <p className="text-xs font-medium tracking-wide text-foreground/75 md:hidden">
-            Tap a service to view its details
+          <p className="rb-service-swipe-hint text-xs font-medium tracking-wide text-foreground/75 md:hidden">
+            Swipe to explore more services
           </p>
           <p className="hidden text-xs text-muted-foreground md:block">
             Select a service, then use the arrow to enquire on WhatsApp.

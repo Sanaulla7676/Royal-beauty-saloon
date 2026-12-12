@@ -340,6 +340,11 @@ body {
    untouched; mobile layouts prioritise readable content, thumb reach and clear
    enquiry paths.
    -------------------------------------------------------------------------- */
+.rb-home-hero .rb-home-mobile-hero-cta,
+.rb-home-hero .rb-home-mobile-hero-rule {
+  display: none;
+}
+
 @media (max-width: 767px) {
   html {
     scroll-padding-top: 82px;
@@ -1646,5 +1651,1285 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+
+.rb-saree-heading-mobile,
+.rb-saree-mobile-cta,
+.rb-academy-mobile-image { display: none; }
+
+
+@media (max-width: 767px) {
+  /* Header matches the centered-logo treatment in the mobile reference. */
+  .rb-home-page > header {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: rgba(255,255,255,.84) !important;
+    box-shadow: 0 2px 12px rgba(35,28,20,.035) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .rb-home-page > header nav {
+    padding-inline: 12px !important;
+  }
+
+  .rb-home-page > header .rb-navigation-inner {
+    position: relative;
+    height: 58px !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+  }
+
+  .rb-home-page > header .rb-navigation-inner > button {
+    position: relative;
+    z-index: 2;
+    width: 40px !important;
+    height: 40px !important;
+    color: #1d1d1f !important;
+  }
+
+  .rb-home-page > header .rb-navigation-inner > a:first-of-type {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: max-content;
+    transform: translate(-50%, -50%);
+    color: #1d1d1f !important;
+    align-items: center !important;
+  }
+
+  .rb-home-page > header .rb-navigation-inner > a:first-of-type span:first-child {
+    font-family: inherit !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    letter-spacing: .09em !important;
+    line-height: 1.1 !important;
+  }
+
+  .rb-home-page > header .rb-navigation-inner > a:first-of-type span:last-child {
+    margin-top: 3px;
+    font-family: inherit !important;
+    font-size: 7px !important;
+    letter-spacing: .18em !important;
+  }
+
+  .rb-home-page > header .rb-navigation-inner > a[target="_blank"] {
+    display: none !important;
+  }
+
+  .rb-home-page .rb-mobile-contact-float {
+    display: none !important;
+  }
+
+  /* Preserve the close-up hero photograph, with the exact two-line mobile title. */
+  .rb-home-hero .rb-primary-hero-title {
+    left: 6% !important;
+    bottom: 24% !important;
+    width: 90% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    color: #fff !important;
+    font-family: inherit !important;
+    font-size: clamp(1.85rem, 8.6vw, 2.5rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.055em !important;
+    text-shadow: 0 3px 14px rgba(0,0,0,.34) !important;
+  }
+
+  .rb-home-hero .rb-hero-title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .rb-home-hero .rb-hero-supporting-copy {
+    display: none !important;
+  }
+
+  .rb-home-hero .rb-home-mobile-hero-cta {
+    position: absolute;
+    left: 6%;
+    bottom: 12%;
+    z-index: 4;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 21px;
+    border-radius: 999px;
+    background: linear-gradient(105deg,#fffdf9 0%,#ece9e3 100%);
+    color: #201e1b !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: .055em !important;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    box-shadow: 0 4px 18px rgba(25,20,15,.08);
+  }
+
+  .rb-home-hero .rb-home-mobile-hero-rule {
+    position: absolute;
+    left: 10%;
+    bottom: 5%;
+    z-index: 4;
+    display: block;
+    width: 53%;
+    height: 2px;
+    background: #dca51b;
+  }
+
+  /* Restore spacing in the mobile trust panel around its added headline. */
+  .apple-lower-site section.rb-trust-strip {
+    padding-top: 38px !important;
+    padding-bottom: 38px !important;
+    background: #f4eee3 !important;
+  }
+
+  .rb-trust-mobile-heading {
+    margin: 0 0 20px !important;
+  }
+
+  .rb-trust-mobile-heading p {
+    margin: 0 0 11px !important;
+    color: #987044 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase;
+  }
+
+  .rb-trust-mobile-heading h2 {
+    max-width: 340px;
+    margin: 0 !important;
+    color: #1d1b18 !important;
+    font-size: clamp(25px,7.4vw,32px) !important;
+    font-weight: 540 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reference-matched homepage layout for phones only.
+   Desktop styles and desktop motion remain on their existing breakpoint path.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .rb-home-page,
+  .rb-home-page :where(*, *::before, *::after) {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .rb-home-page {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Keep the approved header and hero composition intact. */
+  .rb-home-page > header,
+  .rb-home-page .rb-home-hero {
+    isolation: isolate;
+  }
+
+  /* First selling-services section: swipeable horizontal service cards. */
+  .rb-service-discovery {
+    padding: 34px 0 32px !important;
+    background: #fbf8f3;
+  }
+
+  .rb-service-mobile-heading {
+    margin: 0 20px 19px !important;
+    padding: 0 !important;
+    max-width: none !important;
+    text-align: left !important;
+  }
+
+  .rb-service-mobile-heading .rb-service-eyebrow,
+  .rb-service-mobile-heading .rb-service-description {
+    display: none !important;
+  }
+
+  .rb-service-mobile-heading h2 {
+    margin: 0 !important;
+    color: #171614 !important;
+    font-size: 29px !important;
+    font-weight: 650 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .rb-service-discovery-mobile {
+    display: flex !important;
+    width: 100%;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 0 20px 8px !important;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .rb-service-discovery-mobile::-webkit-scrollbar,
+  .rb-package-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rb-service-discovery-mobile article {
+    flex: 0 0 41vw;
+    width: 41vw;
+    max-width: 178px;
+    min-width: 148px;
+    scroll-snap-align: start;
+  }
+
+  .rb-service-discovery-mobile article > a {
+    display: block;
+    width: 100%;
+    min-height: 0 !important;
+    aspect-ratio: 0.76;
+    border-radius: 17px !important;
+    overflow: hidden;
+  }
+
+  .rb-service-discovery-mobile article img {
+    border-radius: 0 !important;
+    transition: transform 650ms cubic-bezier(.22,1,.36,1);
+  }
+
+  .rb-service-discovery-mobile article > a:active img {
+    transform: scale(1.045);
+  }
+
+  .rb-service-discovery-mobile article > a > div:last-child {
+    padding: 12px !important;
+  }
+
+  .rb-service-discovery-mobile article > a > div:last-child p {
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+    letter-spacing: .11em !important;
+  }
+
+  .rb-service-discovery-mobile article > a h3 {
+    margin-top: 5px !important;
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+    font-weight: 650 !important;
+    letter-spacing: -.025em !important;
+  }
+
+  .rb-service-discovery-mobile article > a span {
+    min-height: 20px !important;
+    margin-top: 7px !important;
+    font-size: 9px !important;
+  }
+
+  .rb-service-swipe-hint {
+    margin-top: 6px;
+    color: #8a6b45 !important;
+    font-size: 9px !important;
+    font-weight: 650 !important;
+    letter-spacing: .13em !important;
+    text-transform: uppercase;
+  }
+
+  /* Beautician course: the mobile editorial version uses the real academy photo. */
+  .rb-beautician-feature {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+
+  .rb-beautician-mobile {
+    display: block;
+    padding: 42px 20px 40px;
+    background: #fff;
+  }
+
+  .rb-beautician-mobile-intro {
+    margin: 0 0 22px;
+  }
+
+  .rb-beautician-mobile-eyebrow {
+    margin: 0 0 15px !important;
+    color: #987044 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: .16em !important;
+    text-transform: uppercase;
+  }
+
+  .rb-beautician-mobile-intro h2 {
+    max-width: 350px;
+    margin: 0 !important;
+    color: #191816 !important;
+    font-size: clamp(28px, 8vw, 34px) !important;
+    font-weight: 580 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.055em !important;
+  }
+
+  .rb-beautician-mobile-description {
+    max-width: 340px;
+    margin: 16px 0 0 !important;
+    color: #77736d !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    letter-spacing: -.015em !important;
+  }
+
+  .rb-beautician-mobile-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.72;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #eee6da;
+    isolation: isolate;
+  }
+
+  .rb-beautician-mobile-photo img {
+    border-radius: 0 !important;
+    object-position: center center;
+  }
+
+  .rb-beautician-mobile-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .rb-beautician-mobile-fee,
+  .rb-beautician-mobile-options {
+    min-width: 0;
+  }
+
+  .rb-beautician-mobile-fee span {
+    display: block;
+    color: #77736d;
+    font-size: 10px;
+    line-height: 1.35;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+
+  .rb-beautician-mobile-fee strong {
+    display: block;
+    margin-top: 7px;
+    color: #171614;
+    font-size: 29px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rb-beautician-mobile-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 14px;
+    border-left: 1px solid #ded8cf;
+  }
+
+  .rb-beautician-mobile-options strong {
+    color: #26231f;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .rb-beautician-mobile-options span {
+    color: #77736d;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .rb-beautician-mobile-cta {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 0 20px;
+    background: #191715;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .rb-beautician-mobile-cta span {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  /* Desktop-only hero arrangement is hidden on phones, not modified. */
+  .rb-beautician-desktop {
+    display: none !important;
+  }
+
+  /* Saree workshop: readable, single-column mobile story with animated syllabus. */
+  .rb-saree-experience {
+    background: #f3ecdf !important;
+  }
+
+  .rb-saree-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 42px 18px 48px !important;
+  }
+
+  .rb-saree-content {
+    display: contents !important;
+    padding: 0 !important;
+  }
+
+  .rb-saree-intro {
+    order: 1;
+    padding: 0 0 20px !important;
+  }
+
+  .rb-saree-kicker {
+    color: #987044 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.4 !important;
+  }
+
+  .rb-saree-heading-desktop {
+    display: none !important;
+  }
+
+  .rb-saree-heading-mobile {
+    display: block !important;
+    max-width: 370px;
+    margin: 15px 0 0 !important;
+    color: #211e1a !important;
+    font-size: clamp(27px, 7.5vw, 34px) !important;
+    font-weight: 520 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .rb-saree-intro-copy {
+    max-width: none !important;
+    margin: 16px 0 0 !important;
+    color: #77736d !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  .rb-saree-intro > .rb-saree-primary-link {
+    display: none !important;
+  }
+
+  .rb-saree-visual-aside {
+    order: 2;
+    width: 100%;
+    min-height: 0;
+    margin: 0 !important;
+  }
+
+  .rb-saree-sticky-visual {
+    position: relative !important;
+    top: auto !important;
+    width: 100%;
+    height: clamp(300px, 104vw, 405px) !important;
+    min-height: 0 !important;
+    max-height: 405px !important;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e9dece;
+  }
+
+  .rb-saree-visual-eyebrow,
+  .rb-saree-visual-index {
+    display: none !important;
+  }
+
+  .rb-saree-model-stage {
+    inset: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .rb-saree-model-image {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  .rb-saree-pleat-detail {
+    right: 12px !important;
+    bottom: 13% !important;
+    width: 92px !important;
+    border: 4px solid #fff !important;
+    box-shadow: 0 8px 24px rgba(31, 24, 15, .14) !important;
+  }
+
+  .rb-saree-pleat-caption {
+    right: 12px !important;
+    bottom: calc(13% - 17px) !important;
+    font-size: 7px !important;
+    letter-spacing: .1em !important;
+  }
+
+  .rb-saree-workshop-facts {
+    order: 3;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    margin: 20px 0 0 !important;
+    padding: 20px !important;
+    border: 0 !important;
+    border-radius: 15px;
+    background: #fff !important;
+  }
+
+  .rb-saree-fee {
+    gap: 7px !important;
+  }
+
+  .rb-saree-fee span {
+    color: #8b6c43 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase;
+  }
+
+  .rb-saree-fee strong {
+    color: #201d19 !important;
+    font-size: 33px !important;
+    font-weight: 550 !important;
+    line-height: 1 !important;
+  }
+
+  .rb-saree-fact-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px !important;
+    color: #77736d !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .rb-saree-fact-list p,
+  .rb-saree-fact-list a {
+    color: #77736d !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .rb-saree-syllabus {
+    order: 4;
+    margin-top: 26px !important;
+  }
+
+  .rb-saree-syllabus-heading {
+    padding-bottom: 12px !important;
+  }
+
+  .rb-saree-syllabus-heading p {
+    color: #987044 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: .13em !important;
+    text-transform: uppercase;
+  }
+
+  .rb-saree-syllabus-heading h3 {
+    margin-top: 7px !important;
+    color: #211e1a !important;
+    font-size: 23px !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+  }
+
+  .rb-saree-syllabus-list {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 9px !important;
+  }
+
+  .rb-saree-syllabus-item {
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    min-height: 48px !important;
+    align-items: center;
+    padding: 10px 12px !important;
+    border: 1px solid #e2d9cb;
+    background: rgba(255,255,255,.28);
+  }
+
+  .rb-saree-syllabus-item span {
+    color: #987044 !important;
+    font-size: 10px !important;
+    font-weight: 650;
+  }
+
+  .rb-saree-syllabus-item p {
+    color: #37332e !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+
+  .rb-saree-mobile-cta {
+    order: 5;
+    display: inline-flex !important;
+    width: max-content;
+    min-width: 210px;
+    min-height: 48px !important;
+    margin: 18px 0 0 !important;
+    padding: 0 18px !important;
+    font-size: 10px !important;
+    letter-spacing: .07em !important;
+  }
+
+  .rb-saree-online-note {
+    order: 6;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px !important;
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid #ddd3c5;
+    color: #77736d !important;
+    font-size: 11px !important;
+  }
+
+  .rb-saree-online-note p,
+  .rb-saree-online-note a {
+    font-size: 11px !important;
+  }
+
+  .rb-saree-small-note {
+    order: 7;
+    margin-top: 11px !important;
+    color: #888176 !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Four salon service categories: two-column square cards with bottom overlays. */
+  .rb-salon-category-section {
+    padding: 42px 18px 44px !important;
+    background: #fff !important;
+  }
+
+  .rb-salon-category-section .rb-mobile-section-heading {
+    margin: 0 0 20px !important;
+  }
+
+  .rb-mobile-section-heading > p {
+    color: #987044 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase;
+  }
+
+  .rb-mobile-section-heading h2 {
+    margin-top: 10px !important;
+    color: #1e1c19 !important;
+    font-size: clamp(26px, 7.4vw, 32px) !important;
+    font-weight: 520 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .rb-salon-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .rb-salon-category-grid > div {
+    min-width: 0;
+  }
+
+  .rb-salon-category-card {
+    aspect-ratio: 1.02 !important;
+    border-radius: 18px !important;
+    background: #e8dfd1 !important;
+    box-shadow: none !important;
+  }
+
+  .rb-salon-category-card img {
+    border-radius: 0 !important;
+  }
+
+  .rb-salon-category-card > div {
+    top: auto !important;
+    bottom: 0 !important;
+    min-height: 40% !important;
+    align-items: flex-start !important;
+    padding: 13px 12px 29px !important;
+    border-radius: 0 !important;
+    background: rgba(48, 43, 36, .66) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .rb-salon-category-card h3 {
+    max-width: 100% !important;
+    color: #fff !important;
+    font-size: clamp(12px, 3.6vw, 15px) !important;
+    font-weight: 650 !important;
+    line-height: 1.13 !important;
+    letter-spacing: -.025em !important;
+    overflow-wrap: normal;
+  }
+
+  .rb-salon-category-card span {
+    right: auto !important;
+    left: 12px !important;
+    bottom: 10px !important;
+    color: rgba(255,255,255,.85) !important;
+    font-size: 9px !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* Special packages: a swipeable two-cards-in-view rail, not a grid. */
+  .rb-special-packages-section {
+    padding: 42px 0 36px !important;
+    background: #faf7f1 !important;
+  }
+
+  .rb-special-packages-section > .rb-mobile-section-heading {
+    margin: 0 20px 20px !important;
+  }
+
+  .rb-package-mobile-description {
+    margin: 13px 0 0 !important;
+    color: #77736d !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .rb-special-packages-section > div.mx-auto {
+    max-width: none !important;
+  }
+
+  .rb-package-rail {
+    display: flex !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 0 20px 8px !important;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .rb-package-rail > div {
+    flex: 0 0 41vw !important;
+    width: 41vw !important;
+    min-width: 150px !important;
+    max-width: 182px !important;
+    scroll-snap-align: start;
+  }
+
+  .rb-package-card {
+    width: 100% !important;
+    aspect-ratio: 462 / 820 !important;
+    border-radius: 19px !important;
+    box-shadow: 0 8px 22px rgba(24, 19, 13, .08) !important;
+  }
+
+  .rb-package-card img {
+    border-radius: 0 !important;
+  }
+
+  .rb-package-card h3 {
+    top: 62% !important;
+    left: 8% !important;
+    max-width: 84% !important;
+    color: #fff !important;
+    font-size: clamp(13px, 4vw, 17px) !important;
+    font-weight: 600 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  .rb-package-card > div.absolute.right-\[5\%\] {
+    top: 74% !important;
+    right: 8% !important;
+  }
+
+  .rb-package-card > div.absolute.right-\[5\%\] span:first-child {
+    font-size: 8px !important;
+  }
+
+  .rb-package-card > div.absolute.right-\[5\%\] span:last-child {
+    font-size: clamp(18px, 5.8vw, 23px) !important;
+  }
+
+  .rb-package-card > span.absolute.bottom-\[6\%\] {
+    left: 8% !important;
+    bottom: 5% !important;
+    width: 62% !important;
+    min-height: 26px !important;
+    padding: 5px 7px !important;
+    background: #fff !important;
+    color: #211e1a !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+  }
+
+  .rb-package-swipe-hint {
+    margin: 13px 20px 0 !important;
+    color: #987044 !important;
+    text-align: center;
+    font-size: 9px !important;
+    font-weight: 650 !important;
+    letter-spacing: .13em !important;
+    text-transform: uppercase;
+  }
+
+  /* Lower-page sections keep their desktop content and reveal effects. */
+  .apple-lower-site section {
+    padding: 48px 20px !important;
+  }
+
+  .apple-lower-site section > div.mx-auto {
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  .apple-lower-site h2 {
+    margin-bottom: 0 !important;
+    font-size: clamp(25px, 7.5vw, 32px) !important;
+    font-weight: 570 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .apple-lower-site h3,
+  .apple-lower-site h4 {
+    font-size: clamp(16px, 4.8vw, 20px) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.03em !important;
+  }
+
+  .apple-lower-site p,
+  .apple-lower-site li {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .apple-lower-site section .max-w-3xl {
+    margin-bottom: 24px !important;
+  }
+
+  /* About image remains full-bleed inside a rounded editorial card. */
+  .apple-lower-site section#about {
+    min-height: 470px !important;
+    margin: 20px 18px !important;
+    padding: 34px 20px !important;
+    border-radius: 22px;
+    overflow: hidden !important;
+    color: #fff !important;
+    background: #1a1714 !important;
+  }
+
+  .apple-lower-site section#about > div {
+    padding: 28px 0 !important;
+  }
+
+  .apple-lower-site section#about h2,
+  .apple-lower-site section#about p,
+  .apple-lower-site section#about span,
+  .apple-lower-site section#about a {
+    color: #fff !important;
+  }
+
+  .apple-lower-site section#about h2 {
+    font-size: clamp(27px, 7.5vw, 33px) !important;
+    font-weight: 520 !important;
+  }
+
+  .apple-lower-site section#about p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  .apple-lower-site section#about img {
+    border-radius: 0 !important;
+  }
+
+  /* The four credibility points remain in a balanced two-column layout. */
+  .apple-lower-site section:has(> div > .grid.grid-cols-2) {
+    background: #f4eee3 !important;
+  }
+
+  .apple-lower-site section:has(> div > .grid.grid-cols-2) .grid.grid-cols-2 > div {
+    padding: 20px 8px !important;
+    min-height: 145px;
+  }
+
+  /* Academy cards become photo-led while reusing the same course information. */
+  .rb-academy-mobile-image {
+    display: block;
+    position: relative;
+    width: calc(100% + 40px);
+    aspect-ratio: 2.15 / 1;
+    margin: -20px -20px 20px;
+    overflow: hidden;
+    background: #e8dfd1;
+    border-radius: 17px 17px 0 0;
+  }
+
+  .rb-academy-mobile-image img {
+    border-radius: 0 !important;
+    object-fit: cover;
+  }
+
+  .apple-lower-site #academy .grid.lg\:grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+
+  .apple-lower-site #academy article {
+    min-width: 0;
+    padding: 20px !important;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .apple-lower-site #academy article h3 {
+    margin-top: 18px !important;
+  }
+
+  .apple-lower-site #academy article .rb-academy-mobile-image {
+    margin-top: -20px;
+  }
+
+  .rb-complimentary-benefits {
+    background: #171411 !important;
+    color: #fff !important;
+  }
+
+  .apple-lower-site section.rb-complimentary-benefits h2,
+  .apple-lower-site section.rb-complimentary-benefits h3,
+  .apple-lower-site section.rb-complimentary-benefits p,
+  .apple-lower-site section.rb-complimentary-benefits span {
+    color: #fff !important;
+  }
+
+  .apple-lower-site section.rb-complimentary-benefits h2 {
+    font-size: clamp(27px, 7.5vw, 33px) !important;
+  }
+
+  .apple-lower-site section.rb-complimentary-benefits .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  .apple-lower-site section.rb-complimentary-benefits .grid > div {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .apple-lower-site section.rb-sunday-workshops {
+    background: #f7f1e7 !important;
+  }
+
+  .apple-lower-site section.rb-sunday-workshops .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+
+  .apple-lower-site section.rb-sunday-workshops .grid > div:last-child {
+    padding: 20px !important;
+    border: 1px solid #e2d8ca !important;
+    border-radius: 18px;
+    background: #fff !important;
+  }
+
+  .apple-lower-site #gallery .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .apple-lower-site #gallery figure {
+    min-width: 0;
+  }
+
+  .apple-lower-site #gallery figure > div {
+    border-radius: 13px !important;
+    overflow: hidden;
+  }
+
+  .apple-lower-site #gallery figcaption {
+    margin-top: 8px !important;
+    color: #4b4741 !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  .apple-lower-site section.rb-customer-steps {
+    background: #f3ede2 !important;
+  }
+
+  .apple-lower-site section.rb-customer-steps .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .apple-lower-site section.rb-customer-steps .grid > div {
+    padding-top: 18px !important;
+    border-color: #d9cebe !important;
+  }
+
+  .apple-lower-site section#contact,
+  .apple-lower-site section.rb-final-conversion {
+    background: #171411 !important;
+    color: #fff !important;
+  }
+
+  .apple-lower-site section.rb-final-conversion h2,
+  .apple-lower-site section.rb-final-conversion p,
+  .apple-lower-site section.rb-final-conversion span,
+  .apple-lower-site section.rb-final-conversion a {
+    color: #fff !important;
+  }
+
+  .apple-lower-site section.rb-final-conversion h2 {
+    font-size: clamp(28px, 8vw, 35px) !important;
+  }
+
+  .apple-lower-site section.rb-final-conversion .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .apple-lower-site section.rb-final-conversion .grid > a:first-child {
+    background: #f7f3ed !important;
+    color: #211e1a !important;
+    border-radius: 8px;
+  }
+
+  .apple-lower-site section.rb-final-conversion .grid > a:first-child span,
+  .apple-lower-site section.rb-final-conversion .grid > a:first-child span span {
+    color: #211e1a !important;
+  }
+
+  .apple-lower-site section.rb-final-conversion .grid > a:last-child {
+    border: 1px solid #987044 !important;
+    border-radius: 8px;
+  }
+
+  /* Mobile FAQ uses the compact question rows shown in the reference. */
+  .apple-lower-site section .max-w-5xl > .space-y-8 > div > h3 {
+    display: none !important;
+  }
+
+  .apple-lower-site section .max-w-5xl > .space-y-8 {
+    display: block;
+  }
+
+  .apple-lower-site section .max-w-5xl > .space-y-8 > div {
+    margin-bottom: 18px;
+  }
+
+  .apple-lower-site section details {
+    border-color: #ded8ce !important;
+  }
+
+  .apple-lower-site section details summary {
+    min-height: 58px !important;
+    padding: 15px 0 !important;
+    color: #2b2824 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 570;
+    line-height: 1.4 !important;
+  }
+
+  .apple-lower-site section details summary span:first-child {
+    color: #2b2824 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+  }
+
+  .apple-lower-site section details p {
+    padding-bottom: 15px !important;
+    color: #6e6a63 !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Footer columns and legal row stack cleanly instead of colliding. */
+  .apple-lower-site footer {
+    padding: 42px 20px 26px !important;
+  }
+
+  .apple-lower-site footer > div {
+    padding: 0 !important;
+  }
+
+  .apple-lower-site footer .mb-16.grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 26px !important;
+    margin-bottom: 30px !important;
+  }
+
+  .apple-lower-site footer .mb-16.grid > div {
+    min-width: 0;
+  }
+
+  .apple-lower-site footer .mb-16.grid h3,
+  .apple-lower-site footer .mb-16.grid h4 {
+    margin-bottom: 9px !important;
+  }
+
+  .apple-lower-site footer .mb-16.grid ul {
+    display: grid;
+    gap: 8px;
+  }
+
+  .apple-lower-site footer .mb-16.grid p,
+  .apple-lower-site footer .mb-16.grid a {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  .apple-lower-site footer > div > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding-top: 22px !important;
+    text-align: center;
+  }
+
+  .apple-lower-site footer > div > div:last-child > div {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px !important;
+    width: 100%;
+  }
+
+  .apple-lower-site footer > div > div:last-child span {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    color: #77736d !important;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Preserve a safe, readable layout on narrow phones. */
+  .rb-home-page h1,
+  .rb-home-page h2,
+  .rb-home-page h3,
+  .rb-home-page p,
+  .rb-home-page a,
+  .rb-home-page li,
+  .rb-home-page span {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 380px) {
+  .rb-service-discovery-mobile article {
+    flex-basis: 43vw;
+    width: 43vw;
+    min-width: 142px;
+  }
+
+  .rb-package-rail > div {
+    flex-basis: 43vw !important;
+    width: 43vw !important;
+  }
+
+  .rb-saree-layout {
+    padding-inline: 15px !important;
+  }
+
+  .rb-beautician-mobile,
+  .apple-lower-site section {
+    padding-inline: 17px !important;
+  }
+}
+
+
+/* Final mobile hero constraints; placed last so earlier phone rules cannot override them. */
+@media (max-width: 767px) {
+  .rb-home-hero .rb-primary-hero-title {
+    left: 6% !important;
+    bottom: 38% !important;
+    width: 86vw !important;
+    max-width: 86vw !important;
+    font-size: clamp(1.45rem, 7.3vw, 1.9rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.045em !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+  }
+
+  .rb-home-hero .rb-hero-title-line {
+    display: block !important;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap !important;
+  }
+
+  .rb-home-hero .rb-home-mobile-hero-cta {
+    left: 6% !important;
+    bottom: 12% !important;
+    width: max-content !important;
+    max-width: 88vw !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 0 18px !important;
+    white-space: nowrap !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    letter-spacing: .055em !important;
+  }
+
+  .rb-home-hero > div img {
+    object-position: 80% center !important;
+    filter: saturate(1.04) contrast(1.025);
   }
 }

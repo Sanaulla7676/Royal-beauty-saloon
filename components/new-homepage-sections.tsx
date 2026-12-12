@@ -63,7 +63,11 @@ export function TrustCredibilityStrip() {
   ]
 
   return (
-    <section className="border-y border-border bg-secondary/40 px-6 lg:px-8">
+    <section className="rb-trust-strip border-y border-border bg-secondary/40 px-6 lg:px-8">
+      <div className="rb-trust-mobile-heading md:hidden">
+        <p>The Royal Beauty Experience</p>
+        <h2>Learn with clarity. Choose with confidence.</h2>
+      </div>
       <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
         {items.map((item, index) => (
           <motion.div
@@ -157,8 +161,11 @@ export function AcademyCourseIntroduction() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.32 }}
-            className="flex flex-col border border-border bg-background p-7 sm:p-9 lg:p-11"
+            className="rb-academy-online-card flex flex-col border border-border bg-background p-7 sm:p-9 lg:p-11"
           >
+            <div className="rb-academy-mobile-image">
+              <Image src={assetPath("/saree-draping-hero.jpeg")} alt="Saree draping and pre-pleating learning programme" fill sizes="(max-width: 767px) 100vw, 50vw" />
+            </div>
             <div className="flex items-start justify-between gap-4">
               <span className="text-xs tracking-[0.1em]  text-primary-contrast">Online programme</span>
               <Video className="h-5 w-5 text-primary-contrast" strokeWidth={1.4} />
@@ -200,8 +207,11 @@ export function AcademyCourseIntroduction() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.32, delay: 0.06 }}
-            className="flex flex-col bg-foreground p-7 sm:p-9 lg:p-11 text-background"
+            className="rb-academy-professional-card flex flex-col bg-foreground p-7 sm:p-9 lg:p-11 text-background"
           >
+            <div className="rb-academy-mobile-image">
+              <Image src={assetPath("/beauty-course-hero.png")} alt="Professional beautician course learning and training" fill sizes="(max-width: 767px) 100vw, 50vw" />
+            </div>
             <div className="flex items-start justify-between gap-4">
               <span className="text-xs tracking-[0.1em]  text-background/55">Professional programme</span>
               <GraduationCap className="h-5 w-5 text-primary" strokeWidth={1.4} />
@@ -294,7 +304,7 @@ export function BeauticianCourseRoadmap() {
 /* 10. Complimentary Course Benefit */
 export function ComplimentaryCourseBenefits() {
   return (
-    <section className="bg-foreground px-6 lg:px-8 py-20 lg:py-28 text-background">
+    <section className="rb-complimentary-benefits bg-foreground px-6 lg:px-8 py-20 lg:py-28 text-background">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Included with the professional course"
@@ -327,7 +337,7 @@ export function ComplimentaryCourseBenefits() {
 /* 11. Sunday Workshops */
 export function SundayWorkshops() {
   return (
-    <section id="workshops" className="scroll-mt-24 px-6 lg:px-8 py-20 lg:py-28">
+    <section id="workshops" className="rb-sunday-workshops scroll-mt-24 px-6 lg:px-8 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -434,10 +444,11 @@ export function SareeDrapingTraining() {
             className="rb-saree-intro"
           >
             <p className="rb-saree-kicker">One-day offline workshop</p>
-            <h2 id="saree-draping-title">
+            <h2 id="saree-draping-title" className="rb-saree-heading-desktop">
               Saree Draping
               <span>Workshop</span>
             </h2>
+            <h2 className="rb-saree-heading-mobile">The art of pre-pleating and draping.</h2>
             <p className="rb-saree-intro-copy">
               Learn neat pre-pleating, professional box folding and client-ready draping techniques.
             </p>
@@ -490,6 +501,15 @@ export function SareeDrapingTraining() {
               ))}
             </div>
           </div>
+
+          <a
+            href={offlineWorkshopWhatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rb-saree-primary-link rb-saree-mobile-cta"
+          >
+            Enquire for next batch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -566,7 +586,7 @@ export function CustomerStudentTestimonials() {
     { title: "Choose your next step", detail: "Proceed once the service or programme details are clear." },
   ]
   return (
-    <section className="bg-secondary/55 px-6 lg:px-8 py-20 lg:py-28">
+    <section className="rb-customer-steps bg-secondary/55 px-6 lg:px-8 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Before you contact us" title="A clear conversation comes first." description="Get the details you need before booking a service or choosing a learning programme." />
         <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
@@ -606,7 +626,7 @@ export function RoyalBeautyFaq() {
 /* 16. Final Conversion - Book Appointment / Join Academy */
 export function FinalConversionSection() {
   return (
-    <section id="contact" className="scroll-mt-24 bg-foreground px-6 lg:px-8 py-20 lg:py-28 text-background">
+    <section id="contact" className="rb-final-conversion scroll-mt-24 bg-foreground px-6 lg:px-8 py-20 lg:py-28 text-background">
       <div className="mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-[1fr_0.85fr] gap-12 lg:gap-20 items-center">
           <div>

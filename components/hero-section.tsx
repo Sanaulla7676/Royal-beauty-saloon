@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
 import { assetPath } from "@/lib/asset-path"
 import ScrollExpand from "@/components/ScrollExpand"
 import Beams from "@/components/Beams"
@@ -12,6 +13,8 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    // The supplied mobile design keeps the close-up beauty hero; the course-slide transition is desktop-only.
+    if (window.matchMedia("(max-width: 767px)").matches) return
     const timer = window.setTimeout(() => setShowCourseSlide(true), 2400 + 1000)
     return () => window.clearTimeout(timer)
   }, [])
@@ -67,13 +70,16 @@ export function HeroSection() {
         >
           <div className="relative h-full w-full text-white">
             <h1 className="rb-primary-hero-title absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
-              Beauty That Begins With You.
+              <span className="rb-hero-title-line">Beauty That</span>
+              <span className="rb-hero-title-line">Begins With You.</span>
             </h1>
-            <div className="absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+            <div className="rb-hero-supporting-copy absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
               <p className="max-w-xl text-sm leading-relaxed tracking-wide text-white/90 sm:text-base lg:text-lg">
                 Discover personalised salon services, expert beauty care and a moment made entirely for you.
               </p>
             </div>
+            <Link href="#salon-services" className="rb-home-mobile-hero-cta">Explore salon services</Link>
+            <span className="rb-home-mobile-hero-rule" aria-hidden="true" />
           </div>
         </ScrollExpand>
       </div>

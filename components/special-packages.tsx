@@ -81,6 +81,7 @@ export function SpecialPackages() {
         <h2 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-[#1d1d1f]">
           Special Packages
         </h2>
+        <p className="rb-package-mobile-description">Find a look for your next special occasion.</p>
       </div>
 
       <div className="mx-auto w-full max-w-[1680px]">
@@ -159,6 +160,7 @@ export function SpecialPackages() {
             </motion.div>
           ))}
         </div>
+        <p className="rb-package-swipe-hint md:hidden">Swipe for more packages</p>
       </div>
     </section>
   )

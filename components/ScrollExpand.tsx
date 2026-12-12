@@ -105,8 +105,15 @@ export default function ScrollExpand({
       titleElement.style.opacity = "1"
       titleElement.style.transform = "translate3d(0,0,0)"
       titleElement.style.transition = `opacity ${duration * 0.42}ms ease ${duration * 0.38}ms, transform ${duration * 0.42}ms ease ${duration * 0.38}ms`
+      // Counter-scale content so the mobile photo grows but text stays at normal size.
+      const contentScaleX = startWidth / 100
+      const contentScaleY = startHeight / 100
+      content.style.inset = "0 auto auto 0"
+      content.style.width = (10000 / startWidth) + "%"
+      content.style.height = (10000 / startHeight) + "%"
+      content.style.transformOrigin = "top left"
       content.style.opacity = "0"
-      content.style.transform = "translate3d(0,18px,0)"
+      content.style.transform = "scale(" + contentScaleX + ", " + contentScaleY + ") translate3d(0,18px,0)"
       content.style.transition = `opacity ${duration * 0.38}ms ease ${duration * 0.62}ms, transform ${duration * 0.38}ms ease ${duration * 0.62}ms`
 
       raf = window.requestAnimationFrame(() => {
@@ -117,7 +124,7 @@ export default function ScrollExpand({
         titleElement.style.opacity = "0"
         titleElement.style.transform = "translate3d(0,-24px,0)"
         content.style.opacity = "1"
-        content.style.transform = "translate3d(0,0,0)"
+        content.style.transform = "scale(" + contentScaleX + ", " + contentScaleY + ")"
       })
 
       cleanupTimer = window.setTimeout(() => {

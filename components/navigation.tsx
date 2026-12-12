@@ -51,7 +51,7 @@ export function Navigation() {
         }
       >
         <nav className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex h-[72px] items-center justify-between gap-3 sm:gap-5">
+          <div className="rb-navigation-inner flex h-[72px] items-center justify-between gap-3 sm:gap-5">
             <button
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
