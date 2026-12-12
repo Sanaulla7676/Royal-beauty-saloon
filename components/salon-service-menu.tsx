@@ -63,14 +63,10 @@ export function SalonServiceMenu() {
         {serviceCategories.map((category, index) => (
           <motion.div
             key={category.slug}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{
-              once: true,
-              amount: isMobile ? 0.03 : 0.15,
-              margin: isMobile ? "0px 0px 10% 0px" : "0px",
-            }}
-            transition={{ duration: 0.32, delay: index * 0.035, ease: "easeOut" }}
+            initial={isMobile ? { opacity: 0, y: 30, scale: 0.94 } : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: isMobile ? 0.14 : 0.15, margin: isMobile ? "0px 0px -8% 0px" : "0px" }}
+            transition={{ duration: isMobile ? 0.52 : 0.32, delay: index * (isMobile ? 0.075 : 0.035), ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
               href={"/services/" + category.slug + "/"}

@@ -2933,3 +2933,635 @@ body {
     filter: saturate(1.04) contrast(1.025);
   }
 }
+
+/* Final mobile refinements requested for the live homepage. */
+.rb-beautician-mobile-course-meta {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .rb-home-page,
+  .rb-home-page :where(*, *::before, *::after) {
+    font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Remove decorative eyebrow labels while keeping section titles and body copy. */
+  .rb-mobile-section-heading > p:first-child:not(.rb-package-mobile-description),
+  .rb-salon-category-section .rb-mobile-section-heading > p:first-child,
+  .rb-beautician-mobile-eyebrow,
+  .rb-saree-kicker,
+  .rb-saree-visual-eyebrow,
+  .rb-saree-syllabus-heading > p,
+  .rb-trust-mobile-heading > p,
+  .rb-final-conversion .grid > div:first-child > span:first-child {
+    display: none !important;
+  }
+
+  /* WhatsApp and call controls float on the right side of the mobile viewport. */
+  .rb-home-page .rb-mobile-contact-float {
+    position: fixed !important;
+    right: 14px !important;
+    bottom: calc(22px + env(safe-area-inset-bottom)) !important;
+    z-index: 100 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 11px !important;
+  }
+
+  .rb-home-page .rb-mobile-contact-float a {
+    display: grid !important;
+    width: 50px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    place-items: center !important;
+    border: 1px solid rgba(28, 25, 23, .1) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 6px 20px rgba(20, 16, 12, .2) !important;
+    text-decoration: none !important;
+  }
+
+  .rb-home-page .rb-mobile-contact-float svg {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* Salon services: a clear, quick staggered reveal as cards enter the viewport. */
+  .rb-salon-category-grid > div {
+    will-change: transform, opacity;
+  }
+
+  .rb-salon-category-card img {
+    transition: transform 700ms cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  .rb-salon-category-card:active img {
+    transform: scale(1.045);
+  }
+
+  /* Beautician: retain the desktop image, oversized title and tutor cut-out. */
+  .rb-beautician-feature {
+    position: relative !important;
+    min-height: 570px !important;
+    height: 570px !important;
+    margin: 0 12px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    background: #171411 !important;
+  }
+
+  .rb-beautician-mobile {
+    display: none !important;
+  }
+
+  .rb-beautician-desktop {
+    display: block !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .rb-beautician-desktop > .absolute.inset-0.-z-20 {
+    border-radius: 22px !important;
+  }
+
+  .rb-beautician-feature-inner {
+    position: relative !important;
+    min-height: 570px !important;
+    height: 570px !important;
+    padding: 0 18px !important;
+    overflow: hidden !important;
+  }
+
+  .rb-beautician-feature-title {
+    top: 13% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    font-size: clamp(2.05rem, 11.4vw, 3.05rem) !important;
+    line-height: .92 !important;
+    letter-spacing: -.075em !important;
+    text-align: center !important;
+  }
+
+  .rb-beautician-feature-copy {
+    left: 18px !important;
+    right: auto !important;
+    bottom: 7% !important;
+    z-index: 35 !important;
+    width: 58% !important;
+    max-width: 58% !important;
+  }
+
+  .rb-beautician-feature-copy p {
+    max-width: 100% !important;
+    font-size: 12px !important;
+    line-height: 1.48 !important;
+    color: rgba(255,255,255,.9) !important;
+  }
+
+  .rb-beautician-mobile-course-meta {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 7px;
+    margin-top: 11px;
+    color: #fff;
+  }
+
+  .rb-beautician-mobile-course-meta strong {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.05em;
+  }
+
+  .rb-beautician-mobile-course-meta span {
+    font-size: 9px;
+    line-height: 1.35;
+    color: rgba(255,255,255,.76);
+  }
+
+  .rb-beautician-mobile-course-meta span:last-child {
+    flex-basis: 100%;
+  }
+
+  .rb-beautician-feature-copy a {
+    display: inline-flex !important;
+    min-height: 38px !important;
+    align-items: center !important;
+    margin-top: 12px !important;
+    padding-bottom: 5px !important;
+    font-size: 9px !important;
+    letter-spacing: .12em !important;
+  }
+
+  .rb-beautician-feature-tutor {
+    right: -17% !important;
+    bottom: 0 !important;
+    width: 78% !important;
+    height: 88% !important;
+    z-index: 20 !important;
+  }
+
+  .rb-beautician-feature-tutor > div {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+
+  /* Saree workshop: identical desktop heading, copy, facts and syllabus.
+     Only the composition stacks to fit a phone viewport. */
+  .rb-saree-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    padding: 38px 18px 48px !important;
+  }
+
+  .rb-saree-content {
+    display: contents !important;
+  }
+
+  .rb-saree-intro {
+    order: 1 !important;
+    padding-bottom: 20px !important;
+  }
+
+  .rb-saree-heading-desktop {
+    display: block !important;
+    margin-top: 0 !important;
+    font-size: clamp(2.5rem, 12vw, 3.4rem) !important;
+    line-height: .88 !important;
+    letter-spacing: -.08em !important;
+  }
+
+  .rb-saree-heading-desktop span {
+    display: block !important;
+    margin-top: 7px !important;
+    font-size: .62em !important;
+  }
+
+  .rb-saree-heading-mobile {
+    display: none !important;
+  }
+
+  .rb-saree-intro-copy {
+    margin-top: 15px !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  .rb-saree-intro > .rb-saree-primary-link {
+    display: inline-flex !important;
+    min-height: 44px !important;
+    gap: 8px !important;
+    margin-top: 17px !important;
+    padding: 0 15px !important;
+    font-size: 10px !important;
+  }
+
+  .rb-saree-visual-aside {
+    order: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .rb-saree-sticky-visual {
+    position: relative !important;
+    top: auto !important;
+    height: clamp(315px, 102vw, 410px) !important;
+    min-height: 0 !important;
+    max-height: 410px !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+  }
+
+  .rb-saree-visual-eyebrow,
+  .rb-saree-visual-index {
+    display: none !important;
+  }
+
+  .rb-saree-model-stage {
+    inset: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .rb-saree-pleat-detail {
+    right: 12px !important;
+    bottom: 13% !important;
+    width: 94px !important;
+  }
+
+  .rb-saree-pleat-caption {
+    right: 12px !important;
+    bottom: calc(13% - 17px) !important;
+    font-size: 7px !important;
+  }
+
+  .rb-saree-workshop-facts {
+    order: 3 !important;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) !important;
+    gap: 12px !important;
+    margin-top: 22px !important;
+    padding: 20px 0 !important;
+    border-top: 1px solid #e5e5e7 !important;
+    border-bottom: 1px solid #e5e5e7 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+
+  .rb-saree-fee span {
+    font-size: 8px !important;
+  }
+
+  .rb-saree-fee strong {
+    font-size: clamp(28px, 8vw, 34px) !important;
+  }
+
+  .rb-saree-fact-list {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+    font-size: 10px !important;
+  }
+
+  .rb-saree-fact-list p,
+  .rb-saree-fact-list a {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+  }
+
+  .rb-saree-syllabus {
+    order: 4 !important;
+    margin-top: 26px !important;
+  }
+
+  .rb-saree-syllabus-heading > p {
+    display: none !important;
+  }
+
+  .rb-saree-syllabus-heading h3 {
+    margin-top: 0 !important;
+    font-size: 23px !important;
+  }
+
+  .rb-saree-syllabus-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .rb-saree-syllabus-item {
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+    min-height: 48px !important;
+    padding: 10px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e2d9cb !important;
+    background: transparent !important;
+  }
+
+  .rb-saree-syllabus-item p {
+    font-size: 13px !important;
+  }
+
+  .rb-saree-mobile-cta {
+    display: none !important;
+  }
+
+  .rb-saree-online-note {
+    order: 5 !important;
+    display: flex !important;
+    margin-top: 20px !important;
+    font-size: 11px !important;
+  }
+
+  .rb-saree-small-note {
+    order: 6 !important;
+    font-size: 10px !important;
+  }
+
+  /* All five existing packages appear in a three-column, two-row grid. */
+  .rb-special-packages-section {
+    padding: 38px 14px 42px !important;
+  }
+
+  .rb-special-packages-section > .rb-mobile-section-heading {
+    margin: 0 4px 18px !important;
+  }
+
+  .rb-package-mobile-description {
+    margin-top: 9px !important;
+    font-size: 12px !important;
+  }
+
+  .rb-special-packages-section > div.mx-auto {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .rb-package-rail {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 12px 9px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    scroll-snap-type: none !important;
+  }
+
+  .rb-package-rail > div {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+    scroll-snap-align: none !important;
+  }
+
+  .rb-package-rail > div:nth-child(4),
+  .rb-package-rail > div:nth-child(5) {
+    margin-left: 50% !important;
+  }
+
+  .rb-package-card {
+    width: 100% !important;
+    aspect-ratio: 462 / 820 !important;
+    border-radius: 13px !important;
+  }
+
+  .rb-package-card h3 {
+    top: 58% !important;
+    left: 6% !important;
+    max-width: 88% !important;
+    font-size: clamp(10px, 3.3vw, 13px) !important;
+    line-height: 1.05 !important;
+    letter-spacing: -.04em !important;
+  }
+
+  .rb-package-card > div:nth-of-type(2) {
+    top: 71% !important;
+    right: 5% !important;
+  }
+
+  .rb-package-card > div:nth-of-type(2) span:first-child {
+    font-size: clamp(6px, 1.9vw, 8px) !important;
+  }
+
+  .rb-package-card > div:nth-of-type(2) span:last-child {
+    font-size: clamp(14px, 4.3vw, 18px) !important;
+  }
+
+  .rb-package-card > span:last-child {
+    left: 6% !important;
+    bottom: 5% !important;
+    width: 88% !important;
+    min-height: 21px !important;
+    padding: 4px 3px !important;
+    font-size: clamp(7px, 2.3vw, 9px) !important;
+    border-radius: 4px !important;
+  }
+
+  .rb-package-swipe-hint {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #royal-beauty-mobile-menu > p:first-child {
+    display: none !important;
+  }
+
+  /* Keep the two final package cards full-sized and center their second row. */
+  .rb-package-rail > div:nth-child(4),
+  .rb-package-rail > div:nth-child(5) {
+    position: relative !important;
+    left: 50% !important;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* The swipe helper is not needed beside the visible two-row package grid. */
+  .rb-service-swipe-hint {
+    display: none !important;
+  }
+
+  /* Compact package artwork typography for 3 cards across a phone screen. */
+  .rb-package-card .rb-package-title,
+  .rb-package-card h3 {
+    top: 51% !important;
+    left: 6% !important;
+    max-width: 88% !important;
+    font-size: clamp(9px, 3vw, 11px) !important;
+    line-height: 1.05 !important;
+    letter-spacing: -.035em !important;
+    overflow-wrap: break-word;
+  }
+
+  .rb-package-price {
+    top: 68% !important;
+    right: 4% !important;
+    width: 92% !important;
+    gap: 2px !important;
+    align-items: flex-end !important;
+    white-space: nowrap !important;
+  }
+
+  .rb-package-price-label {
+    font-size: clamp(6px, 1.8vw, 7px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.02em !important;
+    white-space: nowrap !important;
+  }
+
+  .rb-package-price-amount {
+    font-size: clamp(10px, 3.7vw, 13px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.04em !important;
+    white-space: nowrap !important;
+  }
+
+  .rb-package-book {
+    left: 6% !important;
+    bottom: 4% !important;
+    width: 88% !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    padding: 2px 3px !important;
+    border-radius: 4px !important;
+    font-size: clamp(7px, 2vw, 8px) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Highest-priority package grid rules: beat the original card inline artwork sizing. */
+@media (max-width: 767px) {
+  .rb-package-card > div.rb-package-price {
+    top: 68% !important;
+    right: 4% !important;
+    left: auto !important;
+    width: 92% !important;
+    gap: 2px !important;
+    align-items: flex-end !important;
+    white-space: nowrap !important;
+  }
+
+  .rb-package-card > div.rb-package-price > .rb-package-price-label {
+    font-size: clamp(6px, 1.8vw, 7px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.02em !important;
+    white-space: nowrap !important;
+  }
+
+  .rb-package-card > div.rb-package-price > .rb-package-price-amount {
+    font-size: clamp(10px, 3.2vw, 12px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.04em !important;
+    white-space: nowrap !important;
+  }
+
+  .rb-package-card > span.rb-package-book {
+    left: 6% !important;
+    right: auto !important;
+    bottom: 4% !important;
+    width: 88% !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    padding: 2px 3px !important;
+    border-radius: 4px !important;
+    font-size: clamp(7px, 2vw, 8px) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* ID-scoped rules win over the original poster-style utility selectors. */
+@media (max-width: 767px) {
+  #special-packages .rb-package-card > div.rb-package-price {
+    top: 67% !important;
+    right: 4% !important;
+    left: auto !important;
+    width: 92% !important;
+    gap: 2px !important;
+    align-items: flex-end !important;
+    white-space: nowrap !important;
+  }
+
+  #special-packages .rb-package-card .rb-package-price-label {
+    font-size: clamp(6px, 1.8vw, 7px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.02em !important;
+    white-space: nowrap !important;
+  }
+
+  #special-packages .rb-package-card .rb-package-price-amount {
+    font-size: clamp(10px, 3.2vw, 12px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.04em !important;
+    white-space: nowrap !important;
+  }
+
+  #special-packages .rb-package-card > span.rb-package-book {
+    left: 6% !important;
+    right: auto !important;
+    bottom: 4% !important;
+    width: 88% !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    padding: 2px 3px !important;
+    border-radius: 4px !important;
+    font-size: clamp(7px, 2vw, 8px) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #special-packages .rb-package-card > h3 {
+    top: 49% !important;
+  }
+
+  #special-packages .rb-package-card > div.rb-package-price {
+    top: 66% !important;
+  }
+
+  #special-packages .rb-package-card .rb-package-price-amount {
+    font-size: clamp(11px, 3.6vw, 13px) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #special-packages .rb-package-card > div.rb-package-price {
+    top: 66% !important;
+    left: 6% !important;
+    right: auto !important;
+    width: 46% !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  #special-packages .rb-package-card > span.rb-package-book {
+    left: auto !important;
+    right: 6% !important;
+    bottom: 5% !important;
+    width: 44% !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    padding: 2px 2px !important;
+    font-size: 7px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .rb-saree-heading-desktop {
+    letter-spacing: -.05em !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #special-packages .rb-package-mobile-description {
+    display: none !important;
+  }
+}

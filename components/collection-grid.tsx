@@ -139,10 +139,10 @@ export function CollectionGrid() {
           {services.map((service, index) => (
             <motion.article
               key={service.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.28, delay: index * 0.03 }}
+              initial={{ opacity: 0, y: 26, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.14 }}
+              transition={{ duration: 0.48, delay: index * 0.055, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link
                 href={service.href}

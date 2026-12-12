@@ -28,7 +28,7 @@ export function BeauticianFeatureSection() {
       className="rb-beautician-feature relative isolate min-h-[496px] overflow-visible rounded-[28px] bg-[#F8F6F1] sm:min-h-[560px] lg:min-h-[608px]"
     >
       {/* Mobile editorial layout: the desktop composition below remains unchanged. */}
-      <div className="rb-beautician-mobile md:hidden">
+      <div className="rb-beautician-mobile hidden">
         <motion.div
           className="rb-beautician-mobile-intro"
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -84,7 +84,7 @@ export function BeauticianFeatureSection() {
       </div>
 
       {/* Desktop composition intentionally retained. */}
-      <div className="rb-beautician-desktop hidden md:block">
+      <div className="rb-beautician-desktop block">
         <div className="absolute inset-0 -z-20 overflow-hidden rounded-[28px]">
           <motion.div
             initial={false}
@@ -115,6 +115,11 @@ export function BeauticianFeatureSection() {
             <p className="max-w-md text-sm leading-relaxed text-white sm:text-base">
               Build practical beauty skills through professional training at Royal Beauty Academy.
             </p>
+            <div className="rb-beautician-mobile-course-meta" aria-label="Course fee and batch details">
+              <strong>&#8377;29,999</strong>
+              <span>Course fee</span>
+              <span>3 batch options | PG available</span>
+            </div>
             <Link
               href="/beautician-course/"
               className="mt-7 inline-flex items-center border-b border-white/80 pb-2 text-xs font-semibold uppercase tracking-[.16em] text-white"

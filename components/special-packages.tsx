@@ -132,15 +132,15 @@ export function SpecialPackages() {
                   {item.title}
                 </h3>
 
-                <div className="absolute right-[5%] top-[74%] z-10 flex flex-col items-end text-right text-white">
+                <div className="rb-package-price absolute right-[5%] top-[74%] z-10 flex flex-col items-end text-right text-white">
                   <span
-                    className="font-sans font-bold leading-none tracking-[-0.035em]"
+                    className="rb-package-price-label font-sans font-bold leading-none tracking-[-0.035em]"
                     style={{ fontSize: "clamp(11px, 5.2cqw, 24px)" }}
                   >
                     starting from
                   </span>
                   <span
-                    className="mt-[0.08em] font-sans font-bold leading-[0.95] tracking-[-0.055em] tabular-nums"
+                    className="rb-package-price-amount mt-[0.08em] font-sans font-bold leading-[0.95] tracking-[-0.055em] tabular-nums"
                     style={{ fontSize: "clamp(28px, 13.85cqw, 64px)" }}
                   >
                     {item.startingPrice.replace("₹", "")}
@@ -148,7 +148,7 @@ export function SpecialPackages() {
                 </div>
 
                 <span
-                  className="absolute bottom-[6%] left-[13.6%] z-10 inline-flex h-[5.75%] w-[36.4%] items-center justify-center rounded-full px-2 text-center font-sans font-black leading-none text-white shadow-sm transition-[filter,transform] duration-300 group-hover:brightness-110 group-hover:scale-[1.035]"
+                  className="rb-package-book absolute bottom-[6%] left-[13.6%] z-10 inline-flex h-[5.75%] w-[36.4%] items-center justify-center rounded-full px-2 text-center font-sans font-black leading-none text-white shadow-sm transition-[filter,transform] duration-300 group-hover:brightness-110 group-hover:scale-[1.035]"
                   style={{
                     background: item.button,
                     fontSize: "clamp(11px, 5.2cqw, 24px)",
