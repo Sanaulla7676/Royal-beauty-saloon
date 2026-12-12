@@ -16,8 +16,8 @@ export function AccountSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="w-full lg:w-64 flex-shrink-0">
-      <nav className="space-y-1">
+    <aside className="rb-account-sidebar w-full lg:w-64 flex-shrink-0">
+      <nav className="rb-account-nav space-y-1">
         {accountLinks.map((link) => {
           const isActive = pathname === link.href
           return (

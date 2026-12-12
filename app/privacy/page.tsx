@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen">
+    <main className="rb-legal-page min-h-screen">
       <Navigation />
       <section className="px-6 lg:px-8 pt-32 pb-24">
         <div className="mx-auto max-w-4xl">

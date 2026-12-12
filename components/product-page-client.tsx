@@ -53,12 +53,12 @@ export function ProductPageClient({ id }: { id: string }) {
   ]
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="rb-store-page rb-product-page min-h-screen bg-background">
       <Navigation />
 
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-6 pt-24 pb-8">
-        <nav className="flex items-center gap-2 text-sm text-muted-foreground">
+        <nav className="rb-product-breadcrumb flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
             Home
           </Link>

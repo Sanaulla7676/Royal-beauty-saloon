@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfUsePage() {
   return (
-    <main className="min-h-screen">
+    <main className="rb-legal-page min-h-screen">
       <Navigation />
       <section className="px-6 lg:px-8 pt-32 pb-24">
         <div className="mx-auto max-w-4xl">
@@ -25,7 +25,7 @@ export default function TermsOfUsePage() {
             </div>
             <div>
               <h2 className="font-serif text-2xl text-foreground">Course details</h2>
-              <p className="mt-3">The online Saree Pre-Pleating Master Class is advertised at ₹499. The Professional Beautician Course is advertised at ₹29,999, with morning, afternoon and evening batch options, PG accommodation availability and a complimentary saree draping course. The professional course duration, full syllabus, certification terms and whether accommodation is included in the fee must be confirmed directly with the academy.</p>
+              <p className="mt-3">The online Saree Pre-Pleating Master Class is advertised at ₹499. A separate one-day offline Professional Saree Pre-Pleating & Box Folding Class is advertised at ₹999 in Kengeri, Bengaluru; the next session date must be confirmed with the academy. The Professional Beautician Course is advertised at ₹29,999, with morning, afternoon and evening batch options, PG accommodation availability and a complimentary saree draping course. The professional course duration, full syllabus, certification terms and whether accommodation is included in the fee must be confirmed directly with the academy.</p>
             </div>
             <div>
               <h2 className="font-serif text-2xl text-foreground">Appointments and external links</h2>

@@ -11,14 +11,15 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    // Let the opening salon reveal finish, then wait exactly one second.
+    // Keep the mobile hero visually stable; the secondary slide remains a desktop treatment.
+    if (window.matchMedia("(max-width: 767px)").matches) return
     const timer = window.setTimeout(() => setShowCourseSlide(true), 2400 + 1000)
     return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section) return
+    if (!section || window.matchMedia("(max-width: 767px)").matches) return
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (reducedMotion) return
@@ -48,7 +49,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="sticky top-0 z-0 h-screen min-h-[680px] w-full overflow-hidden"
+      className="rb-home-hero sticky top-0 z-0 h-screen min-h-[680px] w-full overflow-hidden"
       style={{ willChange: "opacity, transform, filter", transformOrigin: "center center" }}
     >
       <div className="absolute inset-0">

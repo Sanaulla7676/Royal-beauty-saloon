@@ -40,7 +40,7 @@ export default function CheckoutPage() {
   const total = subtotal + shipping + tax
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="rb-checkout-page min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 py-6">

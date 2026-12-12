@@ -161,3 +161,1028 @@
   font-family: inherit;
 }
 
+
+/* Apple-inspired visual system for every section below Special Packages. */
+.apple-lower-site {
+  --apple-ink: #1d1d1f;
+  --apple-muted: #6e6e73;
+  --apple-line: #d2d2d7;
+  --apple-surface: #f5f5f7;
+  color: var(--apple-ink);
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.apple-lower-site section {
+  color: var(--apple-ink) !important;
+  background-color: #fff !important;
+  padding-top: clamp(4rem, 8vw, 7rem) !important;
+  padding-bottom: clamp(4rem, 8vw, 7rem) !important;
+}
+.apple-lower-site section#contact,
+.apple-lower-site footer {
+  color: var(--apple-ink) !important;
+  background: var(--apple-surface) !important;
+}
+.apple-lower-site h2,
+.apple-lower-site h3,
+.apple-lower-site h4,
+.apple-lower-site p,
+.apple-lower-site a,
+.apple-lower-site summary,
+.apple-lower-site span,
+.apple-lower-site li {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+}
+.apple-lower-site h2 {
+  color: var(--apple-ink) !important;
+  font-size: clamp(2.1rem, 4.8vw, 4.1rem) !important;
+  font-weight: 650 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.055em !important;
+}
+.apple-lower-site h3,
+.apple-lower-site h4 {
+  color: var(--apple-ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+}
+.apple-lower-site p,
+.apple-lower-site li,
+.apple-lower-site summary {
+  color: var(--apple-muted);
+  letter-spacing: -0.01em;
+}
+.apple-lower-site section [class*="bg-foreground"],
+.apple-lower-site section [class*="bg-secondary"],
+.apple-lower-site section [class*="bg-background"] {
+  color: var(--apple-ink) !important;
+  background: var(--apple-surface) !important;
+}
+.apple-lower-site section [class*="text-background"],
+.apple-lower-site section [class*="text-primary"],
+.apple-lower-site section [class*="text-foreground"] {
+  color: var(--apple-ink) !important;
+}
+.apple-lower-site section [class*="border-"] {
+  border-color: var(--apple-line) !important;
+}
+.apple-lower-site section img {
+  border-radius: 18px;
+}
+.apple-lower-site section a {
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+.apple-lower-site section a:hover {
+  color: #424245 !important;
+}
+.apple-lower-site section svg {
+  display: none !important;
+}
+.apple-lower-site section details summary {
+  cursor: pointer;
+  list-style: none;
+}
+.apple-lower-site section details summary::-webkit-details-marker {
+  display: none;
+}
+.apple-lower-site section details p {
+  max-width: 48rem;
+}
+.apple-lower-site footer {
+  border-top: 1px solid var(--apple-line);
+}
+.apple-lower-site footer h3,
+.apple-lower-site footer h4,
+.apple-lower-site footer a,
+.apple-lower-site footer span {
+  color: var(--apple-ink) !important;
+}
+.apple-lower-site footer p,
+.apple-lower-site footer li {
+  color: var(--apple-muted) !important;
+}
+.apple-lower-site footer a:hover {
+  color: #6e6e73 !important;
+}
+.apple-lower-site footer [class*="border-"] {
+  border-color: var(--apple-line) !important;
+}
+@media (max-width: 640px) {
+  .apple-lower-site section img { border-radius: 14px; }
+  .apple-lower-site section { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+
+/* Keep the lower-page interface text-led and uncluttered. */
+.apple-lower-site svg {
+  display: none !important;
+}
+.apple-lower-site footer {
+  box-shadow: none !important;
+}
+.apple-lower-site footer a {
+  text-decoration: none;
+}
+
+/* Editorial Apple-inspired system for dedicated service, package and academy pages. */
+.apple-landing {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.012em;
+}
+.apple-landing h1,
+.apple-landing h2,
+.apple-landing h3,
+.apple-landing h4,
+.apple-landing p,
+.apple-landing a,
+.apple-landing button,
+.apple-landing span,
+.apple-landing li,
+.apple-landing summary {
+  font-family: inherit;
+}
+.apple-landing h1,
+.apple-landing h2,
+.apple-landing h3 {
+  text-wrap: balance;
+}
+.apple-landing a:focus-visible,
+.apple-landing summary:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: 4px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Royal Beauty mobile experience
+   All rules below are intentionally scoped to <= 767px. Desktop styling stays
+   untouched; mobile layouts prioritise readable content, thumb reach and clear
+   enquiry paths.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 82px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  body:has(.rb-mobile-contact-dock) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :where(a, button, summary, input, select, textarea):focus-visible {
+    outline-offset: 3px;
+  }
+
+  .rb-mobile-contact-dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 10px;
+    padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(28, 25, 23, 0.1);
+    background: rgba(250, 249, 247, 0.96);
+    box-shadow: 0 -8px 28px rgba(20, 16, 12, 0.07);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .rb-mobile-contact-dock a {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .rb-mobile-contact-dock .rb-mobile-contact-secondary {
+    border: 1px solid rgba(28, 25, 23, 0.15);
+    background: #fff;
+    color: #1c1917;
+  }
+
+  .rb-mobile-contact-dock .rb-mobile-contact-primary {
+    background: #1c1917;
+    color: #fff;
+  }
+
+  .rb-mobile-contact-dock svg {
+    display: block !important;
+    flex: 0 0 auto;
+  }
+
+  /* Home: keep the primary hero immersive without sticky scroll tricks. */
+  .rb-home-hero {
+    position: relative !important;
+    top: auto !important;
+    height: 100svh !important;
+    min-height: max(560px, 100svh) !important;
+    max-height: 820px;
+    isolation: isolate;
+  }
+
+  .rb-home-hero h1 {
+    bottom: calc(15% + env(safe-area-inset-bottom)) !important;
+    left: 6% !important;
+    max-width: 88vw !important;
+    font-size: clamp(2.2rem, 9.3vw, 3.35rem) !important;
+    line-height: 1.03 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .rb-home-hero .absolute.left-1\/2.top-1\/2 {
+    top: 40% !important;
+    width: 86% !important;
+  }
+
+  .rb-home-hero .absolute.left-1\/2.top-1\/2 p {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Service discovery: cards replace the desktop-only 3D interaction. */
+  .rb-service-discovery {
+    padding-top: 46px !important;
+    padding-bottom: 42px !important;
+  }
+
+  .rb-service-discovery-mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px !important;
+  }
+
+  .rb-service-discovery-mobile article,
+  .rb-service-discovery-mobile a {
+    min-width: 0;
+  }
+
+  .rb-service-discovery-mobile a {
+    min-height: 190px;
+    border-radius: 18px;
+  }
+
+  .rb-service-discovery-mobile img {
+    border-radius: 0 !important;
+  }
+
+  /* Beautician feature: intentional image + copy composition on narrow screens. */
+  .rb-beautician-feature {
+    min-height: 540px !important;
+    margin-inline: 12px;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+  }
+
+  .rb-beautician-feature-inner {
+    min-height: 540px !important;
+    padding: 26px 20px 28px !important;
+  }
+
+  .rb-beautician-feature-title {
+    top: 11% !important;
+    left: 5% !important;
+    right: 5% !important;
+    width: auto !important;
+    white-space: normal !important;
+    font-size: clamp(2.6rem, 10.2vw, 4.1rem) !important;
+    line-height: 0.92 !important;
+    letter-spacing: -0.075em !important;
+    text-align: center !important;
+  }
+
+  .rb-beautician-feature-copy {
+    left: 20px !important;
+    bottom: 28px !important;
+    max-width: 58% !important;
+  }
+
+  .rb-beautician-feature-copy p {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+
+  .rb-beautician-feature-copy a {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    margin-top: 14px !important;
+    font-size: 10px !important;
+  }
+
+  .rb-beautician-feature-tutor {
+    right: -8% !important;
+    width: 76% !important;
+    height: 78% !important;
+  }
+
+  /* Saree editorial hero: image first, then concise copy and action. */
+  .rb-saree-hero {
+    min-height: unset !important;
+    overflow: hidden !important;
+  }
+
+  .rb-saree-hero-inner {
+    display: flex !important;
+    min-height: unset !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 22px;
+    padding: 88px 18px 38px !important;
+  }
+
+  .rb-saree-hero-portrait {
+    position: relative !important;
+    inset: auto !important;
+    order: 1;
+    width: 100% !important;
+    height: min(126vw, 470px) !important;
+    min-height: 350px !important;
+    max-height: 470px !important;
+    margin: 0 auto !important;
+    border-radius: 22px !important;
+    background: #050505 !important;
+  }
+
+  .rb-saree-hero-portrait img {
+    border-radius: 22px !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  .rb-saree-hero-copy {
+    position: relative !important;
+    order: 2;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .rb-saree-hero-copy > p:first-child {
+    margin-bottom: 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.2em !important;
+  }
+
+  .rb-saree-hero-copy h2 {
+    font-size: clamp(4.1rem, 18vw, 6.5rem) !important;
+    line-height: 0.82 !important;
+    letter-spacing: -0.085em !important;
+  }
+
+  .rb-saree-hero-copy > p:nth-of-type(2) {
+    margin-top: 12px !important;
+    font-size: clamp(1.45rem, 7vw, 2rem) !important;
+    line-height: 1 !important;
+  }
+
+  .rb-saree-hero-copy a {
+    min-height: 48px;
+    justify-content: center;
+    margin-top: 22px !important;
+    padding-inline: 20px !important;
+  }
+
+  /* Offline workshop details: compact, high-contrast information hierarchy. */
+  .rb-saree-details {
+    padding: 48px 18px !important;
+  }
+
+  .rb-saree-details h2 {
+    font-size: clamp(1.85rem, 8vw, 2.55rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .rb-saree-details .grid.grid-cols-2 {
+    gap: 10px !important;
+  }
+
+  .rb-saree-details .grid.grid-cols-2 > div {
+    min-width: 0;
+    padding: 14px !important;
+  }
+
+  .rb-saree-details .grid.grid-cols-2 strong {
+    font-size: 27px !important;
+  }
+
+  .rb-saree-details a {
+    min-height: 48px;
+  }
+
+  /* Salon category cards: two balanced columns with readable labels. */
+  .rb-salon-category-section {
+    padding: 40px 16px !important;
+  }
+
+  .rb-mobile-section-heading {
+    margin-bottom: 18px;
+  }
+
+  .rb-salon-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .rb-salon-category-grid > div {
+    min-width: 0;
+  }
+
+  .rb-salon-category-card {
+    aspect-ratio: 0.82 !important;
+    border-radius: 19px !important;
+  }
+
+  .rb-salon-category-card img {
+    border-radius: 0 !important;
+  }
+
+  .rb-salon-category-card > div {
+    min-height: 42% !important;
+    border-radius: 0 0 19px 19px !important;
+    padding: 15px 13px 32px !important;
+  }
+
+  .rb-salon-category-card h3 {
+    font-size: clamp(0.84rem, 3.8vw, 1.05rem) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.03em !important;
+    overflow-wrap: anywhere;
+  }
+
+  .rb-salon-category-card span {
+    right: 13px !important;
+    bottom: 11px !important;
+    font-size: 10px !important;
+  }
+
+  /* Figma portrait packages: two-column swipe-free comparison grid. */
+  .rb-special-packages-section {
+    padding: 42px 16px !important;
+  }
+
+  .rb-package-rail {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .rb-package-rail > div {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .rb-package-card {
+    aspect-ratio: 0.76 !important;
+    border-radius: 20px !important;
+  }
+
+  .rb-package-card img {
+    border-radius: 0 !important;
+  }
+
+  .rb-package-card h3 {
+    top: 54% !important;
+    left: 8% !important;
+    max-width: 84% !important;
+    font-size: clamp(14px, 4.4vw, 21px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .rb-package-card > div.absolute.right-\[5\%\] {
+    top: 75% !important;
+    right: 6% !important;
+  }
+
+  .rb-package-card > div.absolute.right-\[5\%\] span:first-child {
+    font-size: clamp(9px, 2.9vw, 12px) !important;
+  }
+
+  .rb-package-card > div.absolute.right-\[5\%\] span:last-child {
+    font-size: clamp(21px, 7vw, 31px) !important;
+  }
+
+  .rb-package-card > span.absolute.bottom-\[6\%\] {
+    bottom: 5% !important;
+    left: 9% !important;
+    width: 48% !important;
+    min-height: 25px !important;
+    height: auto !important;
+    padding: 6px 5px !important;
+    font-size: clamp(9px, 3vw, 12px) !important;
+  }
+
+  /* Homepage lower sections: reduce scrolling cost and increase readability. */
+  .apple-lower-site section {
+    padding: 46px 20px !important;
+  }
+
+  .apple-lower-site h2 {
+    font-size: clamp(1.8rem, 7.8vw, 2.55rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .apple-lower-site h3,
+  .apple-lower-site h4 {
+    font-size: clamp(1.15rem, 5.3vw, 1.55rem);
+    line-height: 1.18;
+  }
+
+  .apple-lower-site p,
+  .apple-lower-site li {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .apple-lower-site section svg {
+    display: block !important;
+  }
+
+  .apple-lower-site section article,
+  .apple-lower-site section [class*="p-7"],
+  .apple-lower-site section [class*="p-8"],
+  .apple-lower-site section [class*="p-9"],
+  .apple-lower-site section [class*="p-10"],
+  .apple-lower-site section [class*="p-11"],
+  .apple-lower-site section [class*="p-12"] {
+    min-width: 0;
+  }
+
+  .apple-lower-site section a:not([href^="#"]) {
+    overflow-wrap: anywhere;
+  }
+
+  .apple-lower-site section details summary {
+    min-height: 52px;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .apple-lower-site footer {
+    padding-bottom: 22px;
+  }
+
+  .apple-lower-site footer .grid {
+    gap: 28px !important;
+  }
+
+  /* Dedicated service, package and academy landing pages. */
+  .rb-landing-page > header {
+    min-height: 100svh !important;
+    align-items: flex-end !important;
+  }
+
+  .rb-landing-page > header > div.relative {
+    padding: 104px 20px 38px !important;
+  }
+
+  .rb-landing-page > header nav[aria-label="Breadcrumb"] {
+    margin-bottom: 25px !important;
+    line-height: 1.5;
+  }
+
+  .rb-landing-page > header h1 {
+    max-width: 100% !important;
+    font-size: clamp(2.25rem, 9vw, 3.35rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.055em !important;
+    overflow-wrap: anywhere;
+  }
+
+  .rb-landing-page > header p {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+
+  .rb-landing-page > header a {
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rb-landing-page > section {
+    padding: 48px 20px !important;
+  }
+
+  .rb-landing-page > section h2 {
+    font-size: clamp(1.8rem, 7.8vw, 2.6rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .rb-landing-page > section h3 {
+    font-size: 1.22rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .rb-landing-page > section p,
+  .rb-landing-page > section li {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .rb-landing-page > section article,
+  .rb-landing-page > section [class*="rounded-3xl"],
+  .rb-landing-page > section [class*="rounded-2xl"] {
+    min-width: 0;
+    padding: 20px !important;
+  }
+
+  .rb-landing-page > section details summary {
+    min-height: 52px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .rb-landing-page > section a {
+    min-height: 44px;
+  }
+
+  /* Keep long prices, category labels and headings from forcing page width. */
+  .rb-home-page *,
+  .rb-landing-page * {
+    min-width: 0;
+  }
+
+  .rb-home-page h1,
+  .rb-home-page h2,
+  .rb-home-page h3,
+  .rb-landing-page h1,
+  .rb-landing-page h2,
+  .rb-landing-page h3 {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 380px) {
+  .rb-mobile-contact-dock {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+
+  .rb-mobile-contact-dock a {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .rb-package-card h3 {
+    font-size: 13px !important;
+  }
+
+  .rb-salon-category-card h3 {
+    font-size: 13px !important;
+  }
+
+  .rb-beautician-feature {
+    min-height: 510px !important;
+  }
+
+  .rb-beautician-feature-inner {
+    min-height: 510px !important;
+  }
+}
+
+
+/* Secondary routes: shop, product, account, checkout, heritage and legal pages. */
+@media (max-width: 767px) {
+  .rb-store-page {
+    overflow-x: clip;
+  }
+
+  .rb-store-page .max-w-7xl,
+  .rb-checkout-page .max-w-7xl {
+    max-width: 100%;
+  }
+
+  /* Shop discovery: category chips stay on one thumb-scrollable row. */
+  .rb-store-page .rb-shop-categories {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    padding: 0 2px 5px;
+  }
+
+  .rb-store-page .rb-shop-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rb-store-page .rb-shop-categories button {
+    min-height: 42px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 3px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .rb-store-page .rb-shop-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 12px !important;
+  }
+
+  .rb-store-page .rb-shop-product-grid > div,
+  .rb-store-page .rb-shop-product-grid a {
+    min-width: 0;
+  }
+
+  .rb-store-page .rb-shop-product-grid h3 {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .rb-store-page .rb-shop-product-grid p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .rb-store-page .rb-shop-product-grid .relative.aspect-\[3\/4\] {
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+
+  /* Product detail: image gallery remains first; details follow in a clear stack. */
+  .rb-product-page > div.max-w-7xl {
+    padding: 92px 18px 20px !important;
+  }
+
+  .rb-product-breadcrumb {
+    flex-wrap: wrap;
+    gap: 7px !important;
+    font-size: 11px !important;
+    line-height: 1.45;
+  }
+
+  .rb-product-breadcrumb > span:last-child {
+    flex-basis: 100%;
+  }
+
+  .rb-product-page > section {
+    padding: 0 18px 46px !important;
+  }
+
+  .rb-product-page > section > div {
+    gap: 24px !important;
+  }
+
+  .rb-product-page h1 {
+    font-size: 1.9rem !important;
+    line-height: 1.1;
+  }
+
+  .rb-product-page .flex.flex-col-reverse {
+    gap: 10px !important;
+  }
+
+  .rb-product-page .flex.flex-col-reverse > div:first-child {
+    gap: 9px !important;
+    padding-bottom: 3px;
+  }
+
+  .rb-product-page .flex.flex-col-reverse > div:first-child button {
+    width: 58px;
+    height: 70px;
+    border-radius: 8px;
+  }
+
+  .rb-product-page button,
+  .rb-product-page a {
+    min-height: 44px;
+  }
+
+  /* Account navigation becomes a compact horizontal section switcher. */
+  .rb-account-page > div {
+    padding: 0 18px 48px !important;
+  }
+
+  .rb-account-page > div > div:first-child {
+    margin-bottom: 24px !important;
+  }
+
+  .rb-account-page h1 {
+    font-size: 1.9rem !important;
+    line-height: 1.1;
+  }
+
+  .rb-account-page h2 {
+    font-size: 1.45rem !important;
+  }
+
+  .rb-account-page .flex.flex-col.lg\:flex-row {
+    gap: 24px !important;
+  }
+
+  .rb-account-sidebar {
+    width: 100% !important;
+    overflow: hidden;
+  }
+
+  .rb-account-nav {
+    display: flex;
+    gap: 6px !important;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    padding: 3px 1px 7px;
+  }
+
+  .rb-account-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rb-account-nav a,
+  .rb-account-nav button {
+    min-height: 44px;
+    flex: 0 0 auto;
+    justify-content: center;
+    border: 1px solid rgba(28, 25, 23, 0.1);
+    border-radius: 999px;
+    padding: 9px 13px !important;
+    white-space: nowrap;
+    font-size: 11px !important;
+  }
+
+  .rb-account-nav a svg,
+  .rb-account-nav button svg {
+    display: block !important;
+  }
+
+  .rb-account-page .flex.items-center.justify-between {
+    gap: 12px;
+  }
+
+  .rb-account-page .flex.items-center.justify-between > * {
+    min-width: 0;
+  }
+
+  .rb-account-page button,
+  .rb-account-page input,
+  .rb-account-page select {
+    min-height: 44px;
+  }
+
+  .rb-account-page .grid.sm\:grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Checkout: review the cart first, then complete short form sections. */
+  .rb-checkout-page header > div {
+    padding: 16px 16px !important;
+  }
+
+  .rb-checkout-page header a {
+    min-height: 42px;
+    gap: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .rb-checkout-page header a:last-child {
+    font-size: 15px;
+    letter-spacing: 0.12em !important;
+  }
+
+  .rb-checkout-page > main {
+    padding: 28px 18px 50px !important;
+  }
+
+  .rb-checkout-page > main > div {
+    gap: 28px !important;
+  }
+
+  .rb-checkout-page > main > div > div {
+    min-width: 0;
+  }
+
+  .rb-checkout-page h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  .rb-checkout-page h3 {
+    font-size: 11px;
+  }
+
+  .rb-checkout-page .grid.grid-cols-3 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .rb-checkout-page input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .rb-checkout-page button {
+    min-height: 48px;
+  }
+
+  .rb-checkout-page .order-1 {
+    padding: 18px;
+    border-radius: 16px;
+    background: #f5f5f7;
+  }
+
+  /* Heritage and legal information pages. */
+  .rb-heritage-page > section:first-of-type {
+    height: 64svh !important;
+    min-height: 480px;
+  }
+
+  .rb-heritage-page > section:first-of-type h1 {
+    font-size: clamp(2.3rem, 10vw, 3.2rem) !important;
+    line-height: 1.04;
+  }
+
+  .rb-heritage-page > section:first-of-type p {
+    font-size: 14px !important;
+    line-height: 1.6;
+  }
+
+  .rb-heritage-page > section {
+    padding: 48px 20px !important;
+  }
+
+  .rb-heritage-page h2 {
+    font-size: clamp(1.75rem, 7.5vw, 2.4rem) !important;
+    line-height: 1.1;
+  }
+
+  .rb-heritage-page p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .rb-legal-page > section {
+    padding: 104px 20px 56px !important;
+  }
+
+  .rb-legal-page h1 {
+    font-size: clamp(2.25rem, 9vw, 3.2rem) !important;
+    line-height: 1.05;
+  }
+
+  .rb-legal-page h2 {
+    font-size: 1.35rem !important;
+    line-height: 1.2;
+  }
+
+  .rb-legal-page p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 767px) {
+  /* High-contrast mobile masthead over the light editorial homepage hero. */
+  .rb-home-page > header {
+    border-color: rgba(29, 29, 31, 0.08) !important;
+    background: rgba(250, 249, 247, 0.92) !important;
+    color: #1d1d1f !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .rb-home-page > header nav button,
+  .rb-home-page > header nav a:first-of-type {
+    color: #1d1d1f !important;
+  }
+
+  .rb-home-page > header nav a:last-child {
+    border: 1px solid rgba(29, 29, 31, 0.12);
+  }
+}

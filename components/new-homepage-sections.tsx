@@ -96,7 +96,7 @@ export function CustomerProblemsSolutions() {
     },
     {
       need: "Want to learn saree pre-pleating from home?",
-      solution: "Explore the â‚¹499 online Saree Pre-Pleating Master Class with recorded lessons and learning materials.",
+      solution: "Explore the ₹499 online Saree Pre-Pleating Master Class with recorded lessons and learning materials.",
     },
     {
       need: "Need clarity about course arrangements?",
@@ -168,7 +168,7 @@ export function AcademyCourseIntroduction() {
               An online beginner-to-advanced class for learners interested in saree styling, pre-pleating and developing a saree service skill.
             </p>
             <div className="mt-8 flex items-end gap-2">
-              <span className="font-serif text-4xl sm:text-5xl text-foreground">â‚¹499</span>
+              <span className="font-serif text-4xl sm:text-5xl text-foreground">₹499</span>
               <span className="pb-1 text-xs tracking-wide text-muted-foreground">advertised course fee</span>
             </div>
             <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
@@ -186,7 +186,7 @@ export function AcademyCourseIntroduction() {
               ))}
             </ul>
             <a
-              href={whatsapp("Hello Royal Beauty Academy, I would like details about the â‚¹499 online Saree Pre-Pleating Master Class.")}
+              href={whatsapp("Hello Royal Beauty Academy, I would like details about the ₹499 online Saree Pre-Pleating Master Class.")}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-10 inline-flex items-center justify-between border-b border-foreground py-4 text-xs tracking-[0.08em]  text-foreground transition-colors hover:text-primary-contrast"
@@ -211,7 +211,7 @@ export function AcademyCourseIntroduction() {
               An academy-based professional course for learners who want to explore beauty training. Request the current syllabus and practical-training details before enrolment.
             </p>
             <div className="mt-8 flex items-end gap-2">
-              <span className="font-serif text-4xl sm:text-5xl text-background">â‚¹29,999</span>
+              <span className="font-serif text-4xl sm:text-5xl text-background">₹29,999</span>
               <span className="pb-1 text-xs tracking-wide text-background/55">advertised course fee</span>
             </div>
             <ul className="mt-8 space-y-3 text-sm text-background/70">
@@ -229,7 +229,7 @@ export function AcademyCourseIntroduction() {
               ))}
             </ul>
             <a
-              href={whatsapp("Hello Royal Beauty Academy, I would like details about the â‚¹29,999 Professional Beautician Course, including syllabus, duration, batches and PG accommodation.")}
+              href={whatsapp("Hello Royal Beauty Academy, I would like details about the ₹29,999 Professional Beautician Course, including syllabus, duration, batches and PG accommodation.")}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-10 inline-flex items-center justify-between border-b border-background/40 py-4 text-xs tracking-[0.08em]  text-background transition-colors hover:text-primary"
@@ -379,7 +379,7 @@ export function SareeDrapingTraining() {
       ref={sectionRef}
       id="saree-draping-workshop"
       aria-labelledby="saree-draping-title"
-      className="relative isolate min-h-[720px] overflow-hidden bg-[#F2EEE5] text-[#173F3B] sm:min-h-[780px] lg:min-h-[850px]"
+      className="rb-saree-hero relative isolate min-h-[100svh] overflow-hidden bg-[#F2EEE5] text-[#173F3B] sm:min-h-[100svh] lg:min-h-[100svh]"
     >
       <motion.div aria-hidden="true" style={reduceMotion ? undefined : { y: ornamentY }} className="pointer-events-none absolute inset-0 overflow-hidden">
         <span className="absolute left-[7%] top-[13%] h-2.5 w-2.5 rotate-45 bg-[#B58D53]" />
@@ -387,13 +387,13 @@ export function SareeDrapingTraining() {
         <span className="absolute left-[12%] bottom-[13%] h-1.5 w-1.5 rounded-full bg-[#B58D53]/70" />
       </motion.div>
 
-      <div className="relative mx-auto flex min-h-[720px] max-w-[1600px] items-center px-6 py-16 sm:min-h-[780px] sm:px-10 lg:min-h-[850px] lg:px-20">
+      <div className="rb-saree-hero-inner relative mx-auto flex min-h-[100svh] max-w-[1600px] items-center px-6 py-16 sm:min-h-[100svh] sm:px-10 lg:min-h-[100svh] lg:px-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.75, ease: "easeOut" }}
-          className="relative z-20 w-full max-w-[900px] pb-[310px] sm:pb-[360px] lg:pb-0"
+          className="rb-saree-hero-copy relative z-20 w-full max-w-[900px] pb-[310px] sm:pb-[360px] lg:pb-0"
         >
           <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#173F3B]/65 sm:text-xs">
             Royal Beauty Academy
@@ -429,11 +429,11 @@ export function SareeDrapingTraining() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, delay: 0.12, ease: "easeOut" }}
           style={reduceMotion ? undefined : { y: modelY }}
-          className="pointer-events-none absolute bottom-0 right-[-10%] z-10 h-[62%] w-[92%] sm:right-[-2%] sm:h-[72%] sm:w-[72%] lg:right-0 lg:h-full lg:w-[53%]"
+          className="rb-saree-hero-portrait pointer-events-none absolute bottom-0 right-[-10%] z-10 h-[62%] w-[92%] overflow-hidden bg-black sm:right-[-2%] sm:h-[72%] sm:w-[72%] lg:right-0 lg:h-full lg:w-[53%]"
         >
           <Image
-            src={assetPath("/saree-model-cutout.png")}
-            alt="Model wearing a teal silk saree with intricate gold border detailing"
+            src={assetPath("/saree-draping-hero.jpeg")}
+            alt="Model wearing an elegant gold silk saree with traditional jewellery"
             fill
             priority={false}
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 53vw"

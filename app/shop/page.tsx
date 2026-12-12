@@ -16,7 +16,7 @@ export default function ShopPage() {
   const filteredProducts = activeCategory === "All" ? products : products.filter((p) => p.category === activeCategory)
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="rb-store-page min-h-screen bg-background">
       <Navigation />
 
       {/* Hero Banner - already using priority, added sizes */}
@@ -49,7 +49,7 @@ export default function ShopPage() {
       {/* Category Filter */}
       <section className="border-b border-muted">
         <div className="max-w-7xl mx-auto px-6 py-6">
-          <nav className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+          <nav className="rb-shop-categories flex flex-wrap items-center justify-center gap-4 md:gap-8">
             {categories.map((category) => (
               <button
                 key={category}
@@ -77,7 +77,7 @@ export default function ShopPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10"
+              className="rb-shop-product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10"
             >
               {filteredProducts.map((product, index) => (
                 <motion.div

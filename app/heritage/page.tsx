@@ -85,7 +85,7 @@ const craftsmen = [
 
 export default function HeritagePage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="rb-heritage-page min-h-screen bg-background">
       <Navigation />
 
       {/* Hero Section - converted to Next.js Image with priority */}
