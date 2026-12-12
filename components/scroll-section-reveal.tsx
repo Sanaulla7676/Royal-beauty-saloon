@@ -30,12 +30,14 @@ export function ScrollSectionReveal({
   const isSalonMobileReveal = className.includes("rb-salon-mobile-reveal")
 
   useEffect(() => {
+    if (!isSalonMobileReveal) return
+
     const media = window.matchMedia("(max-width: 767px)")
     const update = () => setIsMobile(media.matches)
     update()
     media.addEventListener("change", update)
     return () => media.removeEventListener("change", update)
-  }, [])
+  }, [isSalonMobileReveal])
 
   return (
     <motion.div

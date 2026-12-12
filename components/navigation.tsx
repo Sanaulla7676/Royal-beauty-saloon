@@ -37,13 +37,6 @@ export function Navigation() {
   useEffect(() => setOpen(false), [pathname])
 
   const transparent = pathname === "/" && !scrolled
-  const showMobileActions =
-    pathname === "/" ||
-    pathname.startsWith("/services/") ||
-    pathname.startsWith("/packages/") ||
-    pathname.startsWith("/beautician-course") ||
-    pathname.startsWith("/saree-draping-workshop")
-
   return (
     <>
       <motion.header
@@ -168,15 +161,25 @@ export function Navigation() {
         )}
       </AnimatePresence>
 
-      {showMobileActions && !open && (
-        <div className="rb-mobile-contact-dock md:hidden" aria-label="Quick contact">
-          <a href="tel:+916362253633" className="rb-mobile-contact-secondary">
-            <Phone className="h-4 w-4" />
-            <span>Call</span>
+      {!open && (
+        <div className="rb-mobile-contact-float md:hidden" aria-label="Quick contact">
+          <a
+            href={appointmentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rb-mobile-contact-whatsapp"
+            aria-label="Chat with Royal Beauty on WhatsApp"
+            title="WhatsApp"
+          >
+            <MessageCircle className="h-[22px] w-[22px]" aria-hidden="true" />
           </a>
-          <a href={appointmentUrl} target="_blank" rel="noreferrer" className="rb-mobile-contact-primary">
-            <MessageCircle className="h-4 w-4" />
-            <span>WhatsApp / Book</span>
+          <a
+            href="tel:+916362253633"
+            className="rb-mobile-contact-call"
+            aria-label="Call Royal Beauty"
+            title="Call"
+          >
+            <Phone className="h-[21px] w-[21px]" aria-hidden="true" />
           </a>
         </div>
       )}

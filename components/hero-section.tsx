@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
+import Image from "next/image"
 import { assetPath } from "@/lib/asset-path"
 import ScrollExpand from "@/components/ScrollExpand"
 import Beams from "@/components/Beams"
@@ -84,14 +85,17 @@ export function HeroSection() {
           transition={{ duration: 1.1, ease: "easeInOut" }}
           className="absolute inset-0 z-10 overflow-hidden"
         >
-          <img
+          <Image
             src={assetPath("/beauty-course-hero.png")}
             alt="Beauty academy student portrait"
+            fill
+            sizes="100vw"
+            quality={82}
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#6d4a32]/10 via-transparent to-[#2b1a13]/10" />
           <Beams
-            className="absolute inset-0"
+            className="absolute inset-0 hidden md:block"
             color="#fff1dc"
             beamWidth={170}
             rotation={24}

@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect, useRef } from "react"
 import type { ReactNode } from "react"
 
@@ -53,7 +54,10 @@ export default function ScrollExpand({
     if (!frame || !image || !titleElement || !content || !scrim) return
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const isMobile = window.matchMedia("(max-width: 767px)").matches
+    const duration = Math.max(600, autoplayDuration)
     let raf = 0
+    let cleanupTimer: number | undefined
 
     const render = (progress: number) => {
       const eased = smooth(progress)
@@ -80,17 +84,65 @@ export default function ScrollExpand({
       return
     }
 
+    if (isMobile) {
+      // Animate the small hero frame with transforms on mobile. Animating
+      // clip-path every frame is repaint-heavy on mid-range phones.
+      frame.style.clipPath = "none"
+      frame.style.inset = "50% auto auto 50%"
+      frame.style.width = `${startWidth}%`
+      frame.style.height = `${startHeight}%`
+      frame.style.transformOrigin = "center center"
+      frame.style.transform = "translate3d(-50%, -50%, 0) scale(1, 1)"
+      frame.style.borderRadius = `${startRadius}px`
+      frame.style.willChange = "transform, border-radius"
+      frame.style.transition = `transform ${duration}ms cubic-bezier(.22,1,.36,1), border-radius ${duration}ms cubic-bezier(.22,1,.36,1)`
+
+      image.style.transform = `scale(${mediaZoom})`
+      image.style.willChange = "transform"
+      image.style.transition = `transform ${duration}ms cubic-bezier(.22,1,.36,1)`
+      scrim.style.opacity = "0"
+      scrim.style.transition = `opacity ${duration}ms ease-out`
+      titleElement.style.opacity = "1"
+      titleElement.style.transform = "translate3d(0,0,0)"
+      titleElement.style.transition = `opacity ${duration * 0.42}ms ease ${duration * 0.38}ms, transform ${duration * 0.42}ms ease ${duration * 0.38}ms`
+      content.style.opacity = "0"
+      content.style.transform = "translate3d(0,18px,0)"
+      content.style.transition = `opacity ${duration * 0.38}ms ease ${duration * 0.62}ms, transform ${duration * 0.38}ms ease ${duration * 0.62}ms`
+
+      raf = window.requestAnimationFrame(() => {
+        frame.style.transform = `translate3d(-50%, -50%, 0) scale(${100 / startWidth}, ${100 / startHeight})`
+        frame.style.borderRadius = `${endRadius}px`
+        image.style.transform = "scale(1)"
+        scrim.style.opacity = String(overlayScrim)
+        titleElement.style.opacity = "0"
+        titleElement.style.transform = "translate3d(0,-24px,0)"
+        content.style.opacity = "1"
+        content.style.transform = "translate3d(0,0,0)"
+      })
+
+      cleanupTimer = window.setTimeout(() => {
+        frame.style.willChange = "auto"
+        image.style.willChange = "auto"
+      }, duration + 80)
+
+      return () => {
+        window.cancelAnimationFrame(raf)
+        if (cleanupTimer !== undefined) window.clearTimeout(cleanupTimer)
+      }
+    }
+
+    // Keep the existing desktop animation path unchanged.
     render(0)
     let startedAt = 0
     const animate = (now: number) => {
       if (!startedAt) startedAt = now
-      const progress = clamp01((now - startedAt) / Math.max(600, autoplayDuration))
+      const progress = clamp01((now - startedAt) / duration)
       render(progress)
-      if (progress < 1) raf = requestAnimationFrame(animate)
+      if (progress < 1) raf = window.requestAnimationFrame(animate)
     }
-    raf = requestAnimationFrame(animate)
+    raf = window.requestAnimationFrame(animate)
 
-    return () => cancelAnimationFrame(raf)
+    return () => window.cancelAnimationFrame(raf)
   }, [autoplayDuration, endRadius, mediaZoom, overlayScrim, startHeight, startRadius, startWidth])
 
   return (
@@ -100,10 +152,14 @@ export default function ScrollExpand({
         className="absolute inset-0 overflow-hidden [clip-path:inset(21%_29%_21%_29%_round_24px)]"
         style={{ willChange: "clip-path" }}
       >
-        <img
+        <Image
           ref={imageRef}
           src={src}
           alt={alt}
+          fill
+          priority
+          quality={82}
+          sizes="100vw"
           draggable={false}
           className="absolute inset-0 h-full w-full origin-center object-cover"
           style={{ transform: `scale(${mediaZoom})`, willChange: "transform" }}

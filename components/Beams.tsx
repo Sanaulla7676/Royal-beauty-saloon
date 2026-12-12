@@ -402,6 +402,9 @@ export const Beams = ({
   settingsRef.current = settings;
 
   useEffect(() => {
+    // Skip the decorative WebGL shader on phones to protect touch-scroll frame rate.
+    if (window.matchMedia('(max-width: 767px)').matches) return undefined;
+
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {

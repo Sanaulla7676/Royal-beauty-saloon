@@ -132,6 +132,17 @@
   }
 }
 
+/* Native smooth anchor scrolling; touch gestures stay browser-native. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep off-canvas section reveal transforms from creating horizontal page scroll. */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Accessible keyboard focus and reduced-motion support */
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--foreground);
@@ -339,11 +350,6 @@
     min-width: 320px;
     overflow-x: hidden;
   }
-
-  body:has(.rb-mobile-contact-dock) {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-
   img,
   video,
   canvas {
@@ -361,52 +367,47 @@
     outline-offset: 3px;
   }
 
-  .rb-mobile-contact-dock {
+  .rb-mobile-contact-float {
     position: fixed;
-    inset-inline: 0;
-    bottom: 0;
-    z-index: 45;
-    display: grid;
-    grid-template-columns: 0.78fr 1.22fr;
-    gap: 10px;
-    padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(28, 25, 23, 0.1);
-    background: rgba(250, 249, 247, 0.96);
-    box-shadow: 0 -8px 28px rgba(20, 16, 12, 0.07);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-  }
-
-  .rb-mobile-contact-dock a {
-    display: inline-flex;
-    min-height: 46px;
+    right: 14px;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    gap: 11px;
+  }
+
+  .rb-mobile-contact-float a {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border: 1px solid rgba(28, 25, 23, 0.1);
     border-radius: 999px;
-    padding: 10px 14px;
-    font-size: 12px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    box-shadow: 0 6px 20px rgba(20, 16, 12, 0.2);
     text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
   }
 
-  .rb-mobile-contact-dock .rb-mobile-contact-secondary {
-    border: 1px solid rgba(28, 25, 23, 0.15);
-    background: #fff;
-    color: #1c1917;
+  .rb-mobile-contact-whatsapp {
+    background: #25D366;
+    color: #fff;
   }
 
-  .rb-mobile-contact-dock .rb-mobile-contact-primary {
+  .rb-mobile-contact-call {
     background: #1c1917;
     color: #fff;
   }
 
-  .rb-mobile-contact-dock svg {
-    display: block !important;
-    flex: 0 0 auto;
+  .rb-mobile-contact-float a:active {
+    transform: scale(0.94);
   }
 
+  .rb-mobile-contact-float svg {
+    display: block;
+    flex: 0 0 auto;
+  }
   /* Home: keep the primary hero immersive without sticky scroll tricks. */
   .rb-home-hero {
     position: relative !important;
@@ -865,17 +866,7 @@
 }
 
 @media (max-width: 380px) {
-  .rb-mobile-contact-dock {
-    gap: 7px;
-    padding-inline: 10px;
-  }
-
-  .rb-mobile-contact-dock a {
-    padding-inline: 10px;
-    font-size: 11px;
-  }
-
-  .rb-package-card h3 {
+.rb-package-card h3 {
     font-size: 13px !important;
   }
 
