@@ -92,8 +92,8 @@ export function SpecialPackages() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{
-                duration: 0.55,
-                delay: index * 0.055,
+                duration: 0.32,
+                delay: index * 0.025,
                 ease: "easeOut",
               }}
               className="w-[74vw] min-w-[220px] max-w-[320px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none"

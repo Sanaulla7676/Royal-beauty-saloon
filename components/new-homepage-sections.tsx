@@ -4,8 +4,7 @@ import Image from "next/image"
 
 import { assetPath } from "@/lib/asset-path"
 import Link from "next/link"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
-import { useRef } from "react"
+import { motion } from "framer-motion"
 import {
   ArrowUpRight,
   CalendarDays,
@@ -35,10 +34,10 @@ function SectionHeading({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.65 }}
+      transition={{ duration: 0.32 }}
       aria-label={eyebrow}
       className="max-w-3xl mb-12 lg:mb-16"
     >
@@ -72,7 +71,7 @@ export function TrustCredibilityStrip() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: index * 0.08 }}
+            transition={{ duration: 0.30, delay: index * 0.035 }}
             className={"py-7 lg:py-9 px-3 sm:px-6 " + (index % 2 === 1 ? "lg:border-l border-border" : "") + (index > 1 ? " border-t lg:border-t-0 border-border" : "")}
           >
             <p className="font-serif text-base sm:text-lg lg:text-xl text-foreground">{item.title}</p>
@@ -157,7 +156,7 @@ export function AcademyCourseIntroduction() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.32 }}
             className="flex flex-col border border-border bg-background p-7 sm:p-9 lg:p-11"
           >
             <div className="flex items-start justify-between gap-4">
@@ -200,7 +199,7 @@ export function AcademyCourseIntroduction() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.12 }}
+            transition={{ duration: 0.32, delay: 0.06 }}
             className="flex flex-col bg-foreground p-7 sm:p-9 lg:p-11 text-background"
           >
             <div className="flex items-start justify-between gap-4">
@@ -278,7 +277,7 @@ export function BeauticianCourseRoadmap() {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
+              transition={{ duration: 0.30, delay: index * 0.035 }}
               className="bg-background p-6 sm:p-7 lg:p-8 min-h-[220px]"
             >
               <span className="block h-px w-8 bg-primary-contrast/70" aria-hidden="true" />
@@ -334,7 +333,7 @@ export function SundayWorkshops() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.32 }}
           className="grid lg:grid-cols-[1fr_0.85fr] gap-10 lg:gap-20 items-center border-y border-border py-10 lg:py-14"
         >
           <div>
@@ -370,14 +369,14 @@ export function SundayWorkshops() {
 
 /* 12. Saree Draping Editorial */
 const sareeWorkshopSyllabus = [
-  "Different types of body measurements",
-  "Saree pre-pleating techniques",
-  "Professional ironing techniques",
-  "How to hide pins neatly",
-  "Perfect box-folding tricks",
-  "Self-draping and client draping",
+  "Body measurements",
+  "Saree pre-pleating",
+  "Professional ironing",
+  "Neat pin placement",
+  "Box folding",
+  "Self and client draping",
   "Fluffy pleats and hanger folding",
-  "Marketing skills for saree services",
+  "Marketing for saree services",
 ]
 
 const offlineWorkshopWhatsapp =
@@ -388,191 +387,132 @@ const onlineWorkshopWhatsapp = whatsapp(
   "Hello Royal Beauty Academy, I would like details about the separate ₹499 online Saree Pre-Pleating Master Class."
 )
 
-/* 12. Saree Draping Editorial + integrated workshop syllabus */
+/* 12. One continuous Saree Draping workshop experience */
 export function SareeDrapingTraining() {
-  const heroRef = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  })
-  const modelOpacity = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [1, 0.9, 0.3, 0])
-  const modelY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"])
-  const modelScale = useTransform(scrollYProgress, [0, 1], [1, 0.86])
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], [1, 1, 0.35, 0])
-
   return (
     <section
       id="saree-draping-workshop"
       aria-labelledby="saree-draping-title"
-      className="rb-saree-experience bg-white text-[#1d1d1f]"
+      className="rb-saree-experience"
     >
-      <div
-        ref={heroRef}
-        className="rb-saree-hero relative isolate min-h-[100svh] overflow-hidden bg-white"
-      >
-        <div className="rb-saree-hero-inner relative mx-auto grid min-h-[100svh] max-w-[1600px] grid-cols-[0.9fr_1.1fr] items-center px-6 py-16 sm:px-10 lg:px-20">
+      <div className="rb-saree-layout">
+        <aside className="rb-saree-visual-aside" aria-label="Saree draping visual">
+          <div className="rb-saree-sticky-visual">
+            <p className="rb-saree-visual-eyebrow">
+              Royal Beauty Academy
+            </p>
+            <div className="rb-saree-model-stage">
+              <Image
+                src={assetPath("/saree-draping-hero-cutout.webp")}
+                alt="Model wearing a gold silk saree with traditional jewellery"
+                fill
+                priority
+                sizes="(max-width: 767px) 42vw, 46vw"
+                className="rb-saree-model-image"
+              />
+            </div>
+            <div className="rb-saree-pleat-detail" aria-label="Close-up of the gold saree pleats">
+              <Image
+                src={assetPath("/saree-pleats-detail.webp")}
+                alt="Close-up of the neatly arranged gold saree pleats"
+                fill
+                sizes="(max-width: 767px) 30vw, 14vw"
+                className="rb-saree-pleat-image"
+              />
+            </div>
+            <span className="rb-saree-pleat-caption">The pleat detail</span>
+            <span className="rb-saree-visual-index">01 / 08</span>
+          </div>
+        </aside>
+
+        <div className="rb-saree-content">
           <motion.div
-            style={reduceMotion ? undefined : { opacity: copyOpacity }}
-            className="rb-saree-hero-copy relative z-20 max-w-[720px] pb-0"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.14 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="rb-saree-intro"
           >
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6e6e73] sm:text-xs">
-              Royal Beauty Academy · Professional training
-            </p>
-            <h2
-              id="saree-draping-title"
-              className="text-[clamp(4.8rem,12.8vw,12rem)] font-bold uppercase leading-[0.78] tracking-[-0.09em] text-[#1d1d1f]"
-            >
-              SAREE
+            <p className="rb-saree-kicker">One-day offline workshop</p>
+            <h2 id="saree-draping-title">
+              Saree Draping
+              <span>Workshop</span>
             </h2>
-            <p className="mt-5 text-[clamp(1.8rem,4.5vw,4.3rem)] font-semibold uppercase leading-[0.94] tracking-[-0.065em] text-[#1d1d1f]">
-              Draping Workshop
-            </p>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-[#6e6e73] sm:text-base">
-              Discover professional pre-pleating, box folding and draping techniques through a focused, one-day in-person learning session.
+            <p className="rb-saree-intro-copy">
+              Learn neat pre-pleating, professional box folding and client-ready draping techniques.
             </p>
             <a
-              href="#saree-syllabus"
-              className="mt-8 inline-flex min-h-12 items-center gap-3 border border-[#1d1d1f] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#1d1d1f] transition-colors hover:bg-[#1d1d1f] hover:text-white"
+              href={offlineWorkshopWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rb-saree-primary-link"
             >
-              Explore the syllabus <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Enquire for next batch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </motion.div>
 
-          <motion.div
-            aria-hidden="true"
-            style={reduceMotion ? undefined : { opacity: modelOpacity, y: modelY, scale: modelScale }}
-            className="rb-saree-hero-portrait pointer-events-none absolute bottom-0 right-0 z-10 h-full w-[54%] overflow-visible bg-transparent"
-          >
-            <Image
-              src={assetPath("/saree-draping-hero-cutout.webp")}
-              alt="Model wearing a gold silk saree with traditional jewellery"
-              fill
-              priority
-              sizes="(max-width: 767px) 88vw, 54vw"
-              className="object-contain object-bottom"
-            />
-          </motion.div>
-        </div>
-      </div>
-
-      <div
-        id="saree-syllabus"
-        className="rb-saree-details scroll-mt-20 border-t border-[#e5e5e7] bg-white px-6 py-16 sm:px-10 sm:py-20 lg:px-20 lg:py-24"
-      >
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 34 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20"
-        >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a6b45]">
-              One-day offline class
-            </p>
-            <h3 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-4xl lg:text-5xl">
-              Professional Saree Pre-Pleating &amp; Box Folding
-            </h3>
-            <p className="mt-5 max-w-lg text-sm leading-7 text-[#6e6e73] sm:text-base">
-              A practical look-and-learn workshop for learners who want to understand neat pre-pleating, professional finishing and client-ready saree services.
-            </p>
-
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              <div className="border border-[#e5e5e7] bg-[#fafafa] p-5">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#6e6e73]">Workshop fee</span>
-                <strong className="mt-2 block text-4xl font-semibold tracking-[-0.06em] text-[#1d1d1f]">₹999</strong>
-              </div>
-              <div className="border border-[#e5e5e7] bg-[#fafafa] p-5">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#6e6e73]">Class format</span>
-                <strong className="mt-2 block text-lg font-semibold text-[#1d1d1f]">Offline</strong>
-                <span className="mt-1 block text-xs text-[#6e6e73]">Look &amp; Learn</span>
-              </div>
+          <div className="rb-saree-workshop-facts">
+            <div className="rb-saree-fee">
+              <span>Offline workshop fee</span>
+              <strong>₹999</strong>
             </div>
-
-            <div className="mt-6 space-y-3 border-y border-[#e5e5e7] py-5 text-sm text-[#515155]">
-              <p className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 shrink-0 text-[#8a6b45]" />
-                Kengeri, Bengaluru
-              </p>
-              <p className="flex items-center gap-3">
-                <CalendarDays className="h-4 w-4 shrink-0 text-[#8a6b45]" />
-                Contact the academy for the next session date
-              </p>
-              <p className="flex items-center gap-3">
-                <GraduationCap className="h-4 w-4 shrink-0 text-[#8a6b45]" />
-                Welcome goodies and gifts
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <a
-                href={offlineWorkshopWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#1d1d1f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3a3a3c]"
-              >
-                <MessageCircle className="h-4 w-4" /> Enquire for next batch
-              </a>
-              <a
-                href="tel:+918951132528"
-                className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#d2d2d7] px-6 py-3 text-sm font-semibold text-[#1d1d1f] transition hover:bg-[#f5f5f7]"
-              >
-                <Phone className="h-4 w-4" /> 89511 32528
-              </a>
+            <div className="rb-saree-fact-list">
+              <p>One-day offline class</p>
+              <p>Kengeri, Bengaluru</p>
+              <p>Next session date on enquiry</p>
+              <p>Welcome goodies and gifts</p>
+              <a href="tel:+918951132528">89511 32528</a>
             </div>
           </div>
 
-          <div>
-            <div className="flex items-center gap-3 border-b border-[#d2d2d7] pb-5">
-              <GraduationCap className="h-5 w-5 text-[#8a6b45]" />
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a6b45]">
-                Syllabus covered
-              </p>
+          <div id="saree-syllabus" className="rb-saree-syllabus">
+            <div className="rb-saree-syllabus-heading">
+              <p>Workshop syllabus</p>
+              <h3>What you will learn</h3>
             </div>
-            <div className="mt-3 grid gap-x-8 sm:grid-cols-2">
+            <div className="rb-saree-syllabus-list">
               {sareeWorkshopSyllabus.map((topic, index) => (
-                <div key={topic} className="flex min-h-[68px] items-start gap-4 border-b border-[#e5e5e7] py-5">
-                  <span className="mt-0.5 text-xs font-semibold tabular-nums text-[#8a6b45]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="text-sm leading-6 text-[#424245]">{topic}</p>
-                </div>
+                <motion.div
+                  key={topic}
+                  initial={{ opacity: 0, x: 14 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{
+                    duration: 0.28,
+                    delay: index * 0.025,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="rb-saree-syllabus-item"
+                >
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <p>{topic}</p>
+                </motion.div>
               ))}
             </div>
-            <div className="mt-8 border border-[#e5e5e7] bg-[#fafafa] p-5 sm:p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#6e6e73]">
-                Prefer learning online?
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <h4 className="text-lg font-semibold tracking-[-0.03em] text-[#1d1d1f]">
-                    Online Saree Pre-Pleating Master Class
-                  </h4>
-                  <p className="mt-1 text-xs leading-5 text-[#6e6e73]">
-                    Separate recorded course · Full HD lessons and bonus draping video
-                  </p>
-                </div>
-                <strong className="text-2xl font-semibold tracking-[-0.05em] text-[#1d1d1f]">₹499</strong>
-              </div>
-              <a
-                href={onlineWorkshopWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#1d1d1f] underline underline-offset-4"
-              >
-                Enquire about online class <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-            <p className="mt-5 text-xs leading-6 text-[#6e6e73]">
-              The ₹999 fee is for the one-day offline class. The ₹499 recorded online master class is a separate programme. The date on the supplied poster is not treated as a current booking date; confirm the next session directly before visiting.
-            </p>
           </div>
-        </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="rb-saree-online-note"
+          >
+            <p>Separate online master class · ₹499</p>
+            <a href={onlineWorkshopWhatsapp} target="_blank" rel="noopener noreferrer">
+              Enquire <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </motion.div>
+
+          <p className="rb-saree-small-note">
+            Confirm the next offline session date with the academy before visiting.
+          </p>
+        </div>
       </div>
     </section>
   )
 }
+
 
 /* 13. Service Gallery - illustrative images, not claimed client results */
 export function ProofOfWorkGallery() {
@@ -598,7 +538,7 @@ export function ProofOfWorkGallery() {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: index * 0.07 }}
+              transition={{ duration: 0.32, delay: index * 0.035 }}
               className="group"
             >
               <div className="relative aspect-[3/4] overflow-hidden bg-secondary">

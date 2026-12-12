@@ -1,33 +1,45 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
-import { useRef } from "react"
+import { motion, useReducedMotion } from "framer-motion"
 
-export function ScrollSectionReveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const sectionRef = useRef<HTMLDivElement>(null)
+type RevealVariant = "rise" | "fade" | "left" | "right" | "scale"
+
+const initialStates: Record<RevealVariant, Record<string, number>> = {
+  rise: { opacity: 0, y: 16 },
+  fade: { opacity: 0 },
+  left: { opacity: 0, x: -18 },
+  right: { opacity: 0, x: 18 },
+  scale: { opacity: 0, scale: 0.975 },
+}
+
+export function ScrollSectionReveal({
+  children,
+  className = "",
+  variant = "rise",
+  delay = 0,
+}: {
+  children: ReactNode
+  className?: string
+  variant?: RevealVariant
+  delay?: number
+}) {
   const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start center"],
-  })
-
-  // Keep the layout at full width to prevent text reflow. Only the visual
-  // surface expands from 10% to full width as it enters the viewport.
-  const scaleX = useTransform(scrollYProgress, [0, 1], [0.1, 1])
-  const radius = useTransform(scrollYProgress, [0, 1], [30, 0])
-  const opacity = useTransform(scrollYProgress, [0, 0.72, 1], [0.72, 0.96, 1])
-  const y = useTransform(scrollYProgress, [0, 1], [26, 0])
 
   return (
     <motion.div
-      ref={sectionRef}
-      className={"relative mx-auto w-full overflow-hidden " + className}
-      style={reduceMotion ? undefined : { scaleX, borderRadius: radius, transformOrigin: "center" }}
+      className={"rb-scroll-section-reveal relative w-full " + className}
+      data-reveal-variant={variant}
+      initial={reduceMotion ? false : initialStates[variant]}
+      whileInView={reduceMotion ? undefined : { opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px -6% 0px" }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.32,
+        delay: Math.min(Math.max(delay, 0), 0.08),
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
-      <motion.div style={reduceMotion ? undefined : { opacity, y }}>
-        {children}
-      </motion.div>
+      {children}
     </motion.div>
   )
 }

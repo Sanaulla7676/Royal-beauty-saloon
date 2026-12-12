@@ -157,7 +157,14 @@
 .apple-typography {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
-.apple-typography h1,.apple-typography h2,.apple-typography h3,.apple-typography p,.apple-typography a,.apple-typography button,.apple-typography span {
+
+.apple-typography h1,
+.apple-typography h2,
+.apple-typography h3,
+.apple-typography p,
+.apple-typography a,
+.apple-typography button,
+.apple-typography span {
   font-family: inherit;
 }
 
@@ -1189,133 +1196,455 @@
 
 
 
-/* Integrated Saree workshop experience: SF Pro system typography and clean white cutout stage. */
+/* Single continuous Saree Draping story with a persistent image rail. */
 .rb-saree-experience {
+  position: relative;
+  width: 100%;
+  overflow: visible;
   background: #fff;
   color: #1d1d1f;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  letter-spacing: -0.012em;
 }
-.rb-saree-experience h2,
-.rb-saree-experience h3,
-.rb-saree-experience h4,
-.rb-saree-experience p,
-.rb-saree-experience a,
-.rb-saree-experience strong,
-.rb-saree-experience span {
+.rb-saree-experience * {
   font-family: inherit;
 }
-.rb-saree-experience .rb-saree-hero {
-  min-height: 100svh;
-  background: #fff !important;
-}
-.rb-saree-experience .rb-saree-hero-inner {
+.rb-saree-layout {
   display: grid;
-  min-height: 100svh;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: center;
+  align-items: stretch;
+  gap: clamp(32px, 5vw, 88px);
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 86px clamp(32px, 6vw, 96px) 112px;
 }
-.rb-saree-experience .rb-saree-hero-copy {
-  max-width: 720px;
+.rb-saree-visual-aside {
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
 }
-.rb-saree-experience .rb-saree-hero-portrait {
-  background: transparent !important;
+.rb-saree-sticky-visual {
+  position: sticky;
+  top: 82px;
+  height: min(58svh, 560px);
+  min-height: 480px;
+  max-height: 560px;
 }
-.rb-saree-experience .rb-saree-hero-portrait img {
-  border-radius: 0 !important;
+.rb-saree-visual-eyebrow {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  color: #8a6b45;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.rb-saree-model-stage {
+  position: absolute;
+  inset: 28px 0 0;
+  overflow: visible;
+}
+.rb-saree-model-image {
   object-fit: contain !important;
   object-position: center bottom !important;
 }
-.rb-saree-experience .rb-saree-details {
-  background: #fff !important;
-  color: #1d1d1f !important;
+.rb-saree-pleat-detail {
+  position: absolute;
+  z-index: 5;
+  right: -1.25rem;
+  bottom: 16%;
+  width: clamp(150px, 16vw, 218px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 14px 42px rgba(31, 24, 15, .16);
 }
-.rb-saree-experience .rb-saree-details p {
-  color: inherit;
+.rb-saree-pleat-image {
+  object-fit: cover !important;
+  object-position: center !important;
 }
+.rb-saree-pleat-caption {
+  position: absolute;
+  z-index: 6;
+  right: 1.1rem;
+  bottom: calc(16% - 28px);
+  color: #77716a;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.rb-saree-visual-index {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  color: #9b948a;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+}
+.rb-saree-content {
+  min-width: 0;
+  padding-top: clamp(28px, 5vh, 68px);
+  padding-bottom: 32px;
+}
+.rb-saree-kicker,
+.rb-saree-online-label {
+  color: #8a6b45;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .19em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.rb-saree-intro h2 {
+  margin-top: 16px;
+  color: #1d1d1f;
+  font-size: clamp(3.35rem, 6vw, 6.9rem);
+  font-weight: 720;
+  letter-spacing: -.082em;
+  line-height: .82;
+}
+.rb-saree-intro h2 span {
+  display: block;
+  margin-top: 13px;
+  font-size: .56em;
+  font-weight: 620;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+.rb-saree-intro-copy {
+  max-width: 540px;
+  margin-top: 23px;
+  color: #6e6e73;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.rb-saree-primary-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 0 18px;
+  background: #1d1d1f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  transition: background-color .18s ease;
+}
+.rb-saree-primary-link:hover {
+  background: #454549;
+}
+.rb-saree-workshop-facts {
+  display: grid;
+  grid-template-columns: minmax(118px, .58fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 42px;
+  padding: 24px 0;
+  border-top: 1px solid #e5e5e7;
+  border-bottom: 1px solid #e5e5e7;
+}
+.rb-saree-fee {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.rb-saree-fee span {
+  color: #77716a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.rb-saree-fee strong {
+  color: #1d1d1f;
+  font-size: clamp(2.4rem, 4vw, 3.35rem);
+  font-weight: 680;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+.rb-saree-fact-list {
+  display: grid;
+  gap: 10px;
+  color: #515155;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.rb-saree-fact-list p,
+.rb-saree-fact-list a {
+  margin: 0;
+}
+.rb-saree-fact-list a {
+  width: fit-content;
+  color: #1d1d1f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rb-saree-syllabus {
+  scroll-margin-top: 92px;
+  margin-top: 44px;
+}
+.rb-saree-syllabus-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d8d5d0;
+}
+.rb-saree-syllabus-heading p {
+  color: #8a6b45;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.rb-saree-syllabus-heading h3 {
+  margin-top: 9px;
+  color: #1d1d1f;
+  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  font-weight: 650;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+.rb-saree-syllabus-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 26px;
+}
+.rb-saree-syllabus-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  min-height: 58px;
+  padding: 17px 0 14px;
+  border-bottom: 1px solid #eceae7;
+}
+.rb-saree-syllabus-item span {
+  padding-top: 2px;
+  color: #a1845d;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .05em;
+}
+.rb-saree-syllabus-item p {
+  margin: 0;
+  color: #353538;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.rb-saree-online-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e7;
+  color: #6e6e73;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.rb-saree-online-note p {
+  margin: 0;
+}
+.rb-saree-online-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  color: #1d1d1f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.rb-saree-small-note {
+  margin-top: 16px;
+  color: #87817a;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
 @media (max-width: 767px) {
-  .rb-saree-experience .rb-saree-hero {
-    min-height: 100svh !important;
-    overflow: hidden !important;
+  .rb-saree-layout {
+    grid-template-columns: minmax(92px, .36fr) minmax(0, .64fr);
+    gap: 12px;
+    padding: 32px 14px 96px;
   }
-  .rb-saree-experience .rb-saree-hero-inner {
-    display: block !important;
-    min-height: 100svh !important;
-    padding: 96px 18px 0 !important;
+  .rb-saree-sticky-visual {
+    top: 82px;
+    height: min(54svh, 460px);
+    min-height: 380px;
+    max-height: 460px;
   }
-  .rb-saree-experience .rb-saree-hero-copy {
-    position: relative !important;
-    z-index: 20 !important;
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important;
+  .rb-saree-visual-eyebrow {
+    top: 1px;
+    font-size: 7px;
+    letter-spacing: .12em;
   }
-  .rb-saree-experience .rb-saree-hero-copy h2 {
-    font-size: clamp(4.3rem, 18vw, 6.3rem) !important;
-    line-height: .8 !important;
+  .rb-saree-model-stage {
+    top: 22px;
+    left: -24%;
+    right: -24%;
+    bottom: 0;
   }
-  .rb-saree-experience .rb-saree-hero-copy > p:nth-child(3) {
-    margin-top: 14px !important;
-    font-size: clamp(1.65rem, 7.1vw, 2.25rem) !important;
-    line-height: .96 !important;
+  .rb-saree-pleat-detail {
+    right: -10px;
+    bottom: 20%;
+    width: clamp(88px, 29vw, 116px);
+    border-width: 4px;
   }
-  .rb-saree-experience .rb-saree-hero-copy > p:nth-child(4) {
-    max-width: 82% !important;
-    margin-top: 16px !important;
-    font-size: 12px !important;
-    line-height: 1.55 !important;
+  .rb-saree-pleat-caption {
+    right: -4px;
+    bottom: calc(20% - 19px);
+    font-size: 6px;
+    letter-spacing: .1em;
   }
-  .rb-saree-experience .rb-saree-hero-copy a {
-    min-height: 44px !important;
-    margin-top: 16px !important;
-    padding: 10px 14px !important;
-    font-size: 9px !important;
+  .rb-saree-visual-index {
+    bottom: 0;
+    font-size: 8px;
   }
-  .rb-saree-experience .rb-saree-hero-portrait {
-    position: absolute !important;
-    right: -8% !important;
-    bottom: 0 !important;
-    z-index: 10 !important;
-    width: 92% !important;
-    height: 55% !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    margin: 0 !important;
-    order: initial !important;
-    border-radius: 0 !important;
-    background: transparent !important;
+  .rb-saree-content {
+    padding-top: 46px;
+    padding-bottom: 30px;
   }
-  .rb-saree-experience .rb-saree-hero-portrait img {
-    border-radius: 0 !important;
-    object-fit: contain !important;
-    object-position: center bottom !important;
+  .rb-saree-kicker {
+    font-size: 8px;
+    letter-spacing: .12em;
   }
-  .rb-saree-experience .rb-saree-details {
-    padding: 48px 18px 60px !important;
+  .rb-saree-intro h2 {
+    margin-top: 11px;
+    font-size: clamp(1.72rem, 8vw, 2.55rem);
+    letter-spacing: -.075em;
+    line-height: .9;
   }
-  .rb-saree-experience .rb-saree-details h3 {
-    font-size: clamp(1.8rem, 8vw, 2.55rem) !important;
-    line-height: 1.06 !important;
-    letter-spacing: -.05em !important;
+  .rb-saree-intro h2 span {
+    margin-top: 6px;
+    font-size: .62em;
+    line-height: 1;
   }
-  .rb-saree-experience .rb-saree-details .grid.grid-cols-2 {
-    gap: 9px !important;
+  .rb-saree-intro-copy {
+    margin-top: 13px;
+    font-size: 11px;
+    line-height: 1.55;
   }
-  .rb-saree-experience .rb-saree-details .grid.grid-cols-2 > div {
-    min-width: 0;
-    padding: 14px !important;
+  .rb-saree-primary-link {
+    min-height: 40px;
+    gap: 5px;
+    margin-top: 14px;
+    padding: 0 9px;
+    font-size: 8px;
   }
-  .rb-saree-experience .rb-saree-details .grid.grid-cols-2 strong {
-    font-size: 28px !important;
+  .rb-saree-primary-link svg {
+    width: 12px;
+    height: 12px;
+  }
+  .rb-saree-workshop-facts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px 0;
+  }
+  .rb-saree-fee {
+    gap: 5px;
+  }
+  .rb-saree-fee span {
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+  .rb-saree-fee strong {
+    font-size: 2.25rem;
+  }
+  .rb-saree-fact-list {
+    gap: 8px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .rb-saree-syllabus {
+    margin-top: 25px;
+  }
+  .rb-saree-syllabus-heading {
+    padding-bottom: 12px;
+  }
+  .rb-saree-syllabus-heading p {
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+  .rb-saree-syllabus-heading h3 {
+    margin-top: 7px;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .rb-saree-syllabus-list {
+    grid-template-columns: 1fr;
+  }
+  .rb-saree-syllabus-item {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 4px;
+    min-height: 43px;
+    padding: 11px 0 10px;
+  }
+  .rb-saree-syllabus-item span {
+    font-size: 8px;
+  }
+  .rb-saree-syllabus-item p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .rb-saree-online-note {
+    gap: 7px;
+    margin-top: 20px;
+    padding-top: 12px;
+    font-size: 9px;
+  }
+  .rb-saree-online-note a {
+    font-size: 8px;
+  }
+  .rb-saree-small-note {
+    font-size: 9px;
+    line-height: 1.5;
   }
 }
 
-@media (min-width: 768px) {
-  .rb-saree-experience .rb-saree-hero-portrait {
-    right: 1.5% !important;
-    width: 52% !important;
-    height: 92% !important;
+@media (max-width: 359px) {
+  .rb-saree-layout {
+    grid-template-columns: minmax(82px, .34fr) minmax(0, .66fr);
+    gap: 9px;
+    padding-inline: 11px;
+  }
+  .rb-saree-intro h2 {
+    font-size: 1.6rem;
+  }
+  .rb-saree-primary-link {
+    font-size: 7px;
+    padding-inline: 7px;
+  }
+  .rb-saree-pleat-detail {
+    right: -8px;
+    width: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-saree-experience *,
+  .rb-saree-experience *::before,
+  .rb-saree-experience *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

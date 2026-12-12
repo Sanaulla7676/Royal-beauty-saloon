@@ -26,24 +26,24 @@ export default function Home() {
     <main className="rb-home-page relative isolate min-h-screen bg-background">
       <Navigation />
       <HeroSection />
-      <ScrollSectionReveal><CollectionGrid /></ScrollSectionReveal>
-      <ScrollSectionReveal><BeauticianFeatureSection /></ScrollSectionReveal>
-      <ScrollSectionReveal><SareeDrapingTraining /></ScrollSectionReveal>
-      <ScrollSectionReveal><SalonServiceMenu /></ScrollSectionReveal>
-      <ScrollSectionReveal><SpecialPackages /></ScrollSectionReveal>
+      <ScrollSectionReveal variant="rise"><CollectionGrid /></ScrollSectionReveal>
+      <ScrollSectionReveal variant="left"><BeauticianFeatureSection /></ScrollSectionReveal>
+      <SareeDrapingTraining />
+      <ScrollSectionReveal variant="fade"><SalonServiceMenu /></ScrollSectionReveal>
+      <ScrollSectionReveal variant="scale"><SpecialPackages /></ScrollSectionReveal>
       <div className="apple-lower-site">
-        <ScrollSectionReveal><HeritageSection /></ScrollSectionReveal>
-        <ScrollSectionReveal><TrustCredibilityStrip /></ScrollSectionReveal>
-        <ScrollSectionReveal><CustomerProblemsSolutions /></ScrollSectionReveal>
-        <ScrollSectionReveal><AcademyCourseIntroduction /></ScrollSectionReveal>
-        <ScrollSectionReveal><BeauticianCourseRoadmap /></ScrollSectionReveal>
-        <ScrollSectionReveal><ComplimentaryCourseBenefits /></ScrollSectionReveal>
-        <ScrollSectionReveal><SundayWorkshops /></ScrollSectionReveal>
-        <ScrollSectionReveal><ProofOfWorkGallery /></ScrollSectionReveal>
-        <ScrollSectionReveal><CustomerStudentTestimonials /></ScrollSectionReveal>
-        <ScrollSectionReveal><RoyalBeautyFaq /></ScrollSectionReveal>
-        <ScrollSectionReveal><FinalConversionSection /></ScrollSectionReveal>
-        <ScrollSectionReveal><PremiumFooter /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="right"><HeritageSection /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="fade"><TrustCredibilityStrip /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="left"><CustomerProblemsSolutions /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="rise"><AcademyCourseIntroduction /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="scale"><BeauticianCourseRoadmap /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="fade"><ComplimentaryCourseBenefits /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="right"><SundayWorkshops /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="rise"><ProofOfWorkGallery /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="left"><CustomerStudentTestimonials /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="fade"><RoyalBeautyFaq /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="scale"><FinalConversionSection /></ScrollSectionReveal>
+        <ScrollSectionReveal variant="fade"><PremiumFooter /></ScrollSectionReveal>
       </div>
     </main>
   )

@@ -33,10 +33,10 @@ export function HeritageSection() {
 
       <div className="relative z-10 mx-auto w-full px-6 py-24 text-center sm:px-10 lg:px-16 lg:py-32">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.75 }}
+          transition={{ duration: 0.32 }}
           className="mx-auto max-w-3xl"
         >
           <span className="mb-6 block text-xs font-medium uppercase tracking-[0.2em] text-white/80 sm:text-sm">About Royal Beauty</span>

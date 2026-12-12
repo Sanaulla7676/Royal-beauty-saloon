@@ -92,10 +92,10 @@ export function CollectionGrid() {
     <section id="salon-services" className="rb-service-discovery apple-typography scroll-mt-20 py-16 sm:py-20 lg:py-28">
       <div className="w-full">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.32 }}
           className="mx-auto mb-8 max-w-2xl px-4 text-center sm:mb-10 sm:px-6 lg:mb-12 lg:px-8"
         >
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-primary-contrast">
@@ -142,7 +142,7 @@ export function CollectionGrid() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.4, delay: index * 0.045 }}
+              transition={{ duration: 0.28, delay: index * 0.03 }}
             >
               <Link
                 href={service.href}

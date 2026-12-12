@@ -52,10 +52,10 @@ export function SalonServiceMenu() {
         {serviceCategories.map((category, index) => (
           <motion.div
             key={category.slug}
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: index * 0.08, ease: "easeOut" }}
+            transition={{ duration: 0.32, delay: index * 0.035, ease: "easeOut" }}
           >
             <Link
               href={"/services/" + category.slug + "/"}
