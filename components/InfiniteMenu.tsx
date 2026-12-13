@@ -669,7 +669,11 @@ const InfiniteMenu = ({
         last = 0;
         if (s.autoplay > 0 && !state.hovered && !state.focused && !reduce) {
           clearTimeout(timer);
-          timer = window.setTimeout(wake, Math.max(16, (s.autoplay - state.idle) * 1000));
+          timer = window.setTimeout(() => {
+            // Sleeping frames do not advance the physics clock.
+            state.idle = settingsRef.current.autoplay;
+            wake();
+          }, Math.max(16, (s.autoplay - state.idle) * 1000));
         }
       }
     };
@@ -771,7 +775,7 @@ const InfiniteMenu = ({
       if (!drag.active || event.pointerId !== drag.id) return;
       drag.active = false;
       canvas.releasePointerCapture?.(event.pointerId);
-      if (drag.moved < 6 && performance.now() - drag.start < 450) {
+      if (event.type === 'pointerup' && drag.moved < 6 && performance.now() - drag.start < 450) {
         const index = pick(event.clientX, event.clientY);
         if (index >= 0 && index === state.front) activate(index);
         else if (index >= 0) goTo(index);

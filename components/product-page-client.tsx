@@ -110,19 +110,19 @@ export function ProductPageClient({ id }: { id: string }) {
             {/* Size Selector */}
             <SizeSelector sizes={product.sizes} />
 
-            {/* Add to Bag */}
+            {/* Preview only */}
             <motion.button
               className="w-full py-4 bg-foreground text-background text-sm tracking-widest uppercase hover:bg-foreground/90 transition-colors"
               whileTap={{ scale: 0.98 }}
             >
-              Add to Bag
+              Preview only
             </motion.button>
 
             {/* Made In */}
             <p className="text-xs text-muted-foreground text-center tracking-widest">Made in {product.madeIn}</p>
 
             {/* Accordion */}
-            <ProductDetailsAccordion items={accordionItems} />
+            <div data-jump="Materials and care"><ProductDetailsAccordion items={accordionItems} /></div>
           </motion.div>
         </div>
       </section>

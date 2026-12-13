@@ -1,0 +1,101 @@
+.rb-wordmark {gap:10px}
+.rb-name {display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.royal-logo {height:42px;width:63px;object-fit:contain;border-radius:10px;background:#000;flex-shrink:0}
+.royal-logo-lg {width:108px;height:72px;margin-bottom:20px;border-radius:14px}
+.rb-course-link {display:block!important;width:fit-content;margin-top:12px;text-decoration:underline;text-underline-offset:4px;color:white;font-size:14px}
+.rb-reading {display:grid;grid-template-columns:clamp(210px,19vw,285px) minmax(0,1fr);background:#faf7f2}
+.rb-reading-body {min-width:0;overflow:clip}
+.rb-index {background:#faf7f2;border-right:1px solid #e4dbcf;z-index:38;position:relative}
+.rb-index nav {position:sticky;top:96px;padding:18px clamp(16px,2vw,32px);max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}
+.rb-index strong {display:block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#79551f;margin:0 0 20px}
+.rb-index button {display:none}
+.rb-index li a {display:block;padding:10px 5px 10px 14px;font-size:14px;line-height:1.45;color:#594d42;border-left:2px solid #e6daca;transition:background .2s,color .2s}
+.rb-index li a:hover,.rb-index a[aria-current] {color:#613e13;background:#f1e7d6;border-color:#93642a}
+.rb-index a[aria-current]{font-weight:650}
+.rb-reading-body :is(h1,h2,[data-jump],footer) {scroll-margin-top:110px;overflow-wrap:anywhere}
+.rb-reading-body main>header:not(.fixed) h1 {font-size:clamp(2.5rem,5.4vw,6.25rem);line-height:1.03;letter-spacing:-.048em}
+.rb-reading-body main>header:not(.fixed){min-height:min(840px,90svh)}
+.rb-reading-body .royal-drape{margin-top:86px}
+.rb-preview {margin-top:80px;background:#f4e9d4;color:#513710;padding:14px 5%;font-size:14px}
+.rb-article {max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,76px);align-items:center;padding:clamp(42px,6vw,94px) 6%}
+.rb-article img {width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.rb-article h2 {font-size:clamp(28px,3vw,48px);line-height:1.08;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
+.rb-article p {font-size:16px;line-height:1.75;margin-top:16px;color:#53493f}
+.rb-article a {display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:4px;color:#79551f;font-weight:600}
+@media(max-width:1023px){
+ .rb-reading {display:block}
+ .rb-reading-body {padding-top:42px}
+ .rb-index {position:fixed;inset:72px 0 auto;border:0;box-shadow:0 3px 14px #39251012}
+ .rb-index nav {padding:0;max-height:65dvh}
+ .rb-index strong {display:none}
+ .rb-index button {display:flex;width:100%;align-items:center;justify-content:space-between;padding:11px 22px;font-size:14px;font-weight:600;color:#694317}
+ .rb-index ol {padding:0 18px 14px}
+ .rb-index ol[data-open=false]{display:none}
+ .rb-reading-body :is(h1,h2,[data-jump],footer){scroll-margin-top:138px}
+}
+@media(max-width:767px){
+ .rb-wordmark {gap:6px}
+ .royal-logo:not(.royal-logo-lg){width:46px;height:32px;border-radius:7px}
+ .rb-name span:first-child{font-size:clamp(12px,3.6vw,16px)!important;letter-spacing:.07em!important}
+ .rb-name span:last-child{font-size:7px!important;letter-spacing:.12em!important}
+ .rb-article{grid-template-columns:1fr}
+ .rb-article img{aspect-ratio:4/3}
+ .rb-reading-body main>header:not(.fixed) h1 {font-size:clamp(2.25rem,10vw,3.6rem)}
+}
+@media(prefers-reduced-motion:no-preference){html:not(.lenis){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto!important}}
+.rb-course-title {font-size:clamp(2rem,4.4vw,4.5rem);letter-spacing:-.05em;line-height:1.07;padding:130px 6% 30px;font-weight:650}
+.rb-course-title + .royal-drape{margin-top:0}
+.rb-reading-body > main, .rb-reading-body main section {min-width:0}
+.rb-reading-body .rb-article img{height:auto}
+.rb-reading-body main > header:not(.fixed) h1 {text-wrap:balance}
+
+@media(min-width:1024px) and (max-width:1250px){
+ .rb-navigation-inner {gap:10px!important}
+ .rb-navigation-inner>div.hidden{gap:11px!important}
+ .rb-navigation-inner>div.hidden a{font-size:10px!important;letter-spacing:.04em!important}
+ .rb-wordmark .royal-logo {width:51px;height:34px}
+ .rb-name span:first-child{font-size:16px!important}
+}
+@media(max-width:375px){
+ .rb-wordmark .rb-name {display:none}
+}
+.rb-index nav {overscroll-behavior:contain}
+.rb-reading-body .rb-article img {object-fit:cover}
+
+/* Action links share the button shape without rounding linked cards. */
+body :is(button,[role="button"],input[type="submit"],input[type="button"],a.rounded-full,a.inline-flex,a[class*="bg-"][class*="py-"],.rb-gallery-package-book,.category-explore,.course-book,.drape-book a) {
+  border-radius:9999px!important;
+}
+.rb-reading-body main > header.relative {min-height:clamp(520px,76svh,790px)}
+.rb-reading-body main > header.relative h1 {margin-top:0}
+.rb-reading-body main > header.relative h1 + p {margin-top:16px;line-height:1.55}
+@media(max-width:1023px){
+  .rb-index {transition:transform .24s ease-out;padding:4px 10px}
+  .rb-index button {background:#f2e9dc}
+  body:has(header[data-nav-hidden="true"]) .rb-index {transform:translateY(-72px)}
+}
+@media(max-width:767px){
+  .rb-reading-body main p.uppercase[class*="tracking-"],
+  .rb-reading-body main [class*="eyebrow"],
+  .rb-reading-body main header.relative nav[aria-label="Breadcrumb"] {display:none!important}
+  .rb-reading-body main > header.relative {min-height:clamp(490px,76svh,690px)!important}
+  .rb-reading-body main > header.relative > div.relative {padding:112px 20px 30px!important}
+  .rb-reading-body main > header.relative h1 {font-size:clamp(32px,9vw,46px)!important;line-height:1.06!important}
+  .rb-reading-body main > header.relative h1 + p {font-size:15px!important;line-height:1.5!important;margin-top:12px!important}
+  .rb-reading-body main > header.relative :is(.mt-8,.mt-9) {margin-top:18px;gap:10px}
+  .rb-reading-body .rb-course-title {padding:100px 6% 20px;font-size:clamp(28px,8vw,38px)}
+}
+@media(prefers-reduced-motion:reduce){.rb-index{transition:none}}
+
+body main a.inline-flex:not(.rounded-full):not(.rb-wordmark):not([class*="bg-"]),
+body main .rb-course-link {
+  border:1px solid currentColor;
+  border-radius:9999px!important;
+  padding:10px 18px;
+  text-decoration:none;
+  max-width:100%;
+}
+body main header.fixed nav a[href*="wa.me"],
+body #special-packages .rb-gallery-package-book,
+body #service-menu .category-explore {border-radius:9999px!important}

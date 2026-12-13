@@ -4,6 +4,9 @@ import { Inter, Playfair_Display } from "next/font/google"
 import { MotionConfig } from "framer-motion"
 import { assetPath } from "@/lib/asset-path"
 import "./globals.css"
+import "./reading.css"
+import { JsonLd } from "@/components/json-ld"
+import { PageIndex } from "@/components/page-index"
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider"
 
 const inter = Inter({
@@ -16,8 +19,7 @@ const playfair = Playfair_Display({
 })
 
 const pageTitle = "Royal Beauty Salon & Academy | Salon Services and Beauty Courses"
-const pageDescription =
-  "Royal Beauty salon services, a ₹29,999 Professional Beautician Course and a ₹499 online Saree Pre-Pleating Master Class. Enquire on WhatsApp."
+const pageDescription = "Compare salon services and occasion makeup prices in Bengaluru, explore beautician training and saree workshops, and contact Royal Beauty for a booking."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sanaulla7676.github.io"),
@@ -58,21 +60,9 @@ export const metadata: Metadata = {
     images: ["/pallkhi/royal-beauty-hero.png"],
   },
   icons: {
-    icon: [
-      {
-        url: assetPath("/icon-light-32x32.png"),
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: assetPath("/icon-dark-32x32.png"),
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: assetPath("/icon.svg"),
-        type: "image/svg+xml",
-      },
-    ],
-    apple: assetPath("/apple-icon.png"),
+    icon: [32,192,512].map(size => ({url: assetPath("/royal-"+size+".png"), sizes: size+"x"+size, type:"image/png"})),
+    apple: assetPath("/royal-180.png"),
+    shortcut: assetPath("/favicon.ico"),
   },
 }
 
@@ -84,8 +74,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable + " " + playfair.variable}>
       <body className="font-sans antialiased">
+        <JsonLd data={{"@context":"https://schema.org","@type":"Organization",name:"Royal Beauty Salon & Academy",telephone:"+916362253633",url:"https://sanaulla7676.github.io/pallkhi/",logo:"https://sanaulla7676.github.io/pallkhi/royal-512.png",sameAs:["https://www.instagram.com/royal_academy_07/"]}} />
         <MotionConfig reducedMotion="user">
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <SmoothScrollProvider><PageIndex>{children}</PageIndex></SmoothScrollProvider>
         </MotionConfig>
       </body>
     </html>

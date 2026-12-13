@@ -68,11 +68,7 @@ export function CollectionGrid() {
   const [showInteractiveMenu, setShowInteractiveMenu] = useState(false)
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)")
-    const update = () => setShowInteractiveMenu(media.matches)
-    update()
-    media.addEventListener("change", update)
-    return () => media.removeEventListener("change", update)
+    setShowInteractiveMenu(Boolean(document.createElement("canvas").getContext("webgl2")))
   }, [])
 
   const menuItems = useMemo<InfiniteMenuItem[]>(
@@ -109,9 +105,8 @@ export function CollectionGrid() {
           </p>
         </motion.div>
 
-        <div className="rb-service-discovery-desktop hidden h-[460px] w-full max-w-none overflow-hidden rounded-none border-y border-border/70 bg-[#171411] shadow-[0_24px_70px_rgba(34,25,15,0.12)] md:block sm:h-[540px] lg:h-[620px]">
-          {showInteractiveMenu ? (
-            <InfiniteMenu
+        {showInteractiveMenu && <div className="rb-service-interactive block h-[clamp(360px,60svh,480px)] w-full max-w-none overflow-hidden rounded-none border-y border-border/70 bg-[#171411] shadow-[0_24px_70px_rgba(34,25,15,0.12)] sm:h-[540px] lg:h-[620px]">
+          <InfiniteMenu
               items={menuItems}
               count={96}
               tileSize={0.72}
@@ -128,14 +123,10 @@ export function CollectionGrid() {
               theme="dark"
               accentColor="#E9A413"
               backgroundColor="#171411"
-              className="h-full w-full"
+              className="h-full w-full [&_canvas]:touch-pan-y md:[&_canvas]:touch-none"
             />
-          ) : (
-            <div className="h-full w-full bg-[#171411]" aria-hidden="true" />
-          )}
-        </div>
-
-        <div className="rb-service-discovery-mobile flex gap-3 px-4 md:hidden" aria-label="Swipe through salon services">
+        </div>}
+        {!showInteractiveMenu && <div className="rb-service-discovery-mobile flex gap-3 px-4 overflow-x-auto [&>article]:min-w-[45%] md:[&>article]:min-w-[22%]" aria-label="Swipe through salon services">
           {services.map((service, index) => (
             <motion.article
               key={service.id}
@@ -164,13 +155,13 @@ export function CollectionGrid() {
                     {service.name}
                   </h3>
                   <span className="mt-3 inline-flex min-h-8 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
-                    Explore <span aria-hidden="true">↗</span>
+                    Explore <span aria-hidden="true">&rarr;</span>
                   </span>
                 </div>
               </Link>
             </motion.article>
           ))}
-        </div>
+        </div>}
 
         <div className="mt-5 flex flex-col items-center justify-center gap-2 px-4 text-center sm:mt-6">
           <p className="hidden text-xs font-medium tracking-wide text-foreground/75 md:block">

@@ -1,5 +1,6 @@
 "use client"
 
+import { RoyalMark } from "./royal-mark"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
@@ -23,16 +24,26 @@ const navLinks = [
 ]
 
 export function Navigation() {
+  const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 40)
+    let previous = Math.max(0, window.scrollY)
+    setHidden(false)
+    const update = () => {
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight))
+      setScrolled(y > 40)
+      if (y <= 12) setHidden(false)
+      else if (Math.abs(y - previous) < 5) return
+      else setHidden(y > previous)
+      previous = y
+    }
     window.addEventListener("scroll", update, { passive: true })
     update()
     return () => window.removeEventListener("scroll", update)
-  }, [])
+  }, [pathname, open])
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -40,11 +51,13 @@ export function Navigation() {
   return (
     <>
       <motion.header
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        initial={false}
+        data-nav-hidden={hidden && !open}
+        onFocusCapture={() => setHidden(false)}
+        animate={{ y: hidden && !open ? "-105%" : "0%" }}
+        transition={{ duration: 0.24, ease: "easeOut" }}
         className={
-          "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 " +
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 " +
           (transparent
             ? "border-transparent bg-transparent"
             : "border-black/5 bg-white/90 shadow-sm backdrop-blur-xl")
@@ -69,16 +82,16 @@ export function Navigation() {
               href="/"
               aria-label="Royal Beauty home"
               className={
-                "flex min-w-0 flex-col items-center lg:items-start " +
+                "rb-wordmark flex min-w-0 items-center " +
                 (transparent ? "text-white" : "text-[#1d1d1f]")
               }
             >
-              <span className="font-serif text-lg uppercase tracking-[.13em] sm:text-xl sm:tracking-[.15em]">
+              <RoyalMark /><span className="rb-name"><span className="font-serif text-lg uppercase tracking-[.13em] sm:text-xl sm:tracking-[.15em]">
                 Royal Beauty
               </span>
               <span className="text-[7px] uppercase tracking-[.24em] sm:text-[8px] sm:tracking-[.28em]">
                 Salon &amp; Academy
-              </span>
+              </span></span>
             </Link>
 
             <div className="hidden items-center gap-5 lg:flex xl:gap-7">

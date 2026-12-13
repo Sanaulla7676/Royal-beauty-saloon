@@ -3,8 +3,9 @@ import { Navigation } from "@/components/navigation"
 import { PremiumFooter } from "@/components/premium-footer"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Royal Beauty handles information shared through website enquiries.",
+  title: "Privacy Policy | Royal Beauty",
+  openGraph:{title:"Privacy Policy",description:"Learn what information Royal Beauty receives when you contact the salon or academy, how enquiries are handled and where to ask privacy questions.",url:"/pallkhi/privacy/"},twitter:{title:"Privacy Policy",description:"Learn what information Royal Beauty receives when you contact the salon or academy, how enquiries are handled and where to ask privacy questions."},
+  description: "Learn what information Royal Beauty receives when you contact the salon or academy, how enquiries are handled and where to ask privacy questions.",
   alternates: { canonical: "/pallkhi/privacy/" },
 }
 

@@ -1,0 +1,134 @@
+.royal-drape {
+  --ink:var(--primary-contrast,#79551f);position:relative;z-index:2;
+  background:var(--background,#faf7f2);
+  color:var(--ink);
+  scroll-margin-top:80px;
+  font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+.drape-poster {background:var(--background,#faf7f2);container-type:inline-size;position:relative;max-width:1600px;margin:auto;aspect-ratio:1440/1024;overflow:hidden;isolation:isolate}
+.drape-poster:before {content:"";position:absolute;width:16%;aspect-ratio:1;right:-11%;top:-10%;border-radius:50%;background:linear-gradient(130deg,#f4d48b,#af7325)}
+.drape-poster h2 {position:absolute;left:2%;top:1%;font-family:inherit;font-size:8.2cqw;line-height:.93;font-weight:400;letter-spacing:-.045em;color:var(--ink)}
+.drape-poster h2 strong {display:block;font-size:11.8cqw;letter-spacing:-.055em;line-height:.88;color:#392719;font-weight:750;margin-left:-.45cqw}
+.drape-model {position:absolute;bottom:0;left:20%;transform:translateX(-50%);height:71%;width:auto;pointer-events:none}
+.drape-arch,.drape-fold {position:absolute;background:linear-gradient(150deg,#926831,#593919 74%,#422b18);color:white;text-align:center;font-size:2.65cqw;line-height:1.1;font-weight:650;letter-spacing:-.03em}
+.drape-arch {right:1.6%;width:34.6%;height:86%;top:8%;border-radius:50% / 28%}
+.drape-arch figure {position:absolute;width:100%;top:0}
+.drape-arch img {margin:auto;width:55%;border-radius:26%;height:auto}
+.drape-arch figure:last-child {top:46%}
+.drape-arch figure:last-child img {width:74%;border-radius:50%;aspect-ratio:1;object-fit:cover}
+.drape-arch figcaption {margin-top:-.7cqw;position:relative}
+.drape-fold {left:38%;top:38%;width:24%;aspect-ratio:1;border-radius:50%;padding-top:2.45cqw}
+.drape-fold img {width:99%;height:auto;margin:-.9cqw auto 0}
+.drape-book {position:absolute;left:38%;width:24%;bottom:6%;display:flex;align-items:center;flex-direction:column;gap:1cqw;font-size:3.75cqw;line-height:1.1;letter-spacing:-.04em}
+.drape-book a {background:linear-gradient(150deg,#55391f,#241a12);color:white;border-radius:999px;padding:1.6cqw 3cqw;display:grid;place-items:center;font-size:2.25cqw;font-weight:700;text-transform:uppercase;letter-spacing:0;min-height:44px}
+.drape-book a:hover {background:#462d14}
+.royal-drape details {max-width:1150px;margin:auto;padding:18px 5% 28px;line-height:1.6}
+.royal-drape summary {cursor:pointer;text-align:center;font-weight:600}
+.royal-drape details p,.royal-drape ul {margin-top:16px}
+.royal-drape ul {list-style:disc;padding-left:22px}
+.royal-drape details a {text-decoration:underline}
+@media(max-width:700px){
+  .drape-poster {aspect-ratio:440/956;max-width:500px}
+  .drape-poster:before {width:22%;right:-11%;top:-5%}
+  .drape-poster h2 {left:4%;top:1%;font-size:17.5cqw}
+  .drape-poster h2 strong {font-size:22.8cqw}
+  .drape-model {left:23.8%;bottom:12%;height:68%}
+  .drape-arch,.drape-fold {font-size:4.25cqw}
+  .drape-arch {width:43.6%;height:41.6%;top:20%;right:3.6%;border-radius:50% / 24%}
+  .drape-arch img {width:68%;margin-top:2cqw;border-radius:45%}
+  .drape-arch figure:last-child {top:46%}
+  .drape-arch figure:last-child img {width:69%}
+  .drape-arch figcaption {margin-top:1.4cqw}
+  .drape-fold {width:42.7%;left:53%;top:63%;padding-top:5.2cqw}
+  .drape-fold img {width:87%;margin-top:-.6cqw}
+  .drape-book {left:12%;width:70%;bottom:3%;flex-direction:row;justify-content:space-between;gap:4%;font-size:7cqw;padding-left:0}
+  .drape-book a {width:54%;font-size:4.3cqw;padding:3.6cqw 0}
+  .royal-drape summary {font-size:14px}
+}
+.drape-poster {background:#faf7f2}
+.drape-backdrop {
+  position:absolute;inset:-16%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 27% 72%,#e3c9a3,transparent 39%);
+}
+.drape-poster h2 em {display:inline-block;font-style:normal}
+.drape-model {filter:drop-shadow(0 8px 10px #61370c20);transform-origin:bottom center}
+.drape-book strong {
+  color:#39230d;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(110deg,#efbd59,#ffebac 48%,#e8ac3a);
+  padding:.15em .36em;
+  line-height:1.1;
+  white-space:nowrap;
+  border-radius:.25em;
+  box-shadow:inset 0 0 0 1px #c78a3059,0 4px 12px #8053131a;
+}
+.drape-book a {box-shadow:0 5px 15px #41281030}
+.drape-book a:focus-visible {outline:3px solid #af7325;outline-offset:4px}
+@media(max-width:700px){
+ .drape-book {left:10%;width:72%;font-size:6.7cqw}
+ .drape-book a {width:50%;flex-shrink:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes royal-type {
+    from {opacity:0;clip-path:inset(0 0 100%);translate:0 .3em}
+    to {opacity:1;clip-path:inset(-20%);translate:0 0}
+  }
+  @keyframes royal-portrait {
+    from {opacity:0;translate:-5% 5%;scale:.96}
+    to {opacity:1;translate:0 0;scale:1}
+  }
+  @keyframes royal-silk {
+    0% {opacity:0;translate:0 13%;scale:.84;rotate:-4deg}
+    50% {opacity:1;translate:0 -4%;scale:1.035;rotate:1deg}
+    72% {translate:0 1.8%;scale:.985}
+    88% {translate:0 -.8%;scale:1.005}
+    to {opacity:1;translate:0 0;scale:1;rotate:0deg}
+  }
+  @keyframes royal-price {
+    0% {opacity:0;scale:.85}
+    65% {opacity:1;scale:1.055}
+    100% {scale:1}
+  }
+  .drape-poster h2.is-revealed em {animation:royal-type .62s ease-out backwards}
+  .drape-poster h2.is-revealed strong {animation:royal-type .68s .24s cubic-bezier(.2,.72,.22,1) backwards}
+  .drape-poster .drape-model.is-revealed {animation:royal-portrait .82s cubic-bezier(.16,.78,.23,1) backwards}
+  .drape-poster figure.is-revealed {animation:royal-silk .88s ease-out backwards}
+  .drape-poster figure.is-revealed figcaption {animation:royal-type .58s .4s ease-out backwards}
+  .drape-poster .drape-book.is-revealed {animation:none}
+  .drape-poster .drape-book.is-revealed strong {animation:royal-price .55s ease-out backwards}
+  .drape-book a,.drape-poster figure img {transition:scale .35s ease}
+  .drape-book a:hover,.drape-poster figure:hover img {scale:1.035}
+}
+.drape-model {aspect-ratio:9/16}
+.drape-model > div,.drape-model img {width:100%;height:100%}
+.drape-poster h2 span {position:absolute;left:54%;top:18%;font-size:2.65cqw;letter-spacing:-.03em;font-weight:600}
+.drape-book {bottom:3%;gap:.55cqw}
+.drape-offer {font-size:1.8cqw;font-weight:600;letter-spacing:-.025em}
+@media(max-width:700px){
+  .drape-poster h2 span {left:56%;font-size:5.4cqw}
+  .drape-model {bottom:14%;height:66%}
+  .drape-book {bottom:1.7%}
+  .drape-offer {position:absolute;bottom:calc(100% + 1.3cqw);width:100%;text-align:center;font-size:4.6cqw}
+}
+@media(prefers-reduced-motion:no-preference){
+  .drape-poster.motion-ready :is(h2,.drape-model,figure,.drape-book):not(.is-revealed) {opacity:0}
+  .drape-poster .is-revealed span {animation:royal-type .55s .1s ease-out backwards}
+  .drape-arch figure.is-revealed:nth-child(2) {animation-delay:.12s}
+  .drape-poster .drape-fold.is-revealed {animation-delay:.2s}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  @keyframes drape-bounce {
+    0%, 100% {translate:0 0}
+    42% {translate:0 -5%}
+    72% {translate:0 0}
+    85% {translate:0 -1.2%}
+  }
+  .drape-poster figure.is-revealed img {
+    animation:drape-bounce 2.6s .88s ease-in-out infinite;
+  }
+  .drape-arch figure.is-revealed:last-child img {animation-delay:1.3s}
+  .drape-poster .drape-fold.is-revealed img {animation-delay:1.72s}
+  .drape-book.is-revealed a {animation:royal-type .54s .28s ease-out backwards}
+}

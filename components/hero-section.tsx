@@ -70,7 +70,7 @@ export function HeroSection() {
         >
           <div className="relative h-full w-full text-white">
             <h1 className="rb-primary-hero-title absolute bottom-[12%] left-[6%] max-w-[min(780px,84vw)] text-left font-serif text-4xl leading-[1.08] tracking-[-0.025em] [text-shadow:0_3px_14px_rgba(0,0,0,0.58)] sm:text-5xl lg:text-7xl">
-              <span className="rb-hero-title-line">Beauty That</span>
+              <span className="sr-only">Royal Beauty Salon and Academy in Bengaluru. </span><span className="rb-hero-title-line">Beauty That</span>
               <span className="rb-hero-title-line">Begins With You.</span>
             </h1>
             <div className="rb-hero-supporting-copy absolute left-1/2 top-1/2 flex w-[min(680px,88%)] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
@@ -120,7 +120,7 @@ export function HeroSection() {
             intro
             opacity={0.62}
           />
-          <motion.h1
+          <motion.h2
             initial={{ left: "50%", top: "50%", x: "-50%", y: "-50%", opacity: 0, textAlign: "center" }}
             animate={{ left: "6%", top: "88%", x: "0%", y: "-100%", opacity: 1, textAlign: "left" }}
             transition={{
@@ -133,7 +133,7 @@ export function HeroSection() {
             className="rb-course-slide-title absolute z-10 w-[min(780px,84vw)] font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-[#342116] [text-shadow:0_2px_12px_rgba(255,245,230,0.72)] sm:text-5xl lg:text-7xl"
           >
             Turn Your Passion for Beauty Into a Profession.
-          </motion.h1>
+          </motion.h2>
         </motion.div>
       )}
     </section>

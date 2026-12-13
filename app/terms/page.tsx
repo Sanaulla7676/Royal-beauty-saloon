@@ -3,8 +3,9 @@ import { Navigation } from "@/components/navigation"
 import { PremiumFooter } from "@/components/premium-footer"
 
 export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: "Important information about using the Royal Beauty website and making enquiries.",
+  title: "Terms of Use | Royal Beauty",
+  openGraph:{title:"Terms of Use",description:"Review Royal Beauty?s terms for salon appointments, academy enquiries, course fees, third-party links and use of website images.",url:"/pallkhi/terms/"},twitter:{title:"Terms of Use",description:"Review Royal Beauty?s terms for salon appointments, academy enquiries, course fees, third-party links and use of website images."},
+  description: "Review Royal Beauty?s terms for salon appointments, academy enquiries, course fees, third-party links and use of website images.",
   alternates: { canonical: "/pallkhi/terms/" },
 }
 
@@ -25,7 +26,7 @@ export default function TermsOfUsePage() {
             </div>
             <div>
               <h2 className="font-serif text-2xl text-foreground">Course details</h2>
-              <p className="mt-3">The online Saree Pre-Pleating Master Class is advertised at ₹499. A separate one-day offline Professional Saree Pre-Pleating & Box Folding Class is advertised at ₹999 in Kengeri, Bengaluru; the next session date must be confirmed with the academy. The Professional Beautician Course is advertised at ₹29,999, with morning, afternoon and evening batch options, PG accommodation availability and a complimentary saree draping course. The professional course duration, full syllabus, certification terms and whether accommodation is included in the fee must be confirmed directly with the academy.</p>
+              <p className="mt-3">The online Saree Pre-Pleating Master Class is advertised at ₹499. A separate one-day offline Professional Saree Pre-Pleating & Box Folding Class is advertised at ₹1,499 in Kengeri, Bengaluru; the next session date must be confirmed with the academy. The Professional Beautician Course is advertised at ₹29,999, with morning, afternoon and evening batch options, PG accommodation availability and a complimentary saree draping course. The professional course duration, full syllabus, certification terms and whether accommodation is included in the fee must be confirmed directly with the academy.</p>
             </div>
             <div>
               <h2 className="font-serif text-2xl text-foreground">Appointments and external links</h2>

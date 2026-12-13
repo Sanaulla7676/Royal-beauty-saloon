@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { RoyalMark } from "@/components/royal-mark"
 import Link from "next/link"
 import Image from "next/image"
 import { assetPath } from "@/lib/asset-path"
@@ -53,7 +54,7 @@ export default function CheckoutPage() {
               Continue Shopping
             </Link>
             <Link href="/" className="font-serif text-xl lg:text-2xl tracking-[0.3em] uppercase">
-              Maison
+              <RoyalMark /> Royal Beauty
             </Link>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Lock className="h-4 w-4" />
@@ -63,7 +64,7 @@ export default function CheckoutPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 lg:px-8 py-12 lg:py-16">
+      <main className="mx-auto max-w-7xl px-6 lg:px-8 py-12 lg:py-16"><h1 className="mb-8 text-4xl font-semibold">Checkout preview</h1>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Left - Forms */}
           <div className="order-2 lg:order-1">
@@ -104,7 +105,7 @@ export default function CheckoutPage() {
                       <Label htmlFor="email" className="text-xs tracking-wide">
                         Email Address
                       </Label>
-                      <Input
+                      <Input disabled
                         id="email"
                         type="email"
                         className="mt-1.5 border-border/50 focus:border-foreground"
@@ -115,7 +116,7 @@ export default function CheckoutPage() {
                       <Label htmlFor="phone" className="text-xs tracking-wide">
                         Phone Number
                       </Label>
-                      <Input
+                      <Input disabled
                         id="phone"
                         type="tel"
                         className="mt-1.5 border-border/50 focus:border-foreground"
@@ -134,45 +135,45 @@ export default function CheckoutPage() {
                         <Label htmlFor="firstName" className="text-xs tracking-wide">
                           First Name
                         </Label>
-                        <Input id="firstName" className="mt-1.5 border-border/50 focus:border-foreground" />
+                        <Input disabled id="firstName" className="mt-1.5 border-border/50 focus:border-foreground" />
                       </div>
                       <div>
                         <Label htmlFor="lastName" className="text-xs tracking-wide">
                           Last Name
                         </Label>
-                        <Input id="lastName" className="mt-1.5 border-border/50 focus:border-foreground" />
+                        <Input disabled id="lastName" className="mt-1.5 border-border/50 focus:border-foreground" />
                       </div>
                     </div>
                     <div>
                       <Label htmlFor="address" className="text-xs tracking-wide">
                         Address
                       </Label>
-                      <Input id="address" className="mt-1.5 border-border/50 focus:border-foreground" />
+                      <Input disabled id="address" className="mt-1.5 border-border/50 focus:border-foreground" />
                     </div>
                     <div>
                       <Label htmlFor="apartment" className="text-xs tracking-wide">
                         Apartment, suite, etc. (optional)
                       </Label>
-                      <Input id="apartment" className="mt-1.5 border-border/50 focus:border-foreground" />
+                      <Input disabled id="apartment" className="mt-1.5 border-border/50 focus:border-foreground" />
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div>
                         <Label htmlFor="city" className="text-xs tracking-wide">
                           City
                         </Label>
-                        <Input id="city" className="mt-1.5 border-border/50 focus:border-foreground" />
+                        <Input disabled id="city" className="mt-1.5 border-border/50 focus:border-foreground" />
                       </div>
                       <div>
                         <Label htmlFor="state" className="text-xs tracking-wide">
                           State
                         </Label>
-                        <Input id="state" className="mt-1.5 border-border/50 focus:border-foreground" />
+                        <Input disabled id="state" className="mt-1.5 border-border/50 focus:border-foreground" />
                       </div>
                       <div>
                         <Label htmlFor="zip" className="text-xs tracking-wide">
                           ZIP Code
                         </Label>
-                        <Input id="zip" className="mt-1.5 border-border/50 focus:border-foreground" />
+                        <Input disabled id="zip" className="mt-1.5 border-border/50 focus:border-foreground" />
                       </div>
                     </div>
                   </div>
@@ -193,13 +194,13 @@ export default function CheckoutPage() {
                     <Label htmlFor="cardName" className="text-xs tracking-wide">
                       Name on Card
                     </Label>
-                    <Input id="cardName" className="mt-1.5 border-border/50 focus:border-foreground" />
+                    <Input disabled id="cardName" className="mt-1.5 border-border/50 focus:border-foreground" />
                   </div>
                   <div>
                     <Label htmlFor="cardNumber" className="text-xs tracking-wide">
                       Card Number
                     </Label>
-                    <Input
+                    <Input disabled
                       id="cardNumber"
                       className="mt-1.5 border-border/50 focus:border-foreground"
                       placeholder="1234 5678 9012 3456"
@@ -210,7 +211,7 @@ export default function CheckoutPage() {
                       <Label htmlFor="expiry" className="text-xs tracking-wide">
                         Expiry Date
                       </Label>
-                      <Input
+                      <Input disabled
                         id="expiry"
                         className="mt-1.5 border-border/50 focus:border-foreground"
                         placeholder="MM / YY"
@@ -220,7 +221,7 @@ export default function CheckoutPage() {
                       <Label htmlFor="cvc" className="text-xs tracking-wide">
                         CVC
                       </Label>
-                      <Input id="cvc" className="mt-1.5 border-border/50 focus:border-foreground" placeholder="123" />
+                      <Input disabled id="cvc" className="mt-1.5 border-border/50 focus:border-foreground" placeholder="123" />
                     </div>
                   </div>
                 </div>
@@ -228,18 +229,18 @@ export default function CheckoutPage() {
                 <div className="border border-border p-4 mb-8">
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     By placing your order, you agree to our{" "}
-                    <Link href="#" className="underline underline-offset-2">
+                    <Link href="/terms/" className="underline underline-offset-2">
                       Terms of Service
                     </Link>{" "}
                     and{" "}
-                    <Link href="#" className="underline underline-offset-2">
+                    <Link href="/privacy/" className="underline underline-offset-2">
                       Privacy Policy
                     </Link>
                     .
                   </p>
                 </div>
 
-                <Button className="w-full py-6 text-sm tracking-[0.2em] uppercase">
+                <Button disabled className="w-full py-6 text-sm tracking-[0.2em] uppercase">
                   Place Order — ${total.toLocaleString()}
                 </Button>
 
@@ -310,8 +311,7 @@ export default function CheckoutPage() {
 
               <div className="mt-8 p-4 bg-muted">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  All orders include complimentary shipping and signature gift packaging. Expected delivery within 5-7
-                  business days.
+                  This is a demonstration order. No payment or delivery will take place.
                 </p>
               </div>
             </div>

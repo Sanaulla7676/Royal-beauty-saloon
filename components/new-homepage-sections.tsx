@@ -1,10 +1,12 @@
 "use client"
 
+import { useEffect, useRef } from "react"
+import "./royal-drape.css"
 import Image from "next/image"
 
 import { assetPath } from "@/lib/asset-path"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import {
   ArrowUpRight,
   CalendarDays,
@@ -391,7 +393,7 @@ const sareeWorkshopSyllabus = [
 
 const offlineWorkshopWhatsapp =
   "https://wa.me/918951132528?text=" +
-  encodeURIComponent("Hello Royal Beauty Academy, I would like to enquire about the ₹999 one-day offline Saree Pre-Pleating and Box Folding Class in Kengeri. Please share the next session date and available details.")
+  encodeURIComponent("Hello Royal Beauty Academy, I would like to enquire about the ₹1,499 one-day workshop on saree draping, pre-pleating and box folding in Kengeri. Please share the next session date and available details.")
 
 const onlineWorkshopWhatsapp = whatsapp(
   "Hello Royal Beauty Academy, I would like details about the separate ₹499 online Saree Pre-Pleating Master Class."
@@ -399,141 +401,60 @@ const onlineWorkshopWhatsapp = whatsapp(
 
 /* 12. One continuous Saree Draping workshop experience */
 export function SareeDrapingTraining() {
+  const poster = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: poster, offset: ["start end", "end start"] })
+  const portraitY = useTransform(scrollYProgress, [0, 1], ["9%", "-9%"])
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["-11%", "11%"])
+  useEffect(() => {
+    if (!poster.current || !("IntersectionObserver" in window)) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        entry.target.classList.add("is-revealed")
+      }
+    }, { threshold: 0.06 })
+    poster.current.classList.add("motion-ready")
+    poster.current.querySelectorAll("h2, .drape-model, figure, .drape-book").forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
   return (
-    <section
-      id="saree-draping-workshop"
-      aria-labelledby="saree-draping-title"
-      className="rb-saree-experience"
-    >
-      <div className="rb-saree-layout">
-        <aside className="rb-saree-visual-aside" aria-label="Saree draping visual">
-          <div className="rb-saree-sticky-visual">
-            <p className="rb-saree-visual-eyebrow">
-              Royal Beauty Academy
-            </p>
-            <div className="rb-saree-model-stage">
-              <Image
-                src={assetPath("/saree-draping-hero-cutout.webp")}
-                alt="Model wearing a gold silk saree with traditional jewellery"
-                fill
-                priority
-                sizes="(max-width: 767px) 42vw, 46vw"
-                className="rb-saree-model-image"
-              />
-            </div>
-            <div className="rb-saree-pleat-detail" aria-label="Close-up of the gold saree pleats">
-              <Image
-                src={assetPath("/saree-pleats-detail.webp")}
-                alt="Close-up of the neatly arranged gold saree pleats"
-                fill
-                sizes="(max-width: 767px) 30vw, 14vw"
-                className="rb-saree-pleat-image"
-              />
-            </div>
-            <span className="rb-saree-pleat-caption">The pleat detail</span>
-            <span className="rb-saree-visual-index">01 / 08</span>
-          </div>
-        </aside>
-
-        <div className="rb-saree-content">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.14 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="rb-saree-intro"
-          >
-            <p className="rb-saree-kicker">One-day offline workshop</p>
-            <h2 id="saree-draping-title" className="rb-saree-heading-desktop">
-              Saree Draping
-              <span>Workshop</span>
-            </h2>
-            <h2 className="rb-saree-heading-mobile">The art of pre-pleating and draping.</h2>
-            <p className="rb-saree-intro-copy">
-              Learn neat pre-pleating, professional box folding and client-ready draping techniques.
-            </p>
-            <a
-              href={offlineWorkshopWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rb-saree-primary-link"
-            >
-              Enquire for next batch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+    <section id="saree-draping-workshop" className="royal-drape" aria-labelledby="saree-draping-title">
+      <div ref={poster} className="drape-poster">
+        <motion.div aria-hidden="true" className="drape-backdrop" style={reduced ? undefined : { y: backgroundY }} />
+        <h2 id="saree-draping-title"><em>Saree</em> <strong>Draping.</strong> <span>Workshop</span></h2>
+        <div className="drape-model">
+          <motion.div style={reduced ? undefined : { y: portraitY }}>
+            <Image src={assetPath("/saree-draping-hero-cutout.webp")} alt="Gold bridal saree with a pleated drape"
+          width={900} height={1600} sizes="(max-width: 700px) 85vw, 36vw" />
           </motion.div>
-
-          <div className="rb-saree-workshop-facts">
-            <div className="rb-saree-fee">
-              <span>Offline workshop fee</span>
-              <strong>₹999</strong>
-            </div>
-            <div className="rb-saree-fact-list">
-              <p>One-day offline class</p>
-              <p>Kengeri, Bengaluru</p>
-              <p>Next session date on enquiry</p>
-              <p>Welcome goodies and gifts</p>
-              <a href="tel:+918951132528">89511 32528</a>
-            </div>
-          </div>
-
-          <div id="saree-syllabus" className="rb-saree-syllabus">
-            <div className="rb-saree-syllabus-heading">
-              <p>Workshop syllabus</p>
-              <h3>What you will learn</h3>
-            </div>
-            <div className="rb-saree-syllabus-list">
-              {sareeWorkshopSyllabus.map((topic, index) => (
-                <motion.div
-                  key={topic}
-                  initial={{ opacity: 0, x: 14 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{
-                    duration: 0.28,
-                    delay: index * 0.025,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="rb-saree-syllabus-item"
-                >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{topic}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <a
-            href={offlineWorkshopWhatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rb-saree-primary-link rb-saree-mobile-cta"
-          >
-            Enquire for next batch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="rb-saree-online-note"
-          >
-            <p>Separate online master class · ₹499</p>
-            <a href={onlineWorkshopWhatsapp} target="_blank" rel="noopener noreferrer">
-              Enquire <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </motion.div>
-
-          <p className="rb-saree-small-note">
-            Confirm the next offline session date with the academy before visiting.
-          </p>
+        </div>
+        <div className="drape-arch">
+          <figure><Image src={assetPath("/royal-drape.webp")} width={400} height={430} alt="Pink silk saree with a gold waist belt" />
+            <figcaption>Saree Draping</figcaption></figure>
+          <figure><Image src={assetPath("/royal-pleat.webp")} width={400} height={400} alt="Even pleats in gold and brown silk" />
+            <figcaption>Pre-pleating</figcaption></figure>
+        </div>
+        <figure className="drape-fold">
+          <figcaption>Box Folding</figcaption>
+          <Image src={assetPath("/royal-fold.webp")} width={400} height={400} alt="Box-folded yellow saree with pink border" />
+        </figure>
+        <div className="drape-book">
+          <span className="drape-offer">All 3 in one workshop</span>
+          <strong>₹1,499</strong>
+          <a href={offlineWorkshopWhatsapp} target="_blank" rel="noopener noreferrer" aria-label="Book the one-day saree workshop on WhatsApp">Book Now</a>
         </div>
       </div>
+      <details id="saree-syllabus">
+        <summary>One-day workshop details &amp; syllabus</summary>
+        <p>Kengeri, Bengaluru · ₹1,499 · Call <a href="tel:+918951132528">89511 32528</a> for the next date.</p>
+        <ul>{sareeWorkshopSyllabus.map(topic => <li key={topic}>{topic}</li>)}</ul>
+        <p>Separate online master class · ₹499 · <a href={onlineWorkshopWhatsapp} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a></p>
+      </details>
     </section>
   )
 }
-
-
 /* 13. Service Gallery - illustrative images, not claimed client results */
 export function ProofOfWorkGallery() {
   const galleryItems = [
@@ -548,7 +469,7 @@ export function ProofOfWorkGallery() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Service gallery"
-          title="A closer look at beauty and care."
+          title="Salon looks and treatments"
           description="A visual guide to the kinds of beauty services available at the studio."
         />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
@@ -604,7 +525,7 @@ export function RoyalBeautyFaq() {
       { question: "Can I confirm the service and price before booking?", answer: "Contact Royal Beauty to discuss the service, current pricing and appointment details before confirming." },
     ] },
     { title: "Saree pre-pleating class", items: [
-      { question: "What is included in the online class?", answer: "The advertised learning includes recorded HD lessons, a bonus draping video, learning materials, notes, tips, business knowledge and a certificate after successful completion." },
+      { question: "What is included in the online class?", answer: "The ?499 online class includes recorded HD lessons, a bonus draping video, learning materials, notes, tips, business knowledge and a certificate after successful completion." },
       { question: "What techniques are covered?", answer: "Topics include hanger, box, semi and single-pleat folding, bubble pleats, folding with or without measurements, tips and drape customisation." },
     ] },
     { title: "Professional beautician course", items: [
@@ -615,7 +536,7 @@ export function RoyalBeautyFaq() {
   return (
     <section className="px-6 lg:px-8 py-20 lg:py-28">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="Frequently asked questions" title="A few useful answers." description="Choose a topic to find the information you need." />
+        <SectionHeading eyebrow="Frequently asked questions" title="Booking and course questions" description="Choose a topic to find the information you need." />
         <div className="space-y-8">
           {groups.map((group) => <div key={group.title}><h3 className="font-serif text-2xl mb-3">{group.title}</h3><div className="border-t border-border">{group.items.map((faq) => <details key={faq.question} className="group border-b border-border"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left"><span className="font-serif text-lg sm:text-xl">{faq.question}</span><span className="text-xl text-primary-contrast transition-transform duration-300 group-open:rotate-45">+</span></summary><p className="max-w-3xl pb-5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p></details>)}</div></div>)}
         </div>
@@ -632,10 +553,10 @@ export function FinalConversionSection() {
           <div>
             <span className="text-xs tracking-[0.1em]  text-primary">Begin your next step</span>
             <h2 className="mt-6 max-w-2xl font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.1]">
-              Your beauty journey starts with a conversation.
+              Book a visit or ask about a class
             </h2>
             <p className="mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-background/65">
-              Contact Royal Beauty for salon appointments, academy admissions, course details or workshop availability.
+              Send your preferred service, date and time. For a course, include the batch and teaching language you prefer.
             </p>
             <div className="mt-8 flex flex-wrap gap-5 text-xs tracking-wide text-background/70">
               <a href="tel:+916362253633" className="inline-flex items-center gap-2 hover:text-primary">

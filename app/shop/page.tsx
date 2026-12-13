@@ -39,15 +39,15 @@ export default function ShopPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h1 className="font-serif text-5xl md:text-7xl mb-6">The Collection</h1>
+          <h1 className="font-serif text-5xl md:text-7xl mb-6">Collection preview</h1>
           <p className="text-lg md:text-xl text-background/80 max-w-xl mx-auto">
-            Timeless pieces crafted with intention. Each item represents our commitment to exceptional quality.
+            Browse sample styles and compare sizes, colours and materials.
           </p>
         </motion.div>
       </section>
 
-      {/* Category Filter */}
-      <section className="border-b border-muted">
+      
+      <section data-jump="Categories" className="border-b border-muted">
         <div className="max-w-7xl mx-auto px-6 py-6">
           <nav className="rb-shop-categories flex flex-wrap items-center justify-center gap-4 md:gap-8">
             {categories.map((category) => (
@@ -127,15 +127,15 @@ export default function ShopPage() {
       {/* Heritage CTA */}
       <section className="border-t border-muted py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-serif text-3xl md:text-4xl mb-6">Crafted with Purpose</h2>
+          <h2 className="font-serif text-3xl md:text-4xl mb-6">Looking for salon services?</h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-            Every piece in our collection carries forward a legacy of Italian craftsmanship spanning over 175 years.
+            For salon appointments, beauty training and workshops, explore Royal Beauty in Bengaluru.
           </p>
           <Link
             href="/heritage"
             className="inline-flex items-center gap-2 text-sm tracking-widest uppercase border-b border-foreground pb-1 hover:gap-4 transition-all duration-300"
           >
-            Discover Our Heritage
+            About Royal Beauty
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

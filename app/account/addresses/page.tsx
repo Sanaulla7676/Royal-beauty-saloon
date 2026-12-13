@@ -50,7 +50,7 @@ export default function AddressesPage() {
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            <h1 className="font-serif text-3xl lg:text-4xl mb-2">My Account</h1>
+            <h1 className="font-serif text-3xl lg:text-4xl mb-2">Addresses</h1>
             <p className="text-muted-foreground">Manage your shipping addresses</p>
           </motion.div>
 

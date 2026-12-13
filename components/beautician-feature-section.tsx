@@ -1,10 +1,25 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
 import { assetPath } from "@/lib/asset-path"
+
+function CourseBooking() {
+  const message = "Hello Royal Beauty Academy, I would like to book a beautician course. Could you share the available batches and teaching languages?"
+  return (
+    <a href={"https://wa.me/916362253633?text=" + encodeURIComponent(message)}
+      target="_blank" rel="noopener noreferrer" aria-label="Book the beautician course on WhatsApp"
+      className="course-book">
+      Book Now <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  )
+}
+
+function CourseLanguages() {
+  return <><strong className="block mb-1 text-[1.22em] leading-tight">Learn in Kannada</strong>Our instructors teach in their native Kannada. Classes are also available in English, Hindi and Telugu.</>
+}
 
 export function BeauticianFeatureSection() {
   const reduceMotion = useReducedMotion()
@@ -39,7 +54,7 @@ export function BeauticianFeatureSection() {
           <p className="rb-beautician-mobile-eyebrow">Royal Beauty Academy</p>
           <h2>Turn your passion for beauty into a profession.</h2>
           <p className="rb-beautician-mobile-description">
-            Build practical beauty skills through structured learning at the academy.
+            <CourseLanguages />
           </p>
         </motion.div>
 
@@ -78,9 +93,7 @@ export function BeauticianFeatureSection() {
           </div>
         </motion.div>
 
-        <Link href="/beautician-course/" className="rb-beautician-mobile-cta">
-          Explore the course <span aria-hidden="true">&#8599;</span>
-        </Link>
+        <CourseBooking /><a className="rb-course-link" href={assetPath("/beautician-course/")}>Course details</a>
       </div>
 
       {/* Desktop composition intentionally retained. */}
@@ -113,19 +126,14 @@ export function BeauticianFeatureSection() {
           </h2>
           <div className="rb-beautician-feature-copy absolute bottom-[10%] left-5 z-30 max-w-[58%] text-left sm:bottom-[11.25%] sm:left-10 sm:max-w-[380px] lg:left-16">
             <p className="max-w-md text-sm leading-relaxed text-white sm:text-base">
-              Build practical beauty skills through professional training at Royal Beauty Academy.
+              <CourseLanguages />
             </p>
             <div className="rb-beautician-mobile-course-meta" aria-label="Course fee and batch details">
               <strong>&#8377;29,999</strong>
               <span>Course fee</span>
               <span>3 batch options | PG available</span>
             </div>
-            <Link
-              href="/beautician-course/"
-              className="mt-7 inline-flex items-center border-b border-white/80 pb-2 text-xs font-semibold uppercase tracking-[.16em] text-white"
-            >
-              Explore the course <span className="ml-3 text-base" aria-hidden="true">&#8599;</span>
-            </Link>
+            <CourseBooking /><a className="rb-course-link" href={assetPath("/beautician-course/")}>Course details</a>
           </div>
           <div className="rb-beautician-feature-tutor pointer-events-none absolute bottom-0 right-[-8%] z-20 h-[97.5%] w-[72%] sm:right-[-3%] sm:h-[110%] sm:w-[58%] lg:right-[3%] lg:h-[120%] lg:w-[42%]">
             <motion.div

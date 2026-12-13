@@ -61,7 +61,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   }, [])
 
   useEffect(() => {
-    if (lenisRef.current) {
+    if (lenisRef.current && !window.location.hash) {
       lenisRef.current.scrollTo(0, { immediate: true })
     }
   }, [pathname])

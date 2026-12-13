@@ -1,0 +1,63 @@
+#service-menu #category-title {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+}
+#service-menu .rb-gallery-category-grid {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  overflow: clip;
+  overflow-clip-margin: 0px;
+  padding-block: clamp(14px, 3vw, 60px);
+  margin-block: clamp(-60px, -3vw, -14px);
+}
+.category-slot {grid-row:1; min-width:0}
+.category-slot[aria-hidden=true]:not([style]) {visibility:hidden}
+.category-slot.slot-0 {grid-column:1}
+.category-slot.slot-1 {grid-column:2}
+.category-slot.slot-2 {grid-column:3}
+.category-slot.slot-3 {grid-column:4}
+
+#service-menu .rb-gallery-category-card .category-explore {
+  position:absolute; display:inline-flex; align-items:center; justify-content:center;
+  gap:5px; right:8% !important; bottom:6% !important; left:auto !important;
+  padding:10px 17px; border-radius:999px; color:white !important;
+  background:linear-gradient(155deg, #936087, #4f304b);
+  border:1px solid #ffffff52; box-shadow:0 4px 12px #26102045,inset 0 1px 1px #ffffff38;
+  text-transform:none; letter-spacing:-.015em; font-size:14px !important; font-weight:600;
+  line-height:1.1; transition:filter .2s;
+}
+#service-menu a:hover .category-explore {filter:brightness(1.12)}
+#beautician-course .course-book {
+  display:inline-flex !important;align-items:center;justify-content:center;gap:10px;
+  margin-top:20px !important;min-height:46px !important;padding:12px 24px !important;
+  border-radius:999px;border:1px solid #ffffffa8;
+  background:linear-gradient(150deg,#fff,#f2dfeb);color:#46223e !important;
+  box-shadow:0 5px 18px #1c081c42,inset 0 1px 0 white;
+  font-size:15px !important;font-weight:700;letter-spacing:-.02em !important;
+  white-space:nowrap;
+}
+#beautician-course .course-book:hover {background:white}
+#beautician-course .course-book:focus-visible {outline:3px solid white;outline-offset:4px}
+@media(max-width:1023px){
+  #service-menu .rb-gallery-category-grid {
+    grid-template-columns:repeat(4, min(58vw, 260px));gap:16px;
+  }
+  #service-menu .rb-gallery-category-card {border-radius:clamp(28px,9vw,46px)}
+  #service-menu .rb-gallery-category-card > div {
+    padding:clamp(18px,6vw,28px) 8% 9%;
+    border-radius:0 0 32px 32px;
+  }
+  #service-menu .rb-gallery-category-card h3 {font-size:clamp(14px,4.3vw,20px)}
+  #service-menu .rb-gallery-category-card .category-explore {
+    font-size:13px !important;padding:9px 15px;
+  }
+}
+@media(max-width:767px){
+  #beautician-course .rb-beautician-feature-copy p {font-size:14px !important;line-height:1.4 !important}
+  #beautician-course .course-book {margin-top:14px !important;padding:10px 18px !important}
+}
+@media(max-width:767px){
+  #service-menu .rb-gallery-category-grid {grid-template-columns:repeat(4,min(48vw,216px))}
+  #service-menu .rb-gallery-category-card > div {padding:10% 8% 8%}
+  #service-menu .rb-gallery-category-card h3 {font-size:clamp(13px,3.65vw,17px)}
+  #service-menu .rb-gallery-category-card .category-explore {padding:8px 12px;font-size:12px!important}
+}

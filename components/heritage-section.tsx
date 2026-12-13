@@ -46,13 +46,13 @@ export function HeritageSection() {
             professional learning
           </h2>
           <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl">
-            A considered space for personal beauty services and skill-building. Explore the salon services or learn more about the academy programmes.
+            Choose a salon appointment for an upcoming event, or learn the techniques yourself in a beautician course or saree workshop.
           </p>
           <a
-            href="#salon-services"
+            href="/heritage/"
             className="inline-flex items-center gap-2 border-b border-white/75 pb-2 text-sm font-medium tracking-wide text-white transition-colors hover:border-white hover:text-white/80"
           >
-            Explore Royal Beauty
+            About Royal Beauty
             <span aria-hidden="true" className="text-lg leading-none">→</span>
           </a>
         </motion.div>

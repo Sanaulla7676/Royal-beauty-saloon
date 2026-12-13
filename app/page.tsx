@@ -8,15 +8,8 @@ import { BeauticianFeatureSection } from "@/components/beautician-feature-sectio
 import { HeritageSection } from "@/components/heritage-section"
 import { PremiumFooter } from "@/components/premium-footer"
 import {
-  TrustCredibilityStrip,
-  CustomerProblemsSolutions,
-  AcademyCourseIntroduction,
-  BeauticianCourseRoadmap,
-  ComplimentaryCourseBenefits,
-  SundayWorkshops,
   SareeDrapingTraining,
   ProofOfWorkGallery,
-  CustomerStudentTestimonials,
   RoyalBeautyFaq,
   FinalConversionSection,
 } from "@/components/new-homepage-sections"
@@ -33,14 +26,7 @@ export default function Home() {
       <ScrollSectionReveal variant="scale"><SpecialPackages /></ScrollSectionReveal>
       <div className="apple-lower-site">
         <ScrollSectionReveal variant="right"><HeritageSection /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="fade"><TrustCredibilityStrip /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="left"><CustomerProblemsSolutions /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="rise"><AcademyCourseIntroduction /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="scale"><BeauticianCourseRoadmap /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="fade"><ComplimentaryCourseBenefits /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="right"><SundayWorkshops /></ScrollSectionReveal>
         <ScrollSectionReveal variant="rise"><ProofOfWorkGallery /></ScrollSectionReveal>
-        <ScrollSectionReveal variant="left"><CustomerStudentTestimonials /></ScrollSectionReveal>
         <ScrollSectionReveal variant="fade"><RoyalBeautyFaq /></ScrollSectionReveal>
         <ScrollSectionReveal variant="scale"><FinalConversionSection /></ScrollSectionReveal>
         <ScrollSectionReveal variant="fade"><PremiumFooter /></ScrollSectionReveal>
