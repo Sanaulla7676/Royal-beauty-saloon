@@ -1,6 +1,6 @@
 .rb-wordmark {gap:10px}
 .rb-name {display:flex;flex-direction:column;align-items:center;white-space:nowrap}
-.royal-logo {height:48px;width:48px;object-fit:contain;border-radius:50%;background:transparent;flex-shrink:0}
+.royal-logo {height:48px;width:48px;object-fit:contain;border-radius:50%;background:#fff;flex-shrink:0}
 .royal-logo-lg {width:84px;height:84px;margin-bottom:20px}
 .rb-course-link {display:block!important;width:fit-content;margin-top:12px;text-decoration:underline;text-underline-offset:4px;color:white;font-size:14px}
 .rb-reading {display:grid;grid-template-columns:clamp(210px,19vw,285px) minmax(0,1fr);background:#faf7f2}
